@@ -76,14 +76,42 @@ export function Controls() {
               Low data · {light ? "on" : "off"}
             </button>
           </div>
-          <div className="link-grid">
-            {routes.map(([p, n]) => (
-              <a key={p} className="outline" href={p}>
-                {n}
-                <Icon name="arrow" />
-              </a>
-            ))}
-          </div>
+          {[
+            [
+              "Visit the museum",
+              ["/", "/memorial", "/then-and-now", "/history"],
+            ],
+            [
+              "Follow the evidence",
+              [
+                "/archive",
+                "/evidence",
+                "/accountability",
+                "/timeline",
+                "/network",
+                "/map",
+                "/your-rights",
+              ],
+            ],
+            [
+              "About the archive",
+              ["/methodology", "/corrections", "/about", "/contact", "/admin"],
+            ],
+          ].map(([title, paths]) => (
+            <section className="menu-group" key={String(title)}>
+              <h3>{title}</h3>
+              <div className="link-grid">
+                {routes
+                  .filter(([p]) => paths.includes(p))
+                  .map(([p, n]) => (
+                    <a key={p} className="outline" href={p}>
+                      {n}
+                      <Icon name="arrow" />
+                    </a>
+                  ))}
+              </div>
+            </section>
+          ))}
         </div>
       </dialog>
     </header>

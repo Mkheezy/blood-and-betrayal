@@ -26,7 +26,12 @@ export default async function Page({
         <a className="jump" href="/evidence">
           ← Evidence room
         </a>
-        <Heading kicker="Photographic record" title="The full frame">
+        <Heading
+          kicker={
+            p.id === "koppie" ? "Commemorative artwork" : "Photographic record"
+          }
+          title="The full frame"
+        >
           {p.caption}
         </Heading>
         <figure className="plate">
@@ -49,7 +54,11 @@ export default async function Page({
             view preserves the full photographic frame.
           </dd>
           <dt>Classification</dt>
-          <dd>Non-graphic documentary photograph</dd>
+          <dd>
+            {p.id === "koppie"
+              ? "Reproduction of a commemorative artwork"
+              : "Non-graphic documentary photograph"}
+          </dd>
         </dl>
         <Source url={p.source}>
           Original file, rights and archival metadata

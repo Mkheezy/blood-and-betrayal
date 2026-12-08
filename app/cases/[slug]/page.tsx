@@ -168,6 +168,14 @@ export default async function Page({ params }: CasePageProps) {
         <a className="jump" href="/archive">
           ← Archive index
         </a>
+        {(r.id === "marikana" || r.id === "sharpeville") && (
+          <a
+            className="jump case-museum"
+            href={r.id === "marikana" ? "/#marikana" : "/#sharpeville"}
+          >
+            Visit the {r.title} gallery →
+          </a>
+        )}
         <Heading kicker={r.era + " archive · " + r.date} title={r.title}>
           {r.category} · {r.institution}
         </Heading>

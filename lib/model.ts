@@ -57,7 +57,7 @@ export const originals = {
     "https://africacheck.org/fact-checks/spotchecks/were-these-words-about-apartheid-and-anc-uttered-mandela",
 };
 export const routes = [
-  ["/", "Documentary"],
+  ["/", "Museum"],
   ["/archive", "The archive"],
   ["/memorial", "Memorial"],
   ["/then-and-now", "Then & now"],

@@ -99,7 +99,7 @@
     "id": "catalog-0",
     "url": "https://www.sahistory.org.za/article/1956-womens-march-pretoria-9-august",
     "http": "200",
-    "title": "The 1956 Women\u2019s March, Pretoria, 9 August | South African History Online"
+    "title": "The 1956 Women’s March, Pretoria, 9 August | South African History Online"
   },
   {
     "id": "catalog-1",
@@ -177,7 +177,7 @@
     "id": "catalog-13",
     "url": "https://iol.co.za/news/crime-and-courts/2023-08-22-babita-deokarans-killers-sentenced-on-eve-of-second-anniversary-of-whistle-blowers-murder/",
     "http": "200",
-    "title": "Babita Deokaran\u2019s killers sentenced on eve of second anniversary of whistle-blower\u2019s murder"
+    "title": "Babita Deokaran’s killers sentenced on eve of second anniversary of whistle-blower’s murder"
   },
   {
     "id": "catalog-14",
@@ -304,5 +304,29 @@
     "url": "https://www.dailymaverick.co.za/article/2013-07-22-police-brutality-and-the-mass-amnesia-that-threatens-to-obscure-it/",
     "http": "200",
     "title": "Police brutality and the mass amnesia that threatens to obscure it"
+  },
+  {
+    "id": "marikana-aftermath",
+    "url": "https://www.gettyimages.com/detail/news-photo/police-officers-check-bodies-lying-on-open-ground-after-news-photo/150412055",
+    "http": "200",
+    "title": "Police officers check bodies lying on open ground after opening fire... News Photo - Getty Images"
+  },
+  {
+    "id": "marikana-handprint",
+    "url": "https://www.dailymaverick.co.za/article/2012-08-30-the-murder-fields-of-marikana-the-cold-murder-fields-of-marikana/",
+    "http": "200",
+    "title": "The murder fields of Marikana. The cold murder fields of Marikana."
+  },
+  {
+    "id": "marikana-reuters",
+    "url": "https://www.theguardian.com/world/2012/aug/16/south-african-police-shoot-striking-miners",
+    "http": "200",
+    "title": "South African police shoot dead striking miners | South Africa | The Guardian"
+  },
+  {
+    "id": "sharpeville-aftermath",
+    "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_massacre.jpg",
+    "http": "200",
+    "title": "File:Sharpeville massacre.jpg - Wikimedia Commons"
   }
 ]

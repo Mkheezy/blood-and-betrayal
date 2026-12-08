@@ -1,0 +1,30 @@
+{
+  "sharpeville": [
+    {
+      "label": "See the Sharpeville photograph",
+      "publisher": "Wikimedia Commons · photographer unrecorded",
+      "detail": "The photograph shows dead and wounded people in the aftermath. The archive dates the image 22 March 1960.",
+      "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_massacre.jpg"
+    }
+  ],
+  "after": [
+    {
+      "label": "View the photograph of the fallen miners",
+      "publisher": "Alon Skuy / The Times / Gallo Images / Getty Images",
+      "detail": "On 16 August 2012, Skuy photographed police officers checking the bodies of mineworkers outside the Nkageng settlement at Marikana.",
+      "url": "https://www.gettyimages.com/detail/news-photo/police-officers-check-bodies-lying-on-open-ground-after-news-photo/150412055"
+    },
+    {
+      "label": "See the handprint photograph",
+      "publisher": "Greg Marinovich · Daily Maverick",
+      "detail": "Marinovich photographed a bloody handprint on a rock after the shootings. His report was published on 30 August 2012.",
+      "url": "https://www.dailymaverick.co.za/article/2012-08-30-the-murder-fields-of-marikana-the-cold-murder-fields-of-marikana/"
+    },
+    {
+      "label": "View footage from 16 August",
+      "publisher": "Reuters · The Guardian",
+      "detail": "Contemporary reporting and graphic video from the day police shot the striking miners.",
+      "url": "https://www.theguardian.com/world/2012/aug/16/south-african-police-shoot-striking-miners"
+    }
+  ]
+}

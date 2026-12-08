@@ -3,6 +3,7 @@ import { Controls } from "@/components/Controls";
 import { Brand } from "@/components/Shared";
 import "./archive.css";
 import "./exhibition.css";
+import "./museum.css";
 export const metadata: Metadata = {
   title: {
     default: "Blood & Betrayal — The human cost of power",

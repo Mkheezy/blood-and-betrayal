@@ -2,10 +2,12 @@ import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { photos, records, people } from "../lib/catalog.js";
 await mkdir("docs/registries", { recursive: true });
 const details = JSON.parse(await readFile("lib/media-details.json", "utf8"));
+const museumSources = JSON.parse(await readFile("lib/museum-sources.json", "utf8"));
 const sourceRegistry = Array.from(
   new Set([
     ...records.map((r) => r.url),
     ...people.map((p) => p.url),
+    ...Object.values(museumSources).flat().map((s) => s.url),
     ...Object.values(photos).map((p) => p.source),
   ]),
 );
