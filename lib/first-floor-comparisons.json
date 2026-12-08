@@ -1,0 +1,270 @@
+{
+  "marikana": {
+    "title": "When police fired on a gathering",
+    "earlier": {
+      "label": "1960 · National Party · Verwoerd",
+      "title": "Sharpeville",
+      "body": "Black residents gathered at the police station to challenge the pass laws. Police opened fire. The commonly cited death toll is 69. Reporting on the families’ civil claim in 2026, GroundUp put it at 91 or more. The TRC found that many of the dead and wounded had been shot in the back."
+    },
+    "later": {
+      "label": "2012 · ANC · Zuma",
+      "title": "Marikana",
+      "body": "Rock-drill operators on the platinum belt wanted a wage they could take home to their families. On 16 August, South African Police Service officers shot and killed 34 mineworkers. Among them was Mgcineni Noki, whose earnings supported eight relatives."
+    },
+    "finding": "In both places, families had to reconstruct why police used lethal force against people who had gathered in public. By 2012 peaceful assembly was a constitutional right. The Farlam Commission examined the police operation under that new legal order.",
+    "sources": [
+      {
+        "title": "TRC final report · Vol. 3, Sharpeville findings, p. 537",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540"
+      },
+      {
+        "title": "Marikana Commission of Inquiry · Heads of argument on behalf of the families of the deceased",
+        "url": "https://www.justice.gov.za/comm-mrk/docs/201411-HoA-Families.pdf"
+      },
+      {
+        "title": "Department of Justice · Marikana Commission of Inquiry",
+        "url": "https://www.justice.gov.za/comm-mrk/"
+      },
+      {
+        "title": "Department of Justice · Constitution of the Republic of South Africa, 1996",
+        "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf"
+      },
+      {
+        "title": "GroundUp · Sharpeville survivors and relatives launch a civil claim, 3 September 2026",
+        "url": "https://groundup.org.za/article/sharpeville/"
+      }
+    ],
+    "relatedRoom": "sharpeville"
+  },
+  "andries-tatane": {
+    "title": "Who answers for force at a protest?",
+    "earlier": {
+      "label": "1985 · National Party · P. W. Botha",
+      "title": "The Langa funeral march",
+      "body": "On 21 March, mourners left Langa township intending to attend a funeral in KwaNobuhle. Police blocked their route through Uitenhage and opened fire. The Kannemeyer Commission recorded twenty dead and found that most of those shot had been hit in the back."
+    },
+    "later": {
+      "label": "2011 · ANC · Zuma",
+      "title": "Andries Tatane in Ficksburg",
+      "body": "Tatane, a community newspaper publisher, joined a march over public services. He died after officers assaulted him and rubber rounds struck his chest. Television viewers saw police surrounding him. Seven officers stood trial and were acquitted in 2013."
+    },
+    "finding": "The right to peaceful protest changed between these marches. In each case a family could identify the police presence on the street. Establishing responsibility for a particular death required a separate finding.",
+    "sources": [
+      {
+        "title": "TRC final report · Vol. 3, ch. 2, §§170–176, Langa massacre",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf"
+      },
+      {
+        "title": "Daily Maverick · Police brutality and the mass amnesia that threatens to obscure it",
+        "url": "https://www.dailymaverick.co.za/article/2013-07-22-police-brutality-and-the-mass-amnesia-that-threatens-to-obscure-it/"
+      },
+      {
+        "title": "Mail & Guardian · Who was Andries Tatane?",
+        "url": "https://mg.co.za/article/2011-04-21-who-was-andries-tatane/"
+      },
+      {
+        "title": "Department of Justice · Constitution of the Republic of South Africa, 1996",
+        "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf"
+      }
+    ]
+  },
+  "fees-must-fall": {
+    "title": "The price of an education",
+    "earlier": {
+      "label": "1976 · National Party · Vorster",
+      "title": "Schoolchildren in Soweto",
+      "body": "Pupils marched against the compulsory use of Afrikaans in teaching. Police opened fire. Hector Pieterson was among the children killed. His sister Antoinette Sithole was with him."
+    },
+    "later": {
+      "label": "2016 · ANC · Zuma",
+      "title": "Benjamin Phehla in Soshanguve",
+      "body": "University students challenged fees and financial exclusion. A vehicle struck Benjamin Phehla during a gathering in Soshanguve. He was a student leader. His university said it was unclear whether he was taking part in the gathering at the time."
+    },
+    "finding": "For both families a national argument over education became the loss of one child. The evidence identifies police gunfire in Soweto and a vehicle collision in Soshanguve. The 2021 killing of Mthokozisi Ntumba, a bystander near a student protest, raises a separate question about police force.",
+    "sources": [
+      {
+        "title": "South African History Online · The June 16 Soweto Youth Uprising",
+        "url": "https://www.sahistory.org.za/article/june-16-soweto-youth-uprising"
+      },
+      {
+        "title": "Mail & Guardian · TUT spokesperson on Phehla’s studies and the collision, 21 October 2016",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/"
+      },
+      {
+        "title": "BusinessTech · Police account of the collision between the campuses, 21 October 2016",
+        "url": "https://businesstech.co.za/news/lifestyle/140933/student-killed-in-feesmustfall-protests/"
+      },
+      {
+        "title": "The Presidency · Condolences on the death of the student leader, 21 October 2016",
+        "url": "https://www.gov.za/speeches/passing-student-leader-21-oct-2016-0000"
+      },
+      {
+        "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+        "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/"
+      }
+    ],
+    "relatedRoom": "mthokozisi-ntumba"
+  },
+  "esidimeni": {
+    "title": "Who heard the patients?",
+    "earlier": {
+      "label": "Apartheid · National Party government",
+      "title": "The psychiatric wards at Westford",
+      "body": "At the TRC’s health hearing the Department of Health named Westford in Gauteng among the worst facilities it had closed. The Commission recorded appalling conditions in mental institutions and the use of patients’ labour to generate income. Professionals who knew the conditions had largely kept silent."
+    },
+    "later": {
+      "label": "2016–2017 · ANC · Gauteng under Makhura",
+      "title": "The Life Esidimeni transfers",
+      "body": "Gauteng Health moved psychiatric patients out of established care and sent many to organisations unable to care for them. Joseph Gumede died in July 2016. His family learned of his death in February 2017, months after his sister had last seen him. The Ombud, arbitration and inquest each examined a different part of that loss."
+    },
+    "finding": "Across these records, patients depended on officials for food, shelter and a voice outside the institution. Under the Constitution, families could compel public answers. The arbitration recognised harms to patients and families and ordered compensation.",
+    "sources": [
+      {
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, §85, p. 140",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf"
+      },
+      {
+        "title": "GroundUp · Life Esidimeni repeatedly warned health department, inquest hears",
+        "url": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/"
+      },
+      {
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Ombuds Report",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-ombuds-report"
+      },
+      {
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Arbitration",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-arbitration"
+      },
+      {
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · Life Esidimeni Inquest",
+        "url": "https://www.lifeesidimeni.org.za/what-now/life-esidimeni-inquest"
+      }
+    ]
+  },
+  "kwathema-2019": {
+    "title": "Who gets to stay?",
+    "earlier": {
+      "label": "1966 onward · National Party government",
+      "title": "District Six, Cape Town",
+      "body": "On 11 February 1966 the government declared District Six a white area under the Group Areas Act. Officials forced families out. More than 60,000 people lost their places in a neighbourhood they had helped build."
+    },
+    "later": {
+      "label": "2019 · ANC · Ramaphosa",
+      "title": "Shopkeepers in KwaThema",
+      "body": "During xenophobic violence a crowd looted shops and people fled their homes or places of work. Wajebe Ayelo said he showed his asylum permit to people ordering him out. A 24-year-old South African man died in White City. Police reported an arrest."
+    },
+    "finding": "Families in both accounts lost a foothold in their neighbourhood. District Six was a government programme of racial removal. In KwaThema witnesses described violence by members of the public. The question for public authorities is how they protected those under attack.",
+    "sources": [
+      {
+        "title": "District Six Museum · About District Six",
+        "url": "https://www.districtsix.co.za/about-district-six/"
+      },
+      {
+        "title": "Kimberly Mutandiro, GroundUp · Report and original photograph, 5 September 2019",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/"
+      },
+      {
+        "title": "Human Rights Watch · They Have Robbed Me of My Life, 17 September 2020",
+        "url": "https://www.hrw.org/report/2020/09/17/they-have-robbed-me-my-life/xenophobic-violence-against-non-nationals-south"
+      }
+    ]
+  },
+  "thembisa-hospital": {
+    "title": "When a patient could no longer speak",
+    "earlier": {
+      "label": "1977 · National Party · Vorster",
+      "title": "Steve Biko in police custody",
+      "body": "After a head injury during interrogation, Biko showed signs of serious brain damage. The TRC health hearing traced his examinations and the doctors’ agreement to a long journey to Pretoria. He died on a cell floor on 12 September."
+    },
+    "later": {
+      "label": "2020 · ANC · Gauteng under Makhura",
+      "title": "Shonisani Lethole at Tembisa Hospital",
+      "body": "Lethole publicly asked for help getting food in hospital. Later, sedated and ventilated, he depended entirely on staff. The Health Ombud documented prolonged periods without feeding and failures to act on abnormal kidney results. The Ombud found negligence."
+    },
+    "finding": "In both clinical records the patient’s declining condition called for action. Biko was a political detainee in police hands. Lethole entered a public hospital for treatment. The investigations let us ask, in each setting, who had the authority to act when the patient could no longer ask.",
+    "sources": [
+      {
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, The death in detention of Stephen Bantu Biko",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf"
+      },
+      {
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/"
+      },
+      {
+        "title": "South African History Online · Stephen Bantu Biko",
+        "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+      }
+    ],
+    "relatedRoom": "biko"
+  },
+  "deokaran": {
+    "title": "Who was behind the killing?",
+    "earlier": {
+      "label": "1985 · National Party · P. W. Botha",
+      "title": "The PEBCO Three",
+      "body": "Sipho Hashe, Champion Galela and Qaqawuli Godolozi went to Port Elizabeth airport after a false message. The TRC traced their abduction and killing to the Port Elizabeth Security Branch, assisted by Vlakplaas personnel. Their families waited years to learn what had happened."
+    },
+    "later": {
+      "label": "2021 · ANC · Ramaphosa",
+      "title": "Babita Deokaran",
+      "body": "A Gauteng health official who had raised concerns about payments, Deokaran was shot outside her Johannesburg home. In 2023 six men pleaded guilty and received prison sentences. Her family continued to ask who had commissioned the killing."
+    },
+    "finding": "Both families needed to know who stood behind the people who carried out the killing. The TRC identified a security-police operation against civic organisers. The six guilty pleas in Deokaran’s case establish those defendants’ roles. They do not establish that the ANC or the provincial government ordered her murder.",
+    "sources": [
+      {
+        "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf"
+      },
+      {
+        "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+      },
+      {
+        "title": "Ihsaan Haffejee / GroundUp · One year after Babita’s death",
+        "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/"
+      },
+      {
+        "title": "IOL · Guilty pleas and sentences, 22 August 2023",
+        "url": "https://iol.co.za/news/crime-and-courts/2023-08-22-babita-deokarans-killers-sentenced-on-eve-of-second-anniversary-of-whistle-blowers-murder/"
+      }
+    ],
+    "relatedRoom": "pebco-three"
+  },
+  "usindiso": {
+    "title": "Two histories at 80 Albert Street",
+    "earlier": {
+      "label": "1954 · National Party government",
+      "title": "The Johannesburg pass office",
+      "body": "The municipality opened this building for the officials who registered Black people seeking work in the city. Clerks recorded contracts and issued reference books. The state made a person’s ability to stay and work in Johannesburg depend on those papers."
+    },
+    "later": {
+      "label": "2023 · Johannesburg municipality · Ramaphosa presidency",
+      "title": "The Usindiso fire",
+      "body": "Families were living in the same city-owned building when fire spread through it on 31 August. At least 76 people died. Mike Ngulube lost his wife Joyce Banda and their baby, Memory. In December 2024 he was still trying to locate his daughter’s grave."
+    },
+    "finding": "The address lets us follow municipal power over a single building for nearly seventy years. People once came here for permission to live in the city. Decades later, families seeking a place to live faced lethal conditions inside a building the city still owned.",
+    "sources": [
+      {
+        "title": "Associated Press · Survivors and emergency workers describe the fire, 31 August 2023",
+        "url": "https://apnews.com/article/fire-johannesburg-south-africa-dead-a365fc66541584e61ec5cd3e7b375e67"
+      },
+      {
+        "title": "The Heritage Portal · The pass office at 80 Albert Street",
+        "url": "https://www.theheritageportal.co.za/article/80-albert-street-nerve-centre-controlling-black-peoples-lives-during-early-stages-apartheid"
+      },
+      {
+        "title": "Socio-Economic Rights Institute · The Usindiso Shelter for Women and Children, 31 August 2023",
+        "url": "https://www.seri-sa.org/index.php/latest-news/1315-press-statement-city-of-johannesburgs-wake-up-call-fire-at-usindiso-shelter-for-women-and-children-31-august-2023"
+      },
+      {
+        "title": "GroundUp · Mike Ngulube’s account of the search for his daughter",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/"
+      },
+      {
+        "title": "GroundUp · Inner-city residents interviewed two years after the fire",
+        "url": "https://groundup.org.za/article/two-years-later-joburgs-inner-city-buildings-at-risk-of-another-usindiso-inferno/"
+      }
+    ]
+  }
+}

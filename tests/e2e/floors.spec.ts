@@ -247,3 +247,150 @@ test("the plaques in still viewpoints open at their physical location", async ({
     "overview",
   );
 });
+
+test("the first-floor case leads through both accounts to the PEBCO Three", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#deokaran");
+  const hall = page.locator(".main-hall");
+  await hall.getByRole("button", { name: "Compare eras", exact: true }).click();
+  const label = page.locator("dialog[open]");
+  await expect(
+    label.getByText("1985 · National Party · P. W. Botha"),
+  ).toBeVisible();
+  await expect(label.getByText("2021 · ANC · Ramaphosa")).toBeVisible();
+  await expect(label).toContainText("Sipho Hashe");
+  await label
+    .getByRole("button", { name: "Visit The PEBCO Three room", exact: true })
+    .click();
+  const room = page.locator(".topic-room");
+  await expect(room).toHaveAttribute("data-room", "pebco-three");
+  await room.getByRole("button", { name: "Compare eras", exact: true }).click();
+  await expect(label).toContainText("Collins Khosa");
+  await page.keyboard.press("Escape");
+  await room
+    .getByRole("button", { name: "Back to main hall", exact: true })
+    .click();
+  await expect(hall.locator(".tour-stage")).toHaveAttribute(
+    "data-stop",
+    "pebco-three",
+  );
+});
+
+test("the last photograph leads to the actual lift landing and another floor", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#usindiso");
+  const hall = page.locator(".main-hall");
+  await hall
+    .getByRole("button", { name: "Walk to the lift landing", exact: true })
+    .press("Enter");
+  await expect(page).toHaveURL(/#floor\/1\/lift$/);
+  await expect(hall.locator(".tour-stage")).toHaveAttribute(
+    "data-stop",
+    "lift-1",
+  );
+  await expect(hall.locator(".tour-view-still img")).toHaveAttribute(
+    "src",
+    "/tour/views/lift-1.webp",
+  );
+  await page.reload();
+  await hall
+    .getByRole("button", { name: "Choose a floor", exact: true })
+    .press("Enter");
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /^Floor 2\b/ })
+    .press("Enter");
+  await expect(hall.locator(".tour-stage")).toHaveAttribute(
+    "data-stop",
+    "floor-2",
+  );
+  await page.goBack();
+  await expect(hall.locator(".tour-stage")).toHaveAttribute(
+    "data-stop",
+    "lift-1",
+  );
+  await hall.getByRole("button", { name: "Walk back", exact: true }).click();
+  await expect(hall.locator(".tour-stage")).toHaveAttribute(
+    "data-stop",
+    "usindiso",
+  );
+});
+
+test("low-volume passage music gives way to a room recording and returns through the door", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#fees-must-fall");
+  const audio = page.locator("audio");
+  await expect(audio).not.toHaveAttribute("src", /.+/);
+  await page
+    .getByRole("button", { name: "Play museum sound", exact: true })
+    .click();
+  await expect(audio).toHaveAttribute("src", "/audio/senzeni-na.mp3");
+  await expect
+    .poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime))
+    .toBeGreaterThan(0);
+  await page
+    .locator(".main-hall")
+    .getByRole("button", { name: /^Enter .*Phehla.* room$/ })
+    .first()
+    .click();
+  await expect(audio).toHaveAttribute("src", "/audio/fees-must-fall.mp3");
+  await page
+    .getByRole("button", { name: "Audio guide and transcript" })
+    .click();
+  const guide = page.getByRole("dialog");
+  await expect(guide).toContainText("synthetic reading");
+  await expect(guide).toContainText("21 October 2015");
+  await expect(guide.getByRole("slider")).toHaveValue("45");
+  await guide.getByRole("button", { name: "Play documentary excerpt" }).click();
+  await expect(audio).toHaveAttribute("src", "/audio/fees-parliament.mp3");
+  await expect
+    .poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime))
+    .toBeGreaterThan(0);
+  await guide.getByRole("button", { name: "Close audio guide" }).click();
+  const room = page.locator(".topic-room");
+  await room
+    .getByRole("button", { name: "Room contents", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Walk to the doorway", exact: true })
+    .click();
+  await room
+    .getByRole("button", { name: "Walk through the doorway", exact: true })
+    .first()
+    .click();
+  await expect(audio).toHaveAttribute("src", "/audio/senzeni-na.mp3");
+  await page.getByRole("button", { name: "Mute museum sound" }).click();
+  await expect
+    .poll(() => audio.evaluate((a: HTMLAudioElement) => a.paused))
+    .toBe(true);
+});
+
+test("the Marikana interview plays first, followed by the museum account", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#room/marikana");
+  await page
+    .getByRole("button", { name: "Play museum sound", exact: true })
+    .click();
+  const audio = page.locator("audio");
+  await expect(audio).toHaveAttribute("src", "/audio/marikana-pretorius.mp3");
+  await expect
+    .poll(() => audio.evaluate((a: HTMLAudioElement) => a.currentTime))
+    .toBeGreaterThan(0);
+  await audio.evaluate((a: HTMLAudioElement) => {
+    a.currentTime = a.duration - 0.2;
+  });
+  await expect(audio).toHaveAttribute("src", "/audio/marikana.mp3");
+  await page
+    .getByRole("button", { name: "Back to main hall", exact: true })
+    .click();
+  await expect(audio).toHaveAttribute("src", "/audio/senzeni-na.mp3");
+});

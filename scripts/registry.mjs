@@ -3,6 +3,7 @@ import { photos, records, people, memorialSources } from "../lib/catalog.js";
 import { holdings, sources, galleryClaims } from "./exhibition-records.mjs";
 import {
   floorPhotoUses,
+  museumAudio,
   tourClaims,
   tourPhotos,
   tourSources,
@@ -26,6 +27,7 @@ const sourceRegistry = Array.from(
       .map((s) => s.url),
     ...Object.values(photos).map((p) => p.source),
     ...tourSources.keys(),
+    ...museumAudio.flatMap((a) => [a.source, a.terms]),
     ...tourPhotos.map((photo) => photo.originalFile).filter(Boolean),
   ]),
 );
@@ -64,6 +66,7 @@ await writeFile(
         humanEditorialApproval: "Pending production review",
       })),
       ...tourPhotos,
+      ...museumAudio,
       {
         id: "entrance-architecture",
         type: "Virtual exhibition scenery",

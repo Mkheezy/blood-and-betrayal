@@ -64,14 +64,14 @@ export const museumFloors: MuseumFloorData[] = [
     number: 1,
     title: "South Africa after 1994",
     question:
-      "Eight rooms on individual lives and the public record in democratic South Africa.",
+      "Eight rooms on civilian lives under ANC-led national governments. In each room, an apartheid-era record shows what happened to people facing a related danger.",
     works: tourWorks,
     rooms: topicRooms,
   },
   caseFloor(
     2,
-    "Deaths in custody",
-    "When someone dies in police custody, who has to account for their last hours?",
+    "State custody and force",
+    "From the PEBCO Three to Collins Khosa, what could a family establish after an encounter with state officers?",
     custody,
   ),
   caseFloor(

@@ -103,7 +103,7 @@ marikana.comparison = {
   caption: photos.graves.caption,
   credit: photos.graves.credit,
   license: photos.graves.license,
-  text: "On 21 March 1960, apartheid police killed 69 people at an anti-pass protest at Sharpeville. In 2012 the right to assemble peacefully was protected by section 17 of the Constitution. At Marikana, families again had to account for the deaths of people shot by police at a gathering. The pass laws, the wage dispute and the institutions that examined these killings each belong to their own history.",
+  text: "On 21 March 1960, apartheid police opened fire on an anti-pass protest at Sharpeville. In 2012 the right to assemble peacefully was protected by section 17 of the Constitution. At Marikana, families again had to account for the deaths of people shot by police at a gathering. The pass laws, the wage dispute and the institutions that examined these killings each belong to their own history.",
   url: photos.graves.source,
 };
 

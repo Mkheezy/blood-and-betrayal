@@ -111,7 +111,8 @@
           }
         ]
       }
-    ]
+    ],
+    "periodLabel": "1977 · National Party · Vorster"
   },
   {
     "id": "mido-macia",
@@ -257,6 +258,281 @@
           }
         ]
       }
-    ]
+    ],
+    "periodLabel": "2013 · ANC · Zuma"
+  },
+  {
+    "id": "pebco-three",
+    "title": "The PEBCO Three",
+    "location": "Port Elizabeth and Post Chalmers, Eastern Cape",
+    "date": "8 May 1985",
+    "year": "1985",
+    "subtitle": "Sipho Hashe · Champion Galela · Qaqawuli Godolozi",
+    "accent": "#775c49",
+    "pairedRoom": "collins-khosa",
+    "institution": "Port Elizabeth Security Branch",
+    "administration": "P. W. Botha administration · National Party",
+    "category": "Abduction and killing of civic organisers",
+    "primaryUrl": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+    "stations": [
+      {
+        "id": "airport",
+        "title": "The men who went to the airport",
+        "kind": "Photograph",
+        "body": "Sipho Hashe, Champion Galela and Qaqawuli Godolozi helped organise Black residents of Port Elizabeth over rents and representation. Hashe, a former Robben Island prisoner and a father of four, was PEBCO’s general secretary. Godolozi worked as a clerk and served as president. Galela was organising secretary. On 8 May 1985 a false message drew the three men to the airport. They never came home.",
+        "sources": [
+          {
+            "title": "Foundation for Human Rights · Family profiles, affidavits and the October 2026 inquest record",
+            "url": "https://unfinishedtrc.co.za/pebco-3/"
+          },
+          {
+            "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf"
+          },
+          {
+            "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+            "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm"
+          },
+          {
+            "title": "Wikimedia Commons · Bair175 · original photograph and licence",
+            "url": "https://commons.wikimedia.org/wiki/File:Port_Elizabeth_Airport,_Terminal_Building.jpg"
+          }
+        ],
+        "image": "/rooms/pebco-three/airport.jpg",
+        "caption": "The terminal at Port Elizabeth Airport, photographed on 20 November 2014, twenty-nine years after the abduction.",
+        "credit": "Bair175 / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:Port_Elizabeth_Airport,_Terminal_Building.jpg",
+        "date": "20 November 2014"
+      },
+      {
+        "id": "witness",
+        "title": "What the baggage handler saw",
+        "kind": "Witness testimony",
+        "body": "Norman Fesi, a baggage handler, described looking through a large window and seeing police take the men away. He saw Godolozi put into one vehicle and his companions into another. Police later said Fesi had lied and suggested that the men had left South Africa. Their families had to live with that account while the officers who knew where the men had gone kept silent.",
+        "sources": [
+          {
+            "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+            "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm"
+          },
+          {
+            "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf"
+          }
+        ]
+      },
+      {
+        "id": "post-chalmers",
+        "title": "The record at Post Chalmers",
+        "kind": "Photograph",
+        "body": "The Truth and Reconciliation Commission traced the men to a disused police station outside Cradock. It attributed the operation to the Port Elizabeth Security Branch, assisted by men from Vlakplaas. Witnesses disagreed about the men’s final hours. The Commission recorded both versions and identified the Fish River in the disposal of their remains. This landscape photograph gives the river a place in the room. The precise disposal site is unconfirmed here.",
+        "sources": [
+          {
+            "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+          },
+          {
+            "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf"
+          },
+          {
+            "title": "Wikimedia Commons · landagent · original photograph and licence",
+            "url": "https://commons.wikimedia.org/wiki/File:Groot-visriver_-_panoramio.jpg"
+          }
+        ],
+        "image": "/rooms/pebco-three/river.jpg",
+        "caption": "A stretch of the Great Fish River, photographed on 3 August 2013. The photographer documents the landscape.",
+        "credit": "landagent / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:Groot-visriver_-_panoramio.jpg",
+        "date": "3 August 2013"
+      },
+      {
+        "id": "public-hearing",
+        "title": "Eleven years before the hearing",
+        "kind": "Family testimony",
+        "body": "In 1996 the families could speak in public before the TRC. One woman recalled her husband bringing home food to cook before he left for the airport. She gave the date as 8 May, consistent with the regional TRC report. Volume 2 gives 11 May. In October 2026 the Gqeberha High Court held the first sitting of a joint inquest. The families’ case archive preserves the court recordings, the dates of the site inspections and a statement by Hashe’s daughter Phumeza Mandisa Hashe.",
+        "sources": [
+          {
+            "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+            "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm"
+          },
+          {
+            "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf"
+          },
+          {
+            "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+          },
+          {
+            "title": "Foundation for Human Rights · Family profiles, affidavits and the October 2026 inquest record",
+            "url": "https://unfinishedtrc.co.za/pebco-3/"
+          }
+        ]
+      },
+      {
+        "id": "comparison",
+        "title": "Who can challenge an official account?",
+        "kind": "Historical comparison",
+        "body": "Under P. W. Botha’s National Party government, a police security branch abducted three political organisers and concealed their deaths. During the 2020 lockdown under Cyril Ramaphosa’s ANC government, Collins Khosa’s relatives described uniformed soldiers assaulting him at home. They brought an urgent application while witnesses were alive and an investigation was still possible. Their court order and the PEBCO families’ TRC testimony show what two different generations could put on the public record.",
+        "sources": [
+          {
+            "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+          },
+          {
+            "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+            "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm"
+          },
+          {
+            "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+            "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf"
+          },
+          {
+            "title": "GroundUp · The High Court’s orders on lockdown enforcement, 15 May 2020",
+            "url": "https://groundup.org.za/article/judge-reprimands-ministers-police-and-defence-lockdown-brutality/"
+          }
+        ]
+      }
+    ],
+    "periodLabel": "1985 · National Party · P. W. Botha"
+  },
+  {
+    "id": "collins-khosa",
+    "title": "Collins Khosa",
+    "location": "Alexandra, Johannesburg",
+    "date": "10 April 2020",
+    "year": "2020",
+    "subtitle": "A family’s account of lockdown enforcement in Alexandra",
+    "accent": "#575e52",
+    "pairedRoom": "pebco-three",
+    "institution": "South African National Defence Force and Johannesburg Metropolitan Police Department",
+    "administration": "Ramaphosa administration · African National Congress",
+    "category": "Death during lockdown enforcement",
+    "primaryUrl": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf",
+    "stations": [
+      {
+        "id": "alexandra",
+        "title": "A home in Alexandra",
+        "kind": "Photograph",
+        "body": "Collins Khosa was forty, a father of three and a bakery employee. On 10 April 2020 he was at home in Alexandra during the first national COVID-19 lockdown. The family’s application describes a camping chair and part of a drink in the yard. Soldiers accused members of the household of breaking lockdown rules. His relatives would later ask a court to account for what happened in a space where they had expected to be safe.",
+        "sources": [
+          {
+            "title": "GroundUp · The family’s affidavits, 22 April 2020",
+            "url": "https://groundup.org.za/article/covid-19-family-dead-man-ask-court-rule-against-police-and-army/"
+          },
+          {
+            "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+            "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf"
+          },
+          {
+            "title": "Wikimedia Commons · Gsalamander · original photograph and licence",
+            "url": "https://commons.wikimedia.org/wiki/File:Traffic_circle_in_Alexandra,_GA,_South_Africa.jpg"
+          }
+        ],
+        "image": "/rooms/collins-khosa/alexandra.jpg",
+        "caption": "A traffic circle in Alexandra on 7 March 2020, before the national lockdown. This view locates the township. The photographer does not identify Khosa’s home.",
+        "credit": "Gsalamander / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:Traffic_circle_in_Alexandra,_GA,_South_Africa.jpg",
+        "date": "7 March 2020"
+      },
+      {
+        "id": "household",
+        "title": "What the family put in writing",
+        "kind": "Witness testimony",
+        "body": "Khosa’s partner described soldiers pouring beer over his head and assaulting him outside the house. His brother-in-law was also assaulted, according to the family papers. Neighbours said they had made recordings and soldiers forced them to delete the footage. Khosa died later that day. In the family’s application, the recorded cause of death was a blunt force head injury. Witness statements became crucial to establishing the sequence at the house.",
+        "sources": [
+          {
+            "title": "GroundUp · The family’s affidavits, 22 April 2020",
+            "url": "https://groundup.org.za/article/covid-19-family-dead-man-ask-court-rule-against-police-and-army/"
+          },
+          {
+            "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+            "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf"
+          }
+        ]
+      },
+      {
+        "id": "petition",
+        "title": "What the family asked for",
+        "kind": "Court application",
+        "body": "The family sought protection for other civilians as well as an investigation into Khosa’s death. They asked the courts to direct the ministers responsible for police and defence to explain when force could be used and how people could complain about it. After their request for direct access to the Constitutional Court failed, they brought the matter as an urgent application in the High Court in Pretoria.",
+        "sources": [
+          {
+            "title": "GroundUp · The family’s affidavits, 22 April 2020",
+            "url": "https://groundup.org.za/article/covid-19-family-dead-man-ask-court-rule-against-police-and-army/"
+          },
+          {
+            "title": "GroundUp · The High Court’s orders on lockdown enforcement, 15 May 2020",
+            "url": "https://groundup.org.za/article/judge-reprimands-ministers-police-and-defence-lockdown-brutality/"
+          },
+          {
+            "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+            "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf"
+          }
+        ]
+      },
+      {
+        "id": "orders",
+        "title": "The order of 15 May",
+        "kind": "Photograph",
+        "body": "Judge Hans Fabricius directed the authorities to suspend personnel implicated in the incident pending investigation. He ordered that instructions on the prohibition of torture and the use of minimum force be communicated to law-enforcement personnel. The order also required a publicly accessible complaints mechanism. These were enforceable directions to the state during lockdown. This civil proceeding did not determine an individual soldier’s criminal guilt. The Military Ombud later reported completing its investigation. In December 2023 the family’s separate damages claim was reported as pending.",
+        "sources": [
+          {
+            "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+            "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf"
+          },
+          {
+            "title": "GroundUp · The High Court’s orders on lockdown enforcement, 15 May 2020",
+            "url": "https://groundup.org.za/article/judge-reprimands-ministers-police-and-defence-lockdown-brutality/"
+          },
+          {
+            "title": "Wikimedia Commons · The Palace of Justice in Pretoria",
+            "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG"
+          },
+          {
+            "title": "Parliamentary Monitoring Group · Defence committee briefing on the Military Ombud’s investigation",
+            "url": "https://pmg.org.za/committee-meeting/33085/"
+          },
+          {
+            "title": "News24 via Polity · Defence minister’s account of the pending civil claim, 19 December 2023",
+            "url": "https://www.polity.org.za/article/cash-strapped-sandf-sued-for-millions-as-soldiers-assault-harass-murder-civilians-2023-12-19"
+          }
+        ],
+        "image": "/rooms/mido-macia/palace-of-justice.jpg",
+        "credit": "Cvanrooyen / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+        "date": "27 April 2011",
+        "caption": "The Palace of Justice on Church Square, Pretoria, photographed in 2011. A view of the High Court precinct, nine years before the Khosa ruling."
+      },
+      {
+        "id": "comparison",
+        "title": "From a family statement to a public record",
+        "kind": "Historical comparison",
+        "body": "In 1985 the PEBCO families had an eyewitness to a police abduction and no public admission of where their relatives had gone. In 2020 Khosa’s family could invoke the Bill of Rights and obtain a court order within weeks. A civilian had still died after an encounter with armed state personnel. The speed and legal force of the family’s remedy are part of the history alongside his death.",
+        "sources": [
+          {
+            "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf"
+          },
+          {
+            "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+            "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm"
+          },
+          {
+            "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+            "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf"
+          }
+        ]
+      }
+    ],
+    "periodLabel": "2020 · ANC · Ramaphosa"
   }
 ]

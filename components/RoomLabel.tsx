@@ -1,6 +1,29 @@
+import guides from "@/lib/museum-audio.json";
+import passageSound from "@/lib/passage-sound.json";
 import type { MuseumFloorData } from "@/lib/museum-floors";
-import type { RoomStation, TopicRoom } from "@/lib/topic-rooms";
+import type { EraComparison, RoomStation, TopicRoom } from "@/lib/topic-rooms";
 import { CorrectionForm } from "./CorrectionForm";
+
+function ComparedRecords({ account }: { account: EraComparison }) {
+  return (
+    <div className="era-account">
+      <div className="era-columns">
+        {[account.earlier, account.later].map((period, i) => (
+          <section key={period.title}>
+            <p className="tour-label">
+              {i === 0 ? "Apartheid government" : "Democratic South Africa"}
+            </p>
+            <small>{period.label}</small>
+            <h3>{period.title}</h3>
+            <p>{period.body}</p>
+          </section>
+        ))}
+      </div>
+      <h3>What the records show</h3>
+      <p>{account.finding}</p>
+    </div>
+  );
+}
 
 export function RoomLabel({
   room,
@@ -8,20 +31,39 @@ export function RoomLabel({
   inbox,
   partner,
   visitPartner,
+  titleId = "room-panel-title",
 }: {
   room: TopicRoom;
   station: RoomStation;
   inbox: boolean;
   partner?: TopicRoom;
   visitPartner?: () => void;
+  titleId?: string;
 }) {
   return (
     <article className="reading-interior room-label-reading">
       <p className="tour-label">
         {room.title} <span> / </span> {station.kind}
       </p>
-      <h2 id="room-panel-title">{station.title}</h2>
+      <h2 id={titleId}>{station.title}</h2>
       {station.date && <p className="reading-place">{station.date}</p>}
+      {station.comparison && <ComparedRecords account={station.comparison} />}
+      {partner && !station.comparison && /compar/i.test(station.kind) && (
+        <div className="upper-pair">
+          {[room, partner]
+            .sort(
+              (a, b) =>
+                Number(a.periodLabel.slice(0, 4)) -
+                Number(b.periodLabel.slice(0, 4)),
+            )
+            .map((r) => (
+              <div key={r.id}>
+                <small>{r.periodLabel}</small>
+                <strong>{r.title}</strong>
+              </div>
+            ))}
+        </div>
+      )}
       {station.image && (
         <figure className="reader-print">
           <img src={station.image} alt={station.caption || station.title} />
@@ -33,11 +75,13 @@ export function RoomLabel({
           </figcaption>
         </figure>
       )}
-      <div className="tour-prose">
-        {station.body.split("\n\n").map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-      </div>
+      {!station.comparison && (
+        <div className="tour-prose">
+          {station.body.split("\n\n").map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+      )}
       {partner &&
         (station.id === "comparison" ||
           /compar|paired/i.test(station.kind)) && (
@@ -80,18 +124,41 @@ export function RoomLabel({
   );
 }
 
+function AudioTranscript({ roomId }: { roomId: string }) {
+  const guide = guides[roomId as keyof typeof guides];
+  return (
+    <details>
+      <summary>Room audio and transcript</summary>
+      <p>Original museum narration · synthetic voice</p>
+      <p>{guide.transcript}</p>
+      {"documentary" in guide && (
+        <>
+          <strong>{guide.documentary.title}</strong>
+          <p>{guide.documentary.transcript}</p>
+          <small>{guide.documentary.credit}</small>
+        </>
+      )}
+    </details>
+  );
+}
+
 export function RoomTranscript({ floors }: { floors: MuseumFloorData[] }) {
   const rooms = floors.flatMap((f) => f.rooms);
   return (
     <noscript>
       <style>
         {
-          ".virtual-tour,.tour-dialog{display:none!important}html,body{overflow:auto!important}"
+          ".virtual-tour,.tour-dialog,.museum-sound-controls{display:none!important}html,body{overflow:auto!important}"
         }
       </style>
       <section className="tour-without-js">
         <h1>Blood &amp; Betrayal</h1>
         <p>Choose a room to explore its photographs, stories and wall texts.</p>
+        <details>
+          <summary>Passage music · {passageSound.title}</summary>
+          <p>{passageSound.transcript}</p>
+          <small>{passageSound.credit}</small>
+        </details>
         <nav aria-label="Museum rooms">
           {floors.map((f) => (
             <div key={f.number} id={"floor/" + f.number}>
@@ -115,6 +182,7 @@ export function RoomTranscript({ floors }: { floors: MuseumFloorData[] }) {
               </p>
               <h2 id={"room/" + room.id}>{room.title}</h2>
               <p>{room.subtitle}</p>
+              <AudioTranscript roomId={room.id} />
               {room.stations.map((s) => (
                 <section key={s.id} data-station={s.id}>
                   <p className="tour-label">{s.kind}</p>
@@ -132,9 +200,11 @@ export function RoomTranscript({ floors }: { floors: MuseumFloorData[] }) {
                       </figcaption>
                     </figure>
                   )}
-                  {s.body.split("\n\n").map((p, j) => (
-                    <p key={j}>{p}</p>
-                  ))}
+                  {s.comparison ? (
+                    <ComparedRecords account={s.comparison} />
+                  ) : (
+                    s.body.split("\n\n").map((p, j) => <p key={j}>{p}</p>)
+                  )}
                   <details>
                     <summary>Sources</summary>
                     <ol>

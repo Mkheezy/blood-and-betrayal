@@ -17,6 +17,9 @@ export function LiftDirectory({
 }) {
   return (
     <div className="lift-directory">
+      <p className="lift-location">
+        LIFT · LEVEL {String(current).padStart(2, "0")} / 03
+      </p>
       <h2 id={titleId}>Choose a floor</h2>
       <ol>
         {floors.map((f) => (
@@ -32,7 +35,7 @@ export function LiftDirectory({
                 <small>
                   Floor {f.number}
                   {current === f.number &&
-                    (inRoom ? " · Return to hall" : " · You are here")}
+                    (inRoom ? " · Return to hall" : " · Hall entrance")}
                 </small>
                 <strong>{f.title}</strong>
                 <span>

@@ -90,3 +90,11 @@ The production build, TypeScript, all 11 unit and database tests, and all 29 Chr
 The hall labels use the typography, size and side placement from the eight-room edition at commit `22147b5`. Room photographs again have compact cards beside or just below their frames, and the written wall panels use their earlier typography. Cards that sit below a photograph clear the timber trim. Selecting a card opens its full reading. The floating plaque shortcut has been removed from the gallery view. The hall floor plan and the room’s Read wall label control provide alternative access to the same readings.
 
 The restored Marikana hall and room were compared side by side with their archived camera views. The production build, TypeScript, 11 unit and database tests and 29 browser tests passed, including direct plaque selection in the 3D and still-image tours.
+
+## The listening tour and the first-floor comparisons, 8 December 2026
+
+All eight first-floor rooms now have a paired historical reading. Each reading names the institutions and governments involved and cites the evidence for the connection. The new PEBCO Three and Collins Khosa rooms bring the tour to 14 rooms. The PEBCO account records the conflicting May dates in the TRC record. All three halls have a walkable lift landing. Both the physical doorway and the Back to hall button return visitors from a room.
+
+The passages play the museum’s instrumental performance of *Senzeni Na?*. In the Marikana room, visitors first hear Wendy Pretorius in a 2019 VOA interview. The Fees Must Fall room includes a credited Citizen FMF recording from outside Parliament in October 2015. The listening guide identifies the subject, year, source and recording rights. Each room also has a labelled synthetic reading and an in-place transcript. A browser check decoded all 17 local MP3 files. A separate audio-signal check confirmed playback at the default 45% gain, a reduction to 15% and silence after pausing.
+
+The production build, TypeScript, 12 unit and database tests and 35 browser tests passed. Browser coverage included desktop and phone navigation, three-dimensional and still-image lift landings, both return routes, transcript access, audio transitions and the HTML readings available without JavaScript.

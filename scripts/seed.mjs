@@ -3,6 +3,7 @@ import { records, people, photos } from "../lib/catalog.js";
 import { holdings, galleryClaims } from "./exhibition-records.mjs";
 import {
   floorPhotoUses,
+  museumAudio,
   tourCases,
   tourClaims,
   tourPhotos,
@@ -201,6 +202,21 @@ for (const photo of tourPhotos) {
   });
   if (photo.plateId)
     addPhotoProvenance(photo, photo.id, { plate_id: photo.plateId });
+}
+for (const track of museumAudio) {
+  add("media_assets", {
+    id: track.id,
+    caption: track.title,
+    copyright_holder: track.credit,
+    source_url: track.source,
+    alt: track.transcript,
+  });
+  add("media_permissions", {
+    id: track.id + ":license",
+    asset_id: track.id,
+    licence: track.license,
+    terms_url: track.terms,
+  });
 }
 for (const use of floorPhotoUses) {
   addPhotoProvenance(use, use.mediaId, {

@@ -414,7 +414,7 @@
     font-size: 20px;
   }
 }
-@media (max-width: 390px) {
+@media (max-width: 345px) {
   .tour-header nav .nav-lift span {
     display: none;
   }
@@ -480,4 +480,254 @@
   .static-work {
     display: none;
   }
+}
+
+.compare-shortcut {
+  position: absolute;
+  inset: clamp(16px, 3vh, 32px) clamp(16px, 3.1vw, 58px) auto auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 1px solid #b4a184;
+  background: #23231f;
+  color: #f3e9da;
+  font:
+    500 13px/1.3 Inter,
+    sans-serif;
+}
+.compare-shortcut:hover,
+.compare-shortcut:focus-visible {
+  background: #444034;
+}
+.era-account {
+  margin: 26px 0;
+  color: #ece4d6;
+}
+.era-account h3 {
+  margin: 14px 0 8px;
+  font:
+    26px/1.12 Georgia,
+    serif;
+}
+.era-account p:not(.tour-label) {
+  margin: 0;
+  font:
+    18px/1.55 Georgia,
+    serif;
+}
+.era-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 0 0 26px;
+}
+.era-columns section {
+  border-top: 2px solid #a79373;
+  padding: 15px 0 0;
+}
+.era-columns section + section {
+  border-color: #a9af9f;
+}
+.era-columns .tour-label {
+  margin: 0 0 8px;
+  color: #f1e5cb;
+}
+.era-columns small {
+  color: #c9bcaa;
+  font:
+    12px/1.5 "IBM Plex Mono",
+    monospace;
+}
+.room-exit {
+  min-height: 40px;
+  color: #f3e7ce;
+}
+.lift-directory .lift-location {
+  color: #d6c092;
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
+  font:
+    12px/1.5 "IBM Plex Mono",
+    monospace;
+}
+.lift-arrival .car-indicator {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #22221e;
+  padding: 12px 19px;
+  border: 1px solid #8c7858;
+  font:
+    16px/1.4 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  color: #ffdd99;
+}
+@media (max-width: 650px) {
+  .compare-shortcut {
+    inset: 12px 12px auto auto;
+    font-size: 12px;
+    min-height: 36px;
+    padding: 6px 9px;
+  }
+  .topic-room .room-hud,
+  .main-hall .floor-label {
+    max-width: calc(100% - 156px);
+    line-height: 1.4;
+  }
+  .era-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+.upper-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin: 20px 0;
+  padding: 16px 0;
+  border-block: 1px solid #756857;
+}
+.upper-pair small,
+.upper-pair strong {
+  display: block;
+}
+.upper-pair small {
+  margin: 0 0 7px;
+  font:
+    12px/1.4 "IBM Plex Mono",
+    monospace;
+  color: #d3c2a5;
+}
+.upper-pair strong {
+  font:
+    22px/1.2 Georgia,
+    serif;
+}
+.museum-sound-controls {
+  position: fixed;
+  right: clamp(16px, 3.1vw, 58px);
+  bottom: 101px;
+  z-index: 3;
+  display: flex;
+  border: 1px solid #998a71;
+  background: #20211eeb;
+  color: #eae1d1;
+}
+.museum-sound-controls button,
+.audio-transport button,
+.audio-field button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 10px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font:
+    500 12px/1.4 Inter,
+    sans-serif;
+  cursor: pointer;
+}
+.museum-sound-controls .sound-notes {
+  border-left: 1px solid #766c5b;
+}
+.museum-sound-controls button:hover,
+.museum-sound-controls button:focus-visible,
+.sound-switch[aria-pressed="true"] {
+  background: #3a372f;
+  color: #f7e1ae;
+}
+.museum-sound-controls button:focus-visible {
+  outline: 2px solid #f3c575;
+  outline-offset: 2px;
+}
+.sound-dialog {
+  max-width: min(680px, 95vw);
+}
+.sound-dialog h3 {
+  font:
+    24px/1.2 Georgia,
+    serif;
+  margin: 23px 0 8px;
+}
+.sound-dialog section > p:not(.tour-label):not(.audio-credit) {
+  font:
+    18px/1.55 Georgia,
+    serif;
+  margin: 9px 0 18px;
+}
+.audio-credit {
+  color: #d1c0a8;
+  font:
+    13px/1.5 Inter,
+    sans-serif;
+}
+.audio-transport {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+  padding: 14px 0;
+  border-block: 1px solid #746957;
+}
+.audio-transport button,
+.audio-field button {
+  border: 1px solid #96856c;
+  color: #f2e5d4;
+}
+.audio-transport label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.audio-transport input {
+  width: 90px;
+  accent-color: #bca57e;
+}
+.audio-transport output {
+  min-width: 34px;
+}
+.audio-field {
+  border-top: 1px solid #746957;
+  padding-top: 18px;
+}
+@media (max-width: 650px) {
+  .museum-sound-controls {
+    right: 12px;
+    bottom: 86px;
+  }
+  .museum-sound-controls button {
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+  .main-hall .comparison-intro {
+    bottom: 52px;
+    max-width: 78%;
+    padding: 9px 12px;
+  }
+  .initial-orientation.room-instruction {
+    bottom: 52px;
+  }
+}
+.playing-credit {
+  position: absolute;
+  right: -1px;
+  bottom: calc(100% + 4px);
+  width: max-content;
+  max-width: 215px;
+  background: #20211eeb;
+  color: #f0e7d8;
+  border: 1px solid #81755f;
+  padding: 6px 9px;
+  font:
+    11px/1.35 Inter,
+    sans-serif;
 }

@@ -230,7 +230,7 @@ export function mountTourSpace(
   [boxGeometry, planeGeometry, cylinder].forEach((g) => geometries.add(g));
   let disposed = false;
   let animation = 0;
-  let progress = T.MathUtils.clamp(options.initial, 0, works.length);
+  let progress = T.MathUtils.clamp(options.initial, 0, works.length + 1);
   let yaw = 0;
   let pitch = 0;
   let strafe = 0;
@@ -743,6 +743,36 @@ export function mountTourSpace(
   // One bank greets visitors in the vestibule. A second closes the sightline.
   liftLanding(-firstSide * 5.76, FIRST_Z + 5.25, (firstSide * Math.PI) / 2);
   liftLanding(0, endZ + 0.45, 0);
+  const landing = group(0, 0, endZ + 0.63);
+  const directory = ink(560, 630);
+  const dc = directory.context;
+  dc.fillStyle = "#262923";
+  dc.fillRect(0, 0, 560, 630);
+  dc.fillStyle = "#dfd3b9";
+  dc.font = "bold 38px sans-serif";
+  dc.fillText("GALLERY FLOORS", 35, 63);
+  ["After 1994", "State custody", "Public gatherings"].forEach((name, i) => {
+    const y = 181 + i * 158;
+    dc.strokeStyle = "#a69168";
+    dc.strokeRect(34, y - 77, 490, 1);
+    dc.fillStyle = i + 1 === level ? "#f9d687" : "#d8d2c4";
+    dc.font = "56px Georgia";
+    dc.fillText("0" + (i + 1), 36, y);
+    dc.font = "34px sans-serif";
+    dc.fillText(name, 132, y - 3);
+  });
+  directory.map.needsUpdate = true;
+  box(landing, steel, -2.25, 1.89, 0, 1.32, 1.49, 0.1);
+  const indexSign = decal(
+    landing,
+    basic("#ffffff", directory.map),
+    -2.25,
+    1.89,
+    0.07,
+    1.26,
+    1.42,
+  );
+  liftTargets.push(indexSign);
   const directionSign = group(0, 0, FIRST_Z + 0.88);
   for (const x of [-0.6, 0.6])
     box(directionSign, steel, x, 5.14, 0, 0.027, 1.04, 0.027);
@@ -1046,6 +1076,12 @@ export function mountTourSpace(
       aim.set(0, 2.14, FIRST_Z - 2.0);
       return;
     }
+    if (index > works.length) {
+      const depth = Math.max(4.35, 2.0 / (camera.aspect * halfTan));
+      eye.set(0.15, 1.68, endZ + depth);
+      aim.set(0, 1.95, endZ + 0.45);
+      return;
+    }
     const f = frames[index - 1];
     const distance = Math.max(
       3.88,
@@ -1069,7 +1105,7 @@ export function mountTourSpace(
     animation = 0;
     if (disposed || !host.clientWidth || !host.clientHeight) return;
     const left = Math.floor(progress);
-    const right = Math.min(works.length, left + 1);
+    const right = Math.min(works.length + 1, left + 1);
     const t = progress - left;
     const eased = t * t * (3 - 2 * t);
     cameraStop(left, posA, aimA);
@@ -1245,7 +1281,7 @@ export function mountTourSpace(
     getLiftHotspots: () =>
       projectTargets(liftTargets).map((item) => item.polygon),
     move(next: number, lookYaw: number, lookPitch: number, lateral = 0) {
-      next = T.MathUtils.clamp(next, 0, works.length);
+      next = T.MathUtils.clamp(next, 0, works.length + 1);
       lookPitch = T.MathUtils.clamp(lookPitch, -1.27, 1.27);
       if (
         progress === next &&

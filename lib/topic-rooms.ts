@@ -8,12 +8,25 @@ import hospital from "./room-plates/thembisa-hospital.json";
 import deokaran from "./room-plates/deokaran.json";
 import usindiso from "./room-plates/usindiso.json";
 
+import comparisons from "./first-floor-comparisons.json";
+
+type Period = { label: string; title: string; body: string };
+export type EraComparison = {
+  title: string;
+  earlier: Period;
+  later: Period;
+  finding: string;
+  sources: Source[];
+  relatedRoom?: string;
+};
+const firstFloorComparisons: Record<string, EraComparison> = comparisons;
 type Source = { title: string; url: string };
 export type RoomStation = {
   id: string;
   title: string;
   kind: string;
   body: string;
+  comparison?: EraComparison;
   sources: Source[];
   image?: string;
   caption?: string;
@@ -24,6 +37,7 @@ export type RoomStation = {
   date?: string;
 };
 export type TopicRoom = {
+  periodLabel: string;
   id: string;
   title: string;
   subtitle: string;
@@ -150,25 +164,33 @@ export const topicRooms: TopicRoom[] = tourWorks.map((work) => {
     passage(work, h.record, "record", "Public record"),
     ...plates.slice(1),
   );
-  if (work.comparison) {
-    const c = work.comparison;
-    stations.push({
-      id: "comparison",
-      title: c.title,
-      kind: "Historical comparison",
-      image: c.image,
-      body: c.text,
-      caption: c.caption,
-      credit: c.credit,
-      license: c.license,
-      photoSource: c.url,
-      sources: work.sources,
-    });
-  }
+  const comparison = firstFloorComparisons[work.id];
+  const print = work.comparison;
+  stations.push({
+    id: "comparison",
+    title: comparison.title,
+    kind: "Historical comparison",
+    body: [
+      comparison.earlier.title + ". " + comparison.earlier.body,
+      comparison.later.title + ". " + comparison.later.body,
+      comparison.finding,
+    ].join("\n\n"),
+    comparison,
+    sources: comparison.sources,
+    ...(print && {
+      image: print.image,
+      caption: print.caption,
+      credit: print.credit,
+      license: print.license,
+      photoSource: print.url,
+    }),
+  });
   return {
     id: work.id,
     title: work.title,
     subtitle: h.subtitle,
+    pairedRoom: comparison.relatedRoom,
+    periodLabel: comparison.later.label,
     accent: h.accent,
     stations,
   };

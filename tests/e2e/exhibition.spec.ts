@@ -34,6 +34,8 @@ const rooms: [string, string, number?][] = [
   ["Usindiso", "usindiso"],
   ["Biko", "biko", 2],
   ["Macia", "mido-macia", 2],
+  ["PEBCO", "pebco-three", 2],
+  ["Khosa", "collins-khosa", 2],
   ["Sharpeville", "sharpeville", 3],
   ["Ntumba", "mthokozisi-ntumba", 3],
 ];

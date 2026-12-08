@@ -2886,7 +2886,7 @@
     "station_id": "sharpeville-findings",
     "station_title": "What the commission found",
     "paired_case_id": "mthokozisi-ntumba",
-    "text": "Police witnesses described officers firing spontaneously after stones were thrown. The Truth and Reconciliation Commission weighed that account against testimony from people in the crowd. It found that police deliberately opened fire on an unarmed, peaceful gathering, gave no order to disperse and kept firing as people fled. Sixty-nine people died. Many of the dead and wounded had been shot in the back.",
+    "text": "Police witnesses described officers firing spontaneously after stones were thrown. The Truth and Reconciliation Commission weighed that account against testimony from people in the crowd. It found that police deliberately opened fire on an unarmed, peaceful gathering, gave no order to disperse and kept firing as people fled. The commonly cited death toll is 69. In September 2026, GroundUp reported at least 91 deaths in its coverage of a civil claim by survivors and relatives. Many of the dead and wounded had been shot in the back.",
     "event_date": null,
     "citations": [
       {
@@ -2901,6 +2901,13 @@
         "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540",
         "title": "Truth and Reconciliation Commission · Findings on the Sharpeville massacre, printed page 537",
         "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-cd3249806226a138",
+        "url": "https://groundup.org.za/article/sharpeville/",
+        "title": "GroundUp · Sharpeville survivors and relatives launch a civil claim, 3 September 2026",
+        "tier": 2,
         "publication_date": null
       }
     ],
@@ -3698,5 +3705,1717 @@
       }
     ],
     "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:pebco-three:airport:caption",
+    "case_id": "pebco-three",
+    "floor_id": "custody",
+    "station_id": "airport",
+    "station_title": "The men who went to the airport",
+    "paired_case_id": "collins-khosa",
+    "media_id": "floor:custody:pebco-three:airport",
+    "text": "The terminal at Port Elizabeth Airport, photographed on 20 November 2014, twenty-nine years after the abduction.",
+    "event_date": "20 November 2014",
+    "citations": [
+      {
+        "id": "tour-source-37e8a46393bc7daf",
+        "url": "https://commons.wikimedia.org/wiki/File:Port_Elizabeth_Airport,_Terminal_Building.jpg",
+        "title": "Wikimedia Commons · Bair175 · original photograph and licence",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:custody:pebco-three:airport:reading",
+    "case_id": "pebco-three",
+    "floor_id": "custody",
+    "station_id": "airport",
+    "station_title": "The men who went to the airport",
+    "paired_case_id": "collins-khosa",
+    "media_id": "floor:custody:pebco-three:airport",
+    "text": "Sipho Hashe, Champion Galela and Qaqawuli Godolozi helped organise Black residents of Port Elizabeth over rents and representation. Hashe, a former Robben Island prisoner and a father of four, was PEBCO’s general secretary. Godolozi worked as a clerk and served as president. Galela was organising secretary. On 8 May 1985 a false message drew the three men to the airport. They never came home.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-c8da37a029e909b0",
+        "url": "https://unfinishedtrc.co.za/pebco-3/",
+        "title": "Foundation for Human Rights · Family profiles, affidavits and the October 2026 inquest record",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-9a42f148299253b3",
+        "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm",
+        "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-37e8a46393bc7daf",
+        "url": "https://commons.wikimedia.org/wiki/File:Port_Elizabeth_Airport,_Terminal_Building.jpg",
+        "title": "Wikimedia Commons · Bair175 · original photograph and licence",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:pebco-three:witness:reading",
+    "case_id": "pebco-three",
+    "floor_id": "custody",
+    "station_id": "witness",
+    "station_title": "What the baggage handler saw",
+    "paired_case_id": "collins-khosa",
+    "text": "Norman Fesi, a baggage handler, described looking through a large window and seeing police take the men away. He saw Godolozi put into one vehicle and his companions into another. Police later said Fesi had lied and suggested that the men had left South Africa. Their families had to live with that account while the officers who knew where the men had gone kept silent.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-9a42f148299253b3",
+        "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm",
+        "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+        "tier": 1,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:pebco-three:post-chalmers:caption",
+    "case_id": "pebco-three",
+    "floor_id": "custody",
+    "station_id": "post-chalmers",
+    "station_title": "The record at Post Chalmers",
+    "paired_case_id": "collins-khosa",
+    "media_id": "floor:custody:pebco-three:post-chalmers",
+    "text": "A stretch of the Great Fish River, photographed on 3 August 2013. The photographer documents the landscape.",
+    "event_date": "3 August 2013",
+    "citations": [
+      {
+        "id": "tour-source-5a0aa291d4493175",
+        "url": "https://commons.wikimedia.org/wiki/File:Groot-visriver_-_panoramio.jpg",
+        "title": "Wikimedia Commons · landagent · original photograph and licence",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:custody:pebco-three:post-chalmers:reading",
+    "case_id": "pebco-three",
+    "floor_id": "custody",
+    "station_id": "post-chalmers",
+    "station_title": "The record at Post Chalmers",
+    "paired_case_id": "collins-khosa",
+    "media_id": "floor:custody:pebco-three:post-chalmers",
+    "text": "The Truth and Reconciliation Commission traced the men to a disused police station outside Cradock. It attributed the operation to the Port Elizabeth Security Branch, assisted by men from Vlakplaas. Witnesses disagreed about the men’s final hours. The Commission recorded both versions and identified the Fish River in the disposal of their remains. This landscape photograph gives the river a place in the room. The precise disposal site is unconfirmed here.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "reader-report2",
+        "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+        "publisher": "Truth and Reconciliation Commission",
+        "locator": "Presented 29 October 1998 · gross human rights violations and state security practices",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+      },
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-5a0aa291d4493175",
+        "url": "https://commons.wikimedia.org/wiki/File:Groot-visriver_-_panoramio.jpg",
+        "title": "Wikimedia Commons · landagent · original photograph and licence",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:pebco-three:public-hearing:reading",
+    "case_id": "pebco-three",
+    "floor_id": "custody",
+    "station_id": "public-hearing",
+    "station_title": "Eleven years before the hearing",
+    "paired_case_id": "collins-khosa",
+    "text": "In 1996 the families could speak in public before the TRC. One woman recalled her husband bringing home food to cook before he left for the airport. She gave the date as 8 May, consistent with the regional TRC report. Volume 2 gives 11 May. In October 2026 the Gqeberha High Court held the first sitting of a joint inquest. The families’ case archive preserves the court recordings, the dates of the site inspections and a statement by Hashe’s daughter Phumeza Mandisa Hashe.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-9a42f148299253b3",
+        "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm",
+        "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-report2",
+        "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+        "publisher": "Truth and Reconciliation Commission",
+        "locator": "Presented 29 October 1998 · gross human rights violations and state security practices",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+      },
+      {
+        "id": "tour-source-c8da37a029e909b0",
+        "url": "https://unfinishedtrc.co.za/pebco-3/",
+        "title": "Foundation for Human Rights · Family profiles, affidavits and the October 2026 inquest record",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:pebco-three:comparison:reading",
+    "case_id": "pebco-three",
+    "floor_id": "custody",
+    "station_id": "comparison",
+    "station_title": "Who can challenge an official account?",
+    "paired_case_id": "collins-khosa",
+    "text": "Under P. W. Botha’s National Party government, a police security branch abducted three political organisers and concealed their deaths. During the 2020 lockdown under Cyril Ramaphosa’s ANC government, Collins Khosa’s relatives described uniformed soldiers assaulting him at home. They brought an urgent application while witnesses were alive and an investigation was still possible. Their court order and the PEBCO families’ TRC testimony show what two different generations could put on the public record.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "reader-report2",
+        "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+        "publisher": "Truth and Reconciliation Commission",
+        "locator": "Presented 29 October 1998 · gross human rights violations and state security practices",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+      },
+      {
+        "id": "tour-source-9a42f148299253b3",
+        "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm",
+        "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-2a95a76c8ffb9797",
+        "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf",
+        "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-1eda1441b9402aeb",
+        "url": "https://groundup.org.za/article/judge-reprimands-ministers-police-and-defence-lockdown-brutality/",
+        "title": "GroundUp · The High Court’s orders on lockdown enforcement, 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:collins-khosa:alexandra:caption",
+    "case_id": "collins-khosa",
+    "floor_id": "custody",
+    "station_id": "alexandra",
+    "station_title": "A home in Alexandra",
+    "paired_case_id": "pebco-three",
+    "media_id": "floor:custody:collins-khosa:alexandra",
+    "text": "A traffic circle in Alexandra on 7 March 2020, before the national lockdown. This view locates the township. The photographer does not identify Khosa’s home.",
+    "event_date": "7 March 2020",
+    "citations": [
+      {
+        "id": "tour-source-091687e6f6da3e20",
+        "url": "https://commons.wikimedia.org/wiki/File:Traffic_circle_in_Alexandra,_GA,_South_Africa.jpg",
+        "title": "Wikimedia Commons · Gsalamander · original photograph and licence",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:custody:collins-khosa:alexandra:reading",
+    "case_id": "collins-khosa",
+    "floor_id": "custody",
+    "station_id": "alexandra",
+    "station_title": "A home in Alexandra",
+    "paired_case_id": "pebco-three",
+    "media_id": "floor:custody:collins-khosa:alexandra",
+    "text": "Collins Khosa was forty, a father of three and a bakery employee. On 10 April 2020 he was at home in Alexandra during the first national COVID-19 lockdown. The family’s application describes a camping chair and part of a drink in the yard. Soldiers accused members of the household of breaking lockdown rules. His relatives would later ask a court to account for what happened in a space where they had expected to be safe.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7a6cd204936a9a80",
+        "url": "https://groundup.org.za/article/covid-19-family-dead-man-ask-court-rule-against-police-and-army/",
+        "title": "GroundUp · The family’s affidavits, 22 April 2020",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-2a95a76c8ffb9797",
+        "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf",
+        "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-091687e6f6da3e20",
+        "url": "https://commons.wikimedia.org/wiki/File:Traffic_circle_in_Alexandra,_GA,_South_Africa.jpg",
+        "title": "Wikimedia Commons · Gsalamander · original photograph and licence",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:collins-khosa:household:reading",
+    "case_id": "collins-khosa",
+    "floor_id": "custody",
+    "station_id": "household",
+    "station_title": "What the family put in writing",
+    "paired_case_id": "pebco-three",
+    "text": "Khosa’s partner described soldiers pouring beer over his head and assaulting him outside the house. His brother-in-law was also assaulted, according to the family papers. Neighbours said they had made recordings and soldiers forced them to delete the footage. Khosa died later that day. In the family’s application, the recorded cause of death was a blunt force head injury. Witness statements became crucial to establishing the sequence at the house.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7a6cd204936a9a80",
+        "url": "https://groundup.org.za/article/covid-19-family-dead-man-ask-court-rule-against-police-and-army/",
+        "title": "GroundUp · The family’s affidavits, 22 April 2020",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-2a95a76c8ffb9797",
+        "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf",
+        "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:collins-khosa:petition:reading",
+    "case_id": "collins-khosa",
+    "floor_id": "custody",
+    "station_id": "petition",
+    "station_title": "What the family asked for",
+    "paired_case_id": "pebco-three",
+    "text": "The family sought protection for other civilians as well as an investigation into Khosa’s death. They asked the courts to direct the ministers responsible for police and defence to explain when force could be used and how people could complain about it. After their request for direct access to the Constitutional Court failed, they brought the matter as an urgent application in the High Court in Pretoria.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7a6cd204936a9a80",
+        "url": "https://groundup.org.za/article/covid-19-family-dead-man-ask-court-rule-against-police-and-army/",
+        "title": "GroundUp · The family’s affidavits, 22 April 2020",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-1eda1441b9402aeb",
+        "url": "https://groundup.org.za/article/judge-reprimands-ministers-police-and-defence-lockdown-brutality/",
+        "title": "GroundUp · The High Court’s orders on lockdown enforcement, 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-2a95a76c8ffb9797",
+        "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf",
+        "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:collins-khosa:orders:caption",
+    "case_id": "collins-khosa",
+    "floor_id": "custody",
+    "station_id": "orders",
+    "station_title": "The order of 15 May",
+    "paired_case_id": "pebco-three",
+    "media_id": "floor:custody:mido-macia:pretoria",
+    "text": "The Palace of Justice on Church Square, Pretoria, photographed in 2011. A view of the High Court precinct, nine years before the Khosa ruling.",
+    "event_date": "27 April 2011",
+    "citations": [
+      {
+        "id": "tour-source-0a6dd4d837e7e353",
+        "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+        "title": "Wikimedia Commons · The Palace of Justice in Pretoria",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:custody:collins-khosa:orders:reading",
+    "case_id": "collins-khosa",
+    "floor_id": "custody",
+    "station_id": "orders",
+    "station_title": "The order of 15 May",
+    "paired_case_id": "pebco-three",
+    "media_id": "floor:custody:mido-macia:pretoria",
+    "text": "Judge Hans Fabricius directed the authorities to suspend personnel implicated in the incident pending investigation. He ordered that instructions on the prohibition of torture and the use of minimum force be communicated to law-enforcement personnel. The order also required a publicly accessible complaints mechanism. These were enforceable directions to the state during lockdown. This civil proceeding did not determine an individual soldier’s criminal guilt. The Military Ombud later reported completing its investigation. In December 2023 the family’s separate damages claim was reported as pending.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-2a95a76c8ffb9797",
+        "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf",
+        "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-1eda1441b9402aeb",
+        "url": "https://groundup.org.za/article/judge-reprimands-ministers-police-and-defence-lockdown-brutality/",
+        "title": "GroundUp · The High Court’s orders on lockdown enforcement, 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-0a6dd4d837e7e353",
+        "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+        "title": "Wikimedia Commons · The Palace of Justice in Pretoria",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-b75dcff463ff9e37",
+        "url": "https://pmg.org.za/committee-meeting/33085/",
+        "title": "Parliamentary Monitoring Group · Defence committee briefing on the Military Ombud’s investigation",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-1a6e2cca7728ea29",
+        "url": "https://www.polity.org.za/article/cash-strapped-sandf-sued-for-millions-as-soldiers-assault-harass-murder-civilians-2023-12-19",
+        "title": "News24 via Polity · Defence minister’s account of the pending civil claim, 19 December 2023",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:collins-khosa:comparison:reading",
+    "case_id": "collins-khosa",
+    "floor_id": "custody",
+    "station_id": "comparison",
+    "station_title": "From a family statement to a public record",
+    "paired_case_id": "pebco-three",
+    "text": "In 1985 the PEBCO families had an eyewitness to a police abduction and no public admission of where their relatives had gone. In 2020 Khosa’s family could invoke the Bill of Rights and obtain a court order within weeks. A civilian had still died after an encounter with armed state personnel. The speed and legal force of the family’s remedy are part of the history alongside his death.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-9a42f148299253b3",
+        "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm",
+        "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-2a95a76c8ffb9797",
+        "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf",
+        "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "first-floor:marikana:apartheid",
+    "case_id": "marikana",
+    "station_id": "comparison",
+    "text": "1960 · National Party · Verwoerd · Sharpeville. Black residents gathered at the police station to challenge the pass laws. Police opened fire. The commonly cited death toll is 69. Reporting on the families’ civil claim in 2026, GroundUp put it at 91 or more. The TRC found that many of the dead and wounded had been shot in the back.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-5202785ab2e1aa91",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540",
+        "title": "TRC final report · Vol. 3, Sharpeville findings, p. 537",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-families",
+        "title": "Marikana Commission of Inquiry · Heads of argument on behalf of the families of the deceased",
+        "publisher": "Marikana Commission of Inquiry",
+        "locator": "Paragraphs 10.2–10.2.4, printed pages 20–21. Family statement presented 13 August 2014, Exhibit KKKK11.",
+        "url": "https://www.justice.gov.za/comm-mrk/docs/201411-HoA-Families.pdf"
+      },
+      {
+        "id": "source-marikana",
+        "title": "Department of Justice · Marikana Commission of Inquiry",
+        "url": "https://www.justice.gov.za/comm-mrk/"
+      },
+      {
+        "id": "source-constitution",
+        "title": "Department of Justice · Constitution of the Republic of South Africa, 1996",
+        "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf"
+      },
+      {
+        "id": "tour-source-cd3249806226a138",
+        "url": "https://groundup.org.za/article/sharpeville/",
+        "title": "GroundUp · Sharpeville survivors and relatives launch a civil claim, 3 September 2026",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:marikana:democracy",
+    "case_id": "marikana",
+    "station_id": "comparison",
+    "text": "2012 · ANC · Zuma · Marikana. Rock-drill operators on the platinum belt wanted a wage they could take home to their families. On 16 August, South African Police Service officers shot and killed 34 mineworkers. Among them was Mgcineni Noki, whose earnings supported eight relatives.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-5202785ab2e1aa91",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540",
+        "title": "TRC final report · Vol. 3, Sharpeville findings, p. 537",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-families",
+        "title": "Marikana Commission of Inquiry · Heads of argument on behalf of the families of the deceased",
+        "publisher": "Marikana Commission of Inquiry",
+        "locator": "Paragraphs 10.2–10.2.4, printed pages 20–21. Family statement presented 13 August 2014, Exhibit KKKK11.",
+        "url": "https://www.justice.gov.za/comm-mrk/docs/201411-HoA-Families.pdf"
+      },
+      {
+        "id": "source-marikana",
+        "title": "Department of Justice · Marikana Commission of Inquiry",
+        "url": "https://www.justice.gov.za/comm-mrk/"
+      },
+      {
+        "id": "source-constitution",
+        "title": "Department of Justice · Constitution of the Republic of South Africa, 1996",
+        "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf"
+      },
+      {
+        "id": "tour-source-cd3249806226a138",
+        "url": "https://groundup.org.za/article/sharpeville/",
+        "title": "GroundUp · Sharpeville survivors and relatives launch a civil claim, 3 September 2026",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:marikana:finding",
+    "case_id": "marikana",
+    "station_id": "comparison",
+    "text": "In both places, families had to reconstruct why police used lethal force against people who had gathered in public. By 2012 peaceful assembly was a constitutional right. The Farlam Commission examined the police operation under that new legal order.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-5202785ab2e1aa91",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540",
+        "title": "TRC final report · Vol. 3, Sharpeville findings, p. 537",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-families",
+        "title": "Marikana Commission of Inquiry · Heads of argument on behalf of the families of the deceased",
+        "publisher": "Marikana Commission of Inquiry",
+        "locator": "Paragraphs 10.2–10.2.4, printed pages 20–21. Family statement presented 13 August 2014, Exhibit KKKK11.",
+        "url": "https://www.justice.gov.za/comm-mrk/docs/201411-HoA-Families.pdf"
+      },
+      {
+        "id": "source-marikana",
+        "title": "Department of Justice · Marikana Commission of Inquiry",
+        "url": "https://www.justice.gov.za/comm-mrk/"
+      },
+      {
+        "id": "source-constitution",
+        "title": "Department of Justice · Constitution of the Republic of South Africa, 1996",
+        "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf"
+      },
+      {
+        "id": "tour-source-cd3249806226a138",
+        "url": "https://groundup.org.za/article/sharpeville/",
+        "title": "GroundUp · Sharpeville survivors and relatives launch a civil claim, 3 September 2026",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:andries-tatane:apartheid",
+    "case_id": "andries-tatane",
+    "station_id": "comparison",
+    "text": "1985 · National Party · P. W. Botha · The Langa funeral march. On 21 March, mourners left Langa township intending to attend a funeral in KwaNobuhle. Police blocked their route through Uitenhage and opened fire. The Kannemeyer Commission recorded twenty dead and found that most of those shot had been hit in the back.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§170–176, Langa massacre",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-tatane-law",
+        "title": "Daily Maverick · Police brutality and the mass amnesia that threatens to obscure it",
+        "publisher": "Daily Maverick",
+        "locator": "22 July 2013 · report on the acquittals",
+        "url": "https://www.dailymaverick.co.za/article/2013-07-22-police-brutality-and-the-mass-amnesia-that-threatens-to-obscure-it/"
+      },
+      {
+        "id": "source-andries-tatane",
+        "title": "Mail & Guardian · Who was Andries Tatane?",
+        "url": "https://mg.co.za/article/2011-04-21-who-was-andries-tatane/"
+      },
+      {
+        "id": "source-constitution",
+        "title": "Department of Justice · Constitution of the Republic of South Africa, 1996",
+        "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:andries-tatane:democracy",
+    "case_id": "andries-tatane",
+    "station_id": "comparison",
+    "text": "2011 · ANC · Zuma · Andries Tatane in Ficksburg. Tatane, a community newspaper publisher, joined a march over public services. He died after officers assaulted him and rubber rounds struck his chest. Television viewers saw police surrounding him. Seven officers stood trial and were acquitted in 2013.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§170–176, Langa massacre",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-tatane-law",
+        "title": "Daily Maverick · Police brutality and the mass amnesia that threatens to obscure it",
+        "publisher": "Daily Maverick",
+        "locator": "22 July 2013 · report on the acquittals",
+        "url": "https://www.dailymaverick.co.za/article/2013-07-22-police-brutality-and-the-mass-amnesia-that-threatens-to-obscure-it/"
+      },
+      {
+        "id": "source-andries-tatane",
+        "title": "Mail & Guardian · Who was Andries Tatane?",
+        "url": "https://mg.co.za/article/2011-04-21-who-was-andries-tatane/"
+      },
+      {
+        "id": "source-constitution",
+        "title": "Department of Justice · Constitution of the Republic of South Africa, 1996",
+        "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:andries-tatane:finding",
+    "case_id": "andries-tatane",
+    "station_id": "comparison",
+    "text": "The right to peaceful protest changed between these marches. In each case a family could identify the police presence on the street. Establishing responsibility for a particular death required a separate finding.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§170–176, Langa massacre",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-tatane-law",
+        "title": "Daily Maverick · Police brutality and the mass amnesia that threatens to obscure it",
+        "publisher": "Daily Maverick",
+        "locator": "22 July 2013 · report on the acquittals",
+        "url": "https://www.dailymaverick.co.za/article/2013-07-22-police-brutality-and-the-mass-amnesia-that-threatens-to-obscure-it/"
+      },
+      {
+        "id": "source-andries-tatane",
+        "title": "Mail & Guardian · Who was Andries Tatane?",
+        "url": "https://mg.co.za/article/2011-04-21-who-was-andries-tatane/"
+      },
+      {
+        "id": "source-constitution",
+        "title": "Department of Justice · Constitution of the Republic of South Africa, 1996",
+        "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:fees-must-fall:apartheid",
+    "case_id": "fees-must-fall",
+    "station_id": "comparison",
+    "text": "1976 · National Party · Vorster · Schoolchildren in Soweto. Pupils marched against the compulsory use of Afrikaans in teaching. Police opened fire. Hector Pieterson was among the children killed. His sister Antoinette Sithole was with him.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "source-soweto",
+        "title": "South African History Online · The June 16 Soweto Youth Uprising",
+        "url": "https://www.sahistory.org.za/article/june-16-soweto-youth-uprising"
+      },
+      {
+        "id": "tour-source-451b03ea6c7a1f7a",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/",
+        "title": "Mail & Guardian · TUT spokesperson on Phehla’s studies and the collision, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-73e6eef7d31950b0",
+        "url": "https://businesstech.co.za/news/lifestyle/140933/student-killed-in-feesmustfall-protests/",
+        "title": "BusinessTech · Police account of the collision between the campuses, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-6ad84cab5903ff60",
+        "url": "https://www.gov.za/speeches/passing-student-leader-21-oct-2016-0000",
+        "title": "The Presidency · Condolences on the death of the student leader, 21 October 2016",
+        "tier": 1,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-b0763419602fd9c7",
+        "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+        "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+        "tier": 2,
+        "publication_date": "2021-03-10"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:fees-must-fall:democracy",
+    "case_id": "fees-must-fall",
+    "station_id": "comparison",
+    "text": "2016 · ANC · Zuma · Benjamin Phehla in Soshanguve. University students challenged fees and financial exclusion. A vehicle struck Benjamin Phehla during a gathering in Soshanguve. He was a student leader. His university said it was unclear whether he was taking part in the gathering at the time.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "source-soweto",
+        "title": "South African History Online · The June 16 Soweto Youth Uprising",
+        "url": "https://www.sahistory.org.za/article/june-16-soweto-youth-uprising"
+      },
+      {
+        "id": "tour-source-451b03ea6c7a1f7a",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/",
+        "title": "Mail & Guardian · TUT spokesperson on Phehla’s studies and the collision, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-73e6eef7d31950b0",
+        "url": "https://businesstech.co.za/news/lifestyle/140933/student-killed-in-feesmustfall-protests/",
+        "title": "BusinessTech · Police account of the collision between the campuses, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-6ad84cab5903ff60",
+        "url": "https://www.gov.za/speeches/passing-student-leader-21-oct-2016-0000",
+        "title": "The Presidency · Condolences on the death of the student leader, 21 October 2016",
+        "tier": 1,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-b0763419602fd9c7",
+        "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+        "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+        "tier": 2,
+        "publication_date": "2021-03-10"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:fees-must-fall:finding",
+    "case_id": "fees-must-fall",
+    "station_id": "comparison",
+    "text": "For both families a national argument over education became the loss of one child. The evidence identifies police gunfire in Soweto and a vehicle collision in Soshanguve. The 2021 killing of Mthokozisi Ntumba, a bystander near a student protest, raises a separate question about police force.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "source-soweto",
+        "title": "South African History Online · The June 16 Soweto Youth Uprising",
+        "url": "https://www.sahistory.org.za/article/june-16-soweto-youth-uprising"
+      },
+      {
+        "id": "tour-source-451b03ea6c7a1f7a",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/",
+        "title": "Mail & Guardian · TUT spokesperson on Phehla’s studies and the collision, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-73e6eef7d31950b0",
+        "url": "https://businesstech.co.za/news/lifestyle/140933/student-killed-in-feesmustfall-protests/",
+        "title": "BusinessTech · Police account of the collision between the campuses, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-6ad84cab5903ff60",
+        "url": "https://www.gov.za/speeches/passing-student-leader-21-oct-2016-0000",
+        "title": "The Presidency · Condolences on the death of the student leader, 21 October 2016",
+        "tier": 1,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-b0763419602fd9c7",
+        "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+        "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+        "tier": 2,
+        "publication_date": "2021-03-10"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:esidimeni:apartheid",
+    "case_id": "esidimeni",
+    "station_id": "comparison",
+    "text": "Apartheid · National Party government · The psychiatric wards at Westford. At the TRC’s health hearing the Department of Health named Westford in Gauteng among the worst facilities it had closed. The Commission recorded appalling conditions in mental institutions and the use of patients’ labour to generate income. Professionals who knew the conditions had largely kept silent.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7976319717b7e576",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf",
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, §85, p. 140",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-gumede",
+        "title": "GroundUp · Life Esidimeni repeatedly warned health department, inquest hears",
+        "publisher": "GroundUp",
+        "locator": "2021 · reporting on the hearing and the account of Ntombifuthi Dhladhla",
+        "url": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/"
+      },
+      {
+        "id": "reader-omb",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Ombuds Report",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "Account of the Health Ombud’s February 2017 findings",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-ombuds-report"
+      },
+      {
+        "id": "reader-award",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Arbitration",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "Proceedings and award chaired by Dikgang Moseneke, March 2018",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-arbitration"
+      },
+      {
+        "id": "reader-inquest",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · Life Esidimeni Inquest",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "July 2024 findings and the account of Suzen Phoshoko",
+        "url": "https://www.lifeesidimeni.org.za/what-now/life-esidimeni-inquest"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:esidimeni:democracy",
+    "case_id": "esidimeni",
+    "station_id": "comparison",
+    "text": "2016–2017 · ANC · Gauteng under Makhura · The Life Esidimeni transfers. Gauteng Health moved psychiatric patients out of established care and sent many to organisations unable to care for them. Joseph Gumede died in July 2016. His family learned of his death in February 2017, months after his sister had last seen him. The Ombud, arbitration and inquest each examined a different part of that loss.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7976319717b7e576",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf",
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, §85, p. 140",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-gumede",
+        "title": "GroundUp · Life Esidimeni repeatedly warned health department, inquest hears",
+        "publisher": "GroundUp",
+        "locator": "2021 · reporting on the hearing and the account of Ntombifuthi Dhladhla",
+        "url": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/"
+      },
+      {
+        "id": "reader-omb",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Ombuds Report",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "Account of the Health Ombud’s February 2017 findings",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-ombuds-report"
+      },
+      {
+        "id": "reader-award",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Arbitration",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "Proceedings and award chaired by Dikgang Moseneke, March 2018",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-arbitration"
+      },
+      {
+        "id": "reader-inquest",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · Life Esidimeni Inquest",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "July 2024 findings and the account of Suzen Phoshoko",
+        "url": "https://www.lifeesidimeni.org.za/what-now/life-esidimeni-inquest"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:esidimeni:finding",
+    "case_id": "esidimeni",
+    "station_id": "comparison",
+    "text": "Across these records, patients depended on officials for food, shelter and a voice outside the institution. Under the Constitution, families could compel public answers. The arbitration recognised harms to patients and families and ordered compensation.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7976319717b7e576",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf",
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, §85, p. 140",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-gumede",
+        "title": "GroundUp · Life Esidimeni repeatedly warned health department, inquest hears",
+        "publisher": "GroundUp",
+        "locator": "2021 · reporting on the hearing and the account of Ntombifuthi Dhladhla",
+        "url": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/"
+      },
+      {
+        "id": "reader-omb",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Ombuds Report",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "Account of the Health Ombud’s February 2017 findings",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-ombuds-report"
+      },
+      {
+        "id": "reader-award",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Arbitration",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "Proceedings and award chaired by Dikgang Moseneke, March 2018",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-arbitration"
+      },
+      {
+        "id": "reader-inquest",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · Life Esidimeni Inquest",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "July 2024 findings and the account of Suzen Phoshoko",
+        "url": "https://www.lifeesidimeni.org.za/what-now/life-esidimeni-inquest"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:kwathema-2019:apartheid",
+    "case_id": "kwathema-2019",
+    "station_id": "comparison",
+    "text": "1966 onward · National Party government · District Six, Cape Town. On 11 February 1966 the government declared District Six a white area under the Group Areas Act. Officials forced families out. More than 60,000 people lost their places in a neighbourhood they had helped build.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-bf737af634f6c284",
+        "url": "https://www.districtsix.co.za/about-district-six/",
+        "title": "District Six Museum · About District Six",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-653eab759a06aee0",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "Kimberly Mutandiro, GroundUp · Report and original photograph, 5 September 2019",
+        "tier": 2,
+        "publication_date": "2019-09-05"
+      },
+      {
+        "id": "tour-source-256a48ee902af4d5",
+        "url": "https://www.hrw.org/report/2020/09/17/they-have-robbed-me-my-life/xenophobic-violence-against-non-nationals-south",
+        "title": "Human Rights Watch · They Have Robbed Me of My Life, 17 September 2020",
+        "tier": 2,
+        "publication_date": "2020-09-17"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:kwathema-2019:democracy",
+    "case_id": "kwathema-2019",
+    "station_id": "comparison",
+    "text": "2019 · ANC · Ramaphosa · Shopkeepers in KwaThema. During xenophobic violence a crowd looted shops and people fled their homes or places of work. Wajebe Ayelo said he showed his asylum permit to people ordering him out. A 24-year-old South African man died in White City. Police reported an arrest.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-bf737af634f6c284",
+        "url": "https://www.districtsix.co.za/about-district-six/",
+        "title": "District Six Museum · About District Six",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-653eab759a06aee0",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "Kimberly Mutandiro, GroundUp · Report and original photograph, 5 September 2019",
+        "tier": 2,
+        "publication_date": "2019-09-05"
+      },
+      {
+        "id": "tour-source-256a48ee902af4d5",
+        "url": "https://www.hrw.org/report/2020/09/17/they-have-robbed-me-my-life/xenophobic-violence-against-non-nationals-south",
+        "title": "Human Rights Watch · They Have Robbed Me of My Life, 17 September 2020",
+        "tier": 2,
+        "publication_date": "2020-09-17"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:kwathema-2019:finding",
+    "case_id": "kwathema-2019",
+    "station_id": "comparison",
+    "text": "Families in both accounts lost a foothold in their neighbourhood. District Six was a government programme of racial removal. In KwaThema witnesses described violence by members of the public. The question for public authorities is how they protected those under attack.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-bf737af634f6c284",
+        "url": "https://www.districtsix.co.za/about-district-six/",
+        "title": "District Six Museum · About District Six",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-653eab759a06aee0",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "Kimberly Mutandiro, GroundUp · Report and original photograph, 5 September 2019",
+        "tier": 2,
+        "publication_date": "2019-09-05"
+      },
+      {
+        "id": "tour-source-256a48ee902af4d5",
+        "url": "https://www.hrw.org/report/2020/09/17/they-have-robbed-me-my-life/xenophobic-violence-against-non-nationals-south",
+        "title": "Human Rights Watch · They Have Robbed Me of My Life, 17 September 2020",
+        "tier": 2,
+        "publication_date": "2020-09-17"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:thembisa-hospital:apartheid",
+    "case_id": "thembisa-hospital",
+    "station_id": "comparison",
+    "text": "1977 · National Party · Vorster · Steve Biko in police custody. After a head injury during interrogation, Biko showed signs of serious brain damage. The TRC health hearing traced his examinations and the doctors’ agreement to a long journey to Pretoria. He died on a cell floor on 12 September.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7976319717b7e576",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf",
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, The death in detention of Stephen Bantu Biko",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      },
+      {
+        "id": "source-biko",
+        "title": "South African History Online · Stephen Bantu Biko",
+        "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:thembisa-hospital:democracy",
+    "case_id": "thembisa-hospital",
+    "station_id": "comparison",
+    "text": "2020 · ANC · Gauteng under Makhura · Shonisani Lethole at Tembisa Hospital. Lethole publicly asked for help getting food in hospital. Later, sedated and ventilated, he depended entirely on staff. The Health Ombud documented prolonged periods without feeding and failures to act on abnormal kidney results. The Ombud found negligence.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7976319717b7e576",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf",
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, The death in detention of Stephen Bantu Biko",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      },
+      {
+        "id": "source-biko",
+        "title": "South African History Online · Stephen Bantu Biko",
+        "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:thembisa-hospital:finding",
+    "case_id": "thembisa-hospital",
+    "station_id": "comparison",
+    "text": "In both clinical records the patient’s declining condition called for action. Biko was a political detainee in police hands. Lethole entered a public hospital for treatment. The investigations let us ask, in each setting, who had the authority to act when the patient could no longer ask.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7976319717b7e576",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf",
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, The death in detention of Stephen Bantu Biko",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      },
+      {
+        "id": "source-biko",
+        "title": "South African History Online · Stephen Bantu Biko",
+        "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:deokaran:apartheid",
+    "case_id": "deokaran",
+    "station_id": "comparison",
+    "text": "1985 · National Party · P. W. Botha · The PEBCO Three. Sipho Hashe, Champion Galela and Qaqawuli Godolozi went to Port Elizabeth airport after a false message. The TRC traced their abduction and killing to the Port Elizabeth Security Branch, assisted by Vlakplaas personnel. Their families waited years to learn what had happened.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-report2",
+        "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+        "publisher": "Truth and Reconciliation Commission",
+        "locator": "Presented 29 October 1998 · gross human rights violations and state security practices",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+      },
+      {
+        "id": "tour-source-5ea505f54b106b0d",
+        "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/",
+        "title": "Ihsaan Haffejee / GroundUp · One year after Babita’s death",
+        "tier": 2,
+        "publication_date": "2022-08-24"
+      },
+      {
+        "id": "source-deokaran",
+        "title": "IOL · Guilty pleas and sentences, 22 August 2023",
+        "url": "https://iol.co.za/news/crime-and-courts/2023-08-22-babita-deokarans-killers-sentenced-on-eve-of-second-anniversary-of-whistle-blowers-murder/"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:deokaran:democracy",
+    "case_id": "deokaran",
+    "station_id": "comparison",
+    "text": "2021 · ANC · Ramaphosa · Babita Deokaran. A Gauteng health official who had raised concerns about payments, Deokaran was shot outside her Johannesburg home. In 2023 six men pleaded guilty and received prison sentences. Her family continued to ask who had commissioned the killing.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-report2",
+        "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+        "publisher": "Truth and Reconciliation Commission",
+        "locator": "Presented 29 October 1998 · gross human rights violations and state security practices",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+      },
+      {
+        "id": "tour-source-5ea505f54b106b0d",
+        "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/",
+        "title": "Ihsaan Haffejee / GroundUp · One year after Babita’s death",
+        "tier": 2,
+        "publication_date": "2022-08-24"
+      },
+      {
+        "id": "source-deokaran",
+        "title": "IOL · Guilty pleas and sentences, 22 August 2023",
+        "url": "https://iol.co.za/news/crime-and-courts/2023-08-22-babita-deokarans-killers-sentenced-on-eve-of-second-anniversary-of-whistle-blowers-murder/"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:deokaran:finding",
+    "case_id": "deokaran",
+    "station_id": "comparison",
+    "text": "Both families needed to know who stood behind the people who carried out the killing. The TRC identified a security-police operation against civic organisers. The six guilty pleas in Deokaran’s case establish those defendants’ roles. They do not establish that the ANC or the provincial government ordered her murder.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8540052605e82955",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf",
+        "title": "TRC final report · Vol. 3, ch. 2, §§299–300, p. 117",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "reader-report2",
+        "title": "TRC final report · Vol. 2, ch. 3, §§240–244, pp. 226–227",
+        "publisher": "Truth and Reconciliation Commission",
+        "locator": "Presented 29 October 1998 · gross human rights violations and state security practices",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf"
+      },
+      {
+        "id": "tour-source-5ea505f54b106b0d",
+        "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/",
+        "title": "Ihsaan Haffejee / GroundUp · One year after Babita’s death",
+        "tier": 2,
+        "publication_date": "2022-08-24"
+      },
+      {
+        "id": "source-deokaran",
+        "title": "IOL · Guilty pleas and sentences, 22 August 2023",
+        "url": "https://iol.co.za/news/crime-and-courts/2023-08-22-babita-deokarans-killers-sentenced-on-eve-of-second-anniversary-of-whistle-blowers-murder/"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:usindiso:apartheid",
+    "case_id": "usindiso",
+    "station_id": "comparison",
+    "text": "1954 · National Party government · The Johannesburg pass office. The municipality opened this building for the officials who registered Black people seeking work in the city. Clerks recorded contracts and issued reference books. The state made a person’s ability to stay and work in Johannesburg depend on those papers.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8322648b22c94bae",
+        "url": "https://apnews.com/article/fire-johannesburg-south-africa-dead-a365fc66541584e61ec5cd3e7b375e67",
+        "title": "Associated Press · Survivors and emergency workers describe the fire, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-ce757674d7827e29",
+        "url": "https://www.theheritageportal.co.za/article/80-albert-street-nerve-centre-controlling-black-peoples-lives-during-early-stages-apartheid",
+        "title": "The Heritage Portal · The pass office at 80 Albert Street",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-f2b46f722d4d3d8e",
+        "url": "https://www.seri-sa.org/index.php/latest-news/1315-press-statement-city-of-johannesburgs-wake-up-call-fire-at-usindiso-shelter-for-women-and-children-31-august-2023",
+        "title": "Socio-Economic Rights Institute · The Usindiso Shelter for Women and Children, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-19412533770e28ed",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/",
+        "title": "GroundUp · Mike Ngulube’s account of the search for his daughter",
+        "tier": 2,
+        "publication_date": "2024-12-04"
+      },
+      {
+        "id": "tour-source-12f6a992acb37b9d",
+        "url": "https://groundup.org.za/article/two-years-later-joburgs-inner-city-buildings-at-risk-of-another-usindiso-inferno/",
+        "title": "GroundUp · Inner-city residents interviewed two years after the fire",
+        "tier": 2,
+        "publication_date": "2025-09-02"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:usindiso:democracy",
+    "case_id": "usindiso",
+    "station_id": "comparison",
+    "text": "2023 · Johannesburg municipality · Ramaphosa presidency · The Usindiso fire. Families were living in the same city-owned building when fire spread through it on 31 August. At least 76 people died. Mike Ngulube lost his wife Joyce Banda and their baby, Memory. In December 2024 he was still trying to locate his daughter’s grave.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8322648b22c94bae",
+        "url": "https://apnews.com/article/fire-johannesburg-south-africa-dead-a365fc66541584e61ec5cd3e7b375e67",
+        "title": "Associated Press · Survivors and emergency workers describe the fire, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-ce757674d7827e29",
+        "url": "https://www.theheritageportal.co.za/article/80-albert-street-nerve-centre-controlling-black-peoples-lives-during-early-stages-apartheid",
+        "title": "The Heritage Portal · The pass office at 80 Albert Street",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-f2b46f722d4d3d8e",
+        "url": "https://www.seri-sa.org/index.php/latest-news/1315-press-statement-city-of-johannesburgs-wake-up-call-fire-at-usindiso-shelter-for-women-and-children-31-august-2023",
+        "title": "Socio-Economic Rights Institute · The Usindiso Shelter for Women and Children, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-19412533770e28ed",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/",
+        "title": "GroundUp · Mike Ngulube’s account of the search for his daughter",
+        "tier": 2,
+        "publication_date": "2024-12-04"
+      },
+      {
+        "id": "tour-source-12f6a992acb37b9d",
+        "url": "https://groundup.org.za/article/two-years-later-joburgs-inner-city-buildings-at-risk-of-another-usindiso-inferno/",
+        "title": "GroundUp · Inner-city residents interviewed two years after the fire",
+        "tier": 2,
+        "publication_date": "2025-09-02"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "first-floor:usindiso:finding",
+    "case_id": "usindiso",
+    "station_id": "comparison",
+    "text": "The address lets us follow municipal power over a single building for nearly seventy years. People once came here for permission to live in the city. Decades later, families seeking a place to live faced lethal conditions inside a building the city still owned.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8322648b22c94bae",
+        "url": "https://apnews.com/article/fire-johannesburg-south-africa-dead-a365fc66541584e61ec5cd3e7b375e67",
+        "title": "Associated Press · Survivors and emergency workers describe the fire, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-ce757674d7827e29",
+        "url": "https://www.theheritageportal.co.za/article/80-albert-street-nerve-centre-controlling-black-peoples-lives-during-early-stages-apartheid",
+        "title": "The Heritage Portal · The pass office at 80 Albert Street",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-f2b46f722d4d3d8e",
+        "url": "https://www.seri-sa.org/index.php/latest-news/1315-press-statement-city-of-johannesburgs-wake-up-call-fire-at-usindiso-shelter-for-women-and-children-31-august-2023",
+        "title": "Socio-Economic Rights Institute · The Usindiso Shelter for Women and Children, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-19412533770e28ed",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/",
+        "title": "GroundUp · Mike Ngulube’s account of the search for his daughter",
+        "tier": 2,
+        "publication_date": "2024-12-04"
+      },
+      {
+        "id": "tour-source-12f6a992acb37b9d",
+        "url": "https://groundup.org.za/article/two-years-later-joburgs-inner-city-buildings-at-risk-of-another-usindiso-inferno/",
+        "title": "GroundUp · Inner-city residents interviewed two years after the fire",
+        "tier": 2,
+        "publication_date": "2025-09-02"
+      }
+    ],
+    "citationScope": "Paired historical reading"
+  },
+  {
+    "id": "audio:marikana:reading",
+    "case_id": "marikana",
+    "text": "The man in the green blanket was Mgcineni Noki. His family called him Mambush. He worked as a rock-drill operator on the platinum belt. His wages supported his wife, his five children, his sister and his niece. On the sixteenth of August, 2012, police shot and killed thirty-four striking mineworkers at Marikana. The submission made by his family placed him at the first shooting scene. As you look at the commission photograph, remember that the people it shows cannot all be identified from that frame.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "reader-families",
+        "title": "Marikana Commission of Inquiry · Heads of argument on behalf of the families of the deceased",
+        "publisher": "Marikana Commission of Inquiry",
+        "locator": "Paragraphs 10.2–10.2.4, printed pages 20–21. Family statement presented 13 August 2014, Exhibit KKKK11.",
+        "url": "https://www.justice.gov.za/comm-mrk/docs/201411-HoA-Families.pdf"
+      },
+      {
+        "id": "reader-nick",
+        "title": "Marikana massacre: the untold story of the strike leader who died for workers’ rights",
+        "publisher": "Nick Davies · The Guardian",
+        "locator": "19 May 2015 · interviews with people who knew Mgcineni Noki",
+        "url": "https://www.theguardian.com/world/2015/may/19/marikana-massacre-untold-story-strike-leader-died-workers-rights"
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:andries-tatane:reading",
+    "case_id": "andries-tatane",
+    "text": "Before his death, Andries Tatane printed a newspaper for his neighbours. He paid for it himself. It carried news of local services and street fashion. On the thirteenth of April, 2011, he joined a protest over public services in Ficksburg. He died after a confrontation with police. Television footage brought his last moments into homes across the country. Seven officers stood trial and were acquitted. In this room, the public record sits alongside the work he did while he was alive.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "reader-tatane-law",
+        "title": "Daily Maverick · Police brutality and the mass amnesia that threatens to obscure it",
+        "publisher": "Daily Maverick",
+        "locator": "22 July 2013 · report on the acquittals",
+        "url": "https://www.dailymaverick.co.za/article/2013-07-22-police-brutality-and-the-mass-amnesia-that-threatens-to-obscure-it/"
+      },
+      {
+        "id": "source-andries-tatane",
+        "title": "Mail & Guardian · Who was Andries Tatane?",
+        "url": "https://mg.co.za/article/2011-04-21-who-was-andries-tatane/"
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:fees-must-fall:reading",
+    "case_id": "fees-must-fall",
+    "text": "Benjamin Phehla was a student leader at Tshwane University of Technology. In October 2016, a vehicle struck him at a gathering in Soshanguve. His university said it was unclear whether he had been taking part. The sound you will hear next was recorded in Cape Town, a year earlier. It belongs to the wider student movement. On the twenty-first of October, 2015, protesters outside Parliament raised their hands and sang.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-451b03ea6c7a1f7a",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/",
+        "title": "Mail & Guardian · TUT spokesperson on Phehla’s studies and the collision, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-ae7c21f703cc09cd",
+        "url": "https://commons.wikimedia.org/wiki/File:FeesMustFall_protest_outside_Parliament_-_21_October_2015.ogv",
+        "title": "Citizen FMF · documentary recording at Parliament, 21 October 2015",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:esidimeni:reading",
+    "case_id": "esidimeni",
+    "text": "Ntombifuthi Dhladhla last saw her brother, Joseph Gumede, in December 2015. He died the following July. His family learned of his death in February 2017. When the Gauteng health department moved psychiatric patients out of established care, relatives often had to search for the people they loved. In the photograph, families have gathered outside the department. Joseph’s sister’s account gives the months behind that public demand a name and a date.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "reader-gumede",
+        "title": "GroundUp · Life Esidimeni repeatedly warned health department, inquest hears",
+        "publisher": "GroundUp",
+        "locator": "2021 · reporting on the hearing and the account of Ntombifuthi Dhladhla",
+        "url": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/"
+      },
+      {
+        "id": "reader-omb",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Ombuds Report",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "Account of the Health Ombud’s February 2017 findings",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-ombuds-report"
+      },
+      {
+        "id": "reader-award",
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Arbitration",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "Proceedings and award chaired by Dikgang Moseneke, March 2018",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-arbitration"
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:kwathema-2019:reading",
+    "case_id": "kwathema-2019",
+    "text": "In September 2019, reporter Kimberly Mutandiro met Wajebe Ayelo in KwaThema. He had kept a shop there for five years. He told her that when people ordered him to leave South Africa, he showed them his asylum permit. They laughed. In White City, a twenty-four-year-old South African man had died. His relatives gathered near the covered body. The reporter recorded his age. Her account did not give his name.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-653eab759a06aee0",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "Kimberly Mutandiro, GroundUp · Report and original photograph, 5 September 2019",
+        "tier": 2,
+        "publication_date": "2019-09-05"
+      },
+      {
+        "id": "tour-source-256a48ee902af4d5",
+        "url": "https://www.hrw.org/report/2020/09/17/they-have-robbed-me-my-life/xenophobic-violence-against-non-nationals-south",
+        "title": "Human Rights Watch · They Have Robbed Me of My Life, 17 September 2020",
+        "tier": 2,
+        "publication_date": "2020-09-17"
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:thembisa-hospital:reading",
+    "case_id": "thembisa-hospital",
+    "text": "From his hospital bed, Shonisani Lethole asked for help getting food. The Health Ombud later calculated that forty-three hours and twenty-four minutes had passed after admission without a meal being offered. Later, on a ventilator, he depended entirely on the staff around him. He died on the twenty-ninth of June, 2020. The findings in this room concern his treatment as a patient. The later inquiry into hospital purchasing examined a separate set of events.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      },
+      {
+        "id": "tour-source-00fa908cdab9a0c7",
+        "url": "https://www.sanews.gov.za/south-africa/committee-calls-infrastructure-upgrade-tembisa-hospital",
+        "title": "SAnews · Parliament’s health committee visits Tembisa Hospital, 1 February 2021",
+        "tier": 2,
+        "publication_date": "2021-02-01"
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:deokaran:reading",
+    "case_id": "deokaran",
+    "text": "Babita Deokaran worked in Gauteng’s health department and raised concerns about payments. She was shot outside her home in Johannesburg in August 2021. One year later, family and friends returned with candles and photographs. In 2023, six men pleaded guilty and received prison sentences. Her family’s question about who commissioned the killing is a separate one. You can follow that question into the PEBCO Three room and see what the historical record establishes in each case.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-5ea505f54b106b0d",
+        "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/",
+        "title": "Ihsaan Haffejee / GroundUp · One year after Babita’s death",
+        "tier": 2,
+        "publication_date": "2022-08-24"
+      },
+      {
+        "id": "source-deokaran",
+        "title": "IOL · Guilty pleas and sentences, 22 August 2023",
+        "url": "https://iol.co.za/news/crime-and-courts/2023-08-22-babita-deokarans-killers-sentenced-on-eve-of-second-anniversary-of-whistle-blowers-murder/"
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:usindiso:reading",
+    "case_id": "usindiso",
+    "text": "After the fire at 80 Albert Street, Mike Ngulube was looking for his daughter’s grave. His wife, Joyce Banda, and their baby, Memory, both died in the building. He took Joyce home to Malawi for burial. In December 2024 he told GroundUp he still wanted to find where Memory had been buried. The photograph shows the building the morning after the fire. His account follows what happened to one family long after that photograph was taken.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8322648b22c94bae",
+        "url": "https://apnews.com/article/fire-johannesburg-south-africa-dead-a365fc66541584e61ec5cd3e7b375e67",
+        "title": "Associated Press · Survivors and emergency workers describe the fire, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-ce757674d7827e29",
+        "url": "https://www.theheritageportal.co.za/article/80-albert-street-nerve-centre-controlling-black-peoples-lives-during-early-stages-apartheid",
+        "title": "The Heritage Portal · The pass office at 80 Albert Street",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-f2b46f722d4d3d8e",
+        "url": "https://www.seri-sa.org/index.php/latest-news/1315-press-statement-city-of-johannesburgs-wake-up-call-fire-at-usindiso-shelter-for-women-and-children-31-august-2023",
+        "title": "Socio-Economic Rights Institute · The Usindiso Shelter for Women and Children, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-19412533770e28ed",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/",
+        "title": "GroundUp · Mike Ngulube’s account of the search for his daughter",
+        "tier": 2,
+        "publication_date": "2024-12-04"
+      },
+      {
+        "id": "tour-source-12f6a992acb37b9d",
+        "url": "https://groundup.org.za/article/two-years-later-joburgs-inner-city-buildings-at-risk-of-another-usindiso-inferno/",
+        "title": "GroundUp · Inner-city residents interviewed two years after the fire",
+        "tier": 2,
+        "publication_date": "2025-09-02"
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:biko:reading",
+    "case_id": "biko",
+    "text": "Steve Biko grew up in Ginsberg and helped found the South African Students’ Organisation. He wrote about Black people defining themselves and building institutions of their own. In September 1977 he suffered a serious head injury in security police custody in Port Elizabeth. Police drove him to Pretoria, where he died on the floor of a cell. He was thirty. The photograph of his home gives us a place to begin his story before his detention.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "source-biko",
+        "title": "South African History Online · Stephen Bantu Biko",
+        "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+      },
+      {
+        "id": "tour-source-7976319717b7e576",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf",
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, The death in detention of Stephen Bantu Biko",
+        "tier": 1,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:mido-macia:reading",
+    "case_id": "mido-macia",
+    "text": "Mido Macia was a twenty-seven-year-old Mozambican taxi driver. His family depended on his income. In February 2013 police confronted him in Daveyton over the way he had parked. People in the street recorded what happened. He died later in a police cell. In 2015, eight officers were convicted of murder. The court record and the witnesses’ images helped the family establish responsibility for his death.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-6783d351afdc2613",
+        "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia",
+        "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+        "tier": 1,
+        "publication_date": "2015-08-25"
+      },
+      {
+        "id": "tour-source-a834d74c302d7b66",
+        "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial",
+        "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+        "tier": 2,
+        "publication_date": "2015-11-12"
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:sharpeville:reading",
+    "case_id": "sharpeville",
+    "text": "Korisatsana Elizabeth Mabona told the Truth and Reconciliation Commission that she had spent part of the morning singing with other people at the police station. It was the twenty-first of March, 1960. Police opened fire on residents protesting the pass laws. Mabona heard the shots on her way home. Her husband, Jacob Ramokoena, was among those killed. In this room, the photograph of the graves returns us to the families behind the public commemoration.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-2eebfb1a6f9a026a",
+        "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_Massacre_Graves,_Phelindaba_Cemetery,_Sharpeville,_Vereeniging,_South_Africa.jpg",
+        "title": "Andrew Hall · Sharpeville Massacre Graves, Phelindaba Cemetery",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-825ccdcea1daaeb0",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536",
+        "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+        "tier": 1,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:mthokozisi-ntumba:reading",
+    "case_id": "mthokozisi-ntumba",
+    "text": "Mthokozisi Ntumba was a bystander. On the tenth of March, 2021, he had been visiting a clinic in Braamfontein while students protested nearby over university registration and debt. He was shot and died. The gathering pictured in the room took place the next day. The four officers tried over his death were acquitted. His family’s civil claim and the criminal trial are separate proceedings. The photographs belong to the people who gathered after his death.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-b0763419602fd9c7",
+        "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+        "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+        "tier": 2,
+        "publication_date": "2021-03-10"
+      },
+      {
+        "id": "tour-source-22afe2fb7f52ba4c",
+        "url": "https://www.citizen.co.za/news/south-africa/courts/police-officers-shooting-mthokozisi-ntumba-not-guilty-july-2022/",
+        "title": "The Citizen · The acquittal in the Johannesburg High Court, 5 July 2022",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-ab14e1dd592b7538",
+        "url": "https://www.news24.com/southafrica/news/mthokozisi-ntumba-killing-state-applies-for-leave-to-appeal-acquittal-of-four-police-officers-20221026",
+        "title": "News24 · Prosecution applies for leave to appeal, 26 October 2022",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:pebco-three:reading",
+    "case_id": "pebco-three",
+    "text": "Sipho Hashe was a father of four. Qaqawuli Godolozi worked as a clerk. Champion Galela helped organise residents of Port Elizabeth. They wanted a say over the rents people paid and the streets in which they lived. On the eighth of May, 1985, the three went to the airport. Their families never saw them again. Decades later, Hashe’s daughter Phumeza Mandisa Hashe gave a witness statement. The families’ archive preserves that statement alongside the October 2026 inquest record.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-c8da37a029e909b0",
+        "url": "https://unfinishedtrc.co.za/pebco-3/",
+        "title": "Foundation for Human Rights · Family profiles, affidavits and the October 2026 inquest record",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-9a42f148299253b3",
+        "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm",
+        "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Spoken museum narration"
+  },
+  {
+    "id": "audio:collins-khosa:reading",
+    "case_id": "collins-khosa",
+    "text": "Collins Khosa worked at a bakery. He was forty and had three children. On the tenth of April, 2020, soldiers came to his home in Alexandra during the national lockdown. His family described an assault. He died that day. The family went to court and asked for protection for other civilians as well as an investigation into his death. The order issued in Pretoria that May required the authorities to explain to their personnel when force could be used.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7a6cd204936a9a80",
+        "url": "https://groundup.org.za/article/covid-19-family-dead-man-ask-court-rule-against-police-and-army/",
+        "title": "GroundUp · The family’s affidavits, 22 April 2020",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-2a95a76c8ffb9797",
+        "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf",
+        "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Spoken museum narration"
   }
 ]

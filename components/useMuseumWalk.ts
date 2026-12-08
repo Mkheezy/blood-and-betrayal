@@ -45,7 +45,7 @@ export function useMuseumWalk({
   onSelect,
   onShortcut,
 }: FloorArgs) {
-  const count = room ? room.stations.length + 1 : works.length;
+  const count = (room ? room.stations.length : works.length) + 1;
   const level = floor.number;
   const callbacks = useRef({
     onSelect,
@@ -95,7 +95,12 @@ export function useMuseumWalk({
         history.replaceState(
           null,
           "",
-          "#" + (index ? works[index - 1].id : entranceFragment(level)),
+          "#" +
+            (index > works.length
+              ? "floor/" + level + "/lift"
+              : index
+                ? works[index - 1].id
+                : entranceFragment(level)),
         );
     },
     [works, room, level],
@@ -143,7 +148,10 @@ export function useMuseumWalk({
         if (!initial) return;
         id = fragment.split("/")[1];
       }
-      const n = works.findIndex((w) => w.id === id) + 1;
+      const n =
+        id === "floor/" + level + "/lift"
+          ? count
+          : works.findIndex((w) => w.id === id) + 1;
       if (current.current !== n) go(n, true, false);
     }
     const onHash = () => hash();
@@ -161,7 +169,7 @@ export function useMuseumWalk({
       media.removeEventListener("change", sync);
       document.removeEventListener("fullscreenchange", fullscreen);
     };
-  }, [works, go, room]);
+  }, [works, go, room, level, count]);
 
   useEffect(() => {
     modeRef.current = mode;
@@ -438,10 +446,6 @@ export function useMuseumWalk({
     }
     go(count);
   }
-  function leaveViaDoor() {
-    if (modeRef.current === "walk" && scene.current) approachDoor();
-    throughDoor();
-  }
   function freeze() {
     held.current.clear();
     lens.current.to = lens.current.p;
@@ -463,7 +467,6 @@ export function useMuseumWalk({
     forward,
     approachDoor,
     throughDoor,
-    leaveViaDoor,
     back: () => go(Math.round(lens.current.to) - 1),
     fullscreen,
     motion,

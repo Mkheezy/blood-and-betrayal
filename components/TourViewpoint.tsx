@@ -29,6 +29,7 @@ export function TourViewpoint({
   onLift: () => void;
   onPlaque: (index: number) => void;
 }) {
+  const atLift = id.startsWith("lift-");
   const view = views[id],
     small = views[id + "-small"];
   const style = {
@@ -50,17 +51,21 @@ export function TourViewpoint({
           [small, "small"],
         ].map(([vp, device]) => {
           const v = vp as Viewpoint | undefined;
-          const shapes = v?.hotspots || [
-            {
-              index,
-              polygon: [
-                [0.45, 0.2],
-                [0.93, 0.2],
-                [0.93, 0.77],
-                [0.45, 0.77],
-              ],
-            },
-          ];
+          const shapes =
+            v?.hotspots ||
+            (atLift
+              ? []
+              : [
+                  {
+                    index,
+                    polygon: [
+                      [0.45, 0.2],
+                      [0.93, 0.2],
+                      [0.93, 0.77],
+                      [0.45, 0.77],
+                    ],
+                  },
+                ]);
           return (
             <div
               key={device as string}
@@ -90,18 +95,20 @@ export function TourViewpoint({
                 onSelect={inspect}
                 verb="Enter"
               />
-              <button
-                className="photo-pin static-pin"
-                style={{
-                  left: (v?.pin[0] || 68) + "%",
-                  top: (v?.pin[1] || 52) + "%",
-                }}
-                onClick={() => inspect(index)}
-                aria-label={"Enter " + works[index].title + " room"}
-              >
-                <span className="pin-disc">↗</span>
-                <span className="pin-hint">Enter {works[index].title}</span>
-              </button>
+              {!atLift && (
+                <button
+                  className="photo-pin static-pin"
+                  style={{
+                    left: (v?.pin[0] || 68) + "%",
+                    top: (v?.pin[1] || 52) + "%",
+                  }}
+                  onClick={() => inspect(index)}
+                  aria-label={"Enter " + works[index].title + " room"}
+                >
+                  <span className="pin-disc">↗</span>
+                  <span className="pin-hint">Enter {works[index].title}</span>
+                </button>
+              )}
             </div>
           );
         })}

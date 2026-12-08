@@ -1,4 +1,8 @@
 const shape = {
+  sound: <path d="M3 9h4l5-4v14l-5-4H3zM15 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14" />,
+  mute: <path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6" />,
+  transcript: <path d="M4 4h16v16H4zM7 8h10M7 12h10M7 16h7" />,
+  compare: <path d="M3 4h7v16H3zM14 4h7v16h-7zM6 8h1m10 0h1" />,
   lift: (
     <path d="M3 5h18v16H3zM12 5v16M7 12V8m-2 2 2-2 2 2m7 3v4m-2-2 2 2 2-2M9 2h6" />
   ),

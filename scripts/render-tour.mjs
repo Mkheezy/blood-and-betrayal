@@ -47,11 +47,14 @@ try {
           buttons.slice(1).map((button) => button.dataset.stop),
         );
       if (!ids.length) throw new Error("No exhibits found on floor " + level);
-      for (const id of [entrance, ...ids]) {
+      for (const id of [entrance, ...ids, "lift-" + level]) {
         if (id !== entrance) {
-          await page.evaluate((id) => {
-            location.hash = id;
-          }, id);
+          await page.evaluate(
+            (id) => {
+              location.hash = id;
+            },
+            id === "lift-" + level ? "floor/" + level + "/lift" : id,
+          );
         }
         const world = hall.locator(
           `.tour-stage[data-stop="${id}"] .tour-world[data-ready="true"]`,
@@ -83,7 +86,7 @@ try {
         await canvas.screenshot({
           path: source,
           style:
-            ".tour-stage > :not(.tour-world) {visibility:hidden!important} .tour-world{z-index:100!important}",
+            ".museum-sound-controls,.tour-stage > :not(.tour-world) {visibility:hidden!important} .tour-world{z-index:100!important}",
         });
         execFileSync("convert", [
           source,

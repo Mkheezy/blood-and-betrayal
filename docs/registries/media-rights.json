@@ -1486,6 +1486,26 @@
         "date": "27 April 2011",
         "dateLabel": "27 April 2011",
         "publicationDate": null
+      },
+      {
+        "id": "floor:custody:collins-khosa:orders",
+        "floorId": "custody",
+        "pairedCaseId": "pebco-three",
+        "caseId": "collins-khosa",
+        "stationId": "orders",
+        "title": "The order of 15 May",
+        "mediaId": "floor:custody:mido-macia:pretoria",
+        "file": "/rooms/mido-macia/palace-of-justice.jpg",
+        "sha256": "e7cbfbc6bd098dbd125fbd337f135065fde7fbd32f99415be986fb3d131c1b2c",
+        "caption": "The Palace of Justice on Church Square, Pretoria, photographed in 2011. A view of the High Court precinct, nine years before the Khosa ruling.",
+        "credit": "Cvanrooyen / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+        "sourceId": "tour-source-0a6dd4d837e7e353",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "date": "27 April 2011",
+        "dateLabel": "27 April 2011",
+        "publicationDate": null
       }
     ]
   },
@@ -1532,6 +1552,549 @@
         "publicationDate": null
       }
     ]
+  },
+  {
+    "id": "floor:custody:pebco-three:airport",
+    "caseId": "pebco-three",
+    "file": "/rooms/pebco-three/airport.jpg",
+    "title": "The men who went to the airport",
+    "caption": "The terminal at Port Elizabeth Airport, photographed on 20 November 2014, twenty-nine years after the abduction.",
+    "alt": "The terminal at Port Elizabeth Airport, photographed on 20 November 2014, twenty-nine years after the abduction.",
+    "originalCaptionReference": "https://commons.wikimedia.org/wiki/File:Port_Elizabeth_Airport,_Terminal_Building.jpg",
+    "originalCredit": "Bair175 / Wikimedia Commons",
+    "credit": "Bair175 / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Port_Elizabeth_Airport,_Terminal_Building.jpg",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "dd29b4aab06b42f1b91b7a3a5997c3852f57d41fbdfbb60c55c80ed4bdc17b5c",
+    "usage": "Full-frame photograph on the museum wall and in the reading panel",
+    "consent": "Editorial documentary photograph. See the publisher’s credit and permissions.",
+    "humanEditorialApproval": "Pending production review",
+    "date": "20 November 2014",
+    "dateLabel": "20 November 2014",
+    "publicationDate": null,
+    "sourceId": "tour-source-37e8a46393bc7daf",
+    "floorExhibitions": [
+      {
+        "id": "floor:custody:pebco-three:airport",
+        "floorId": "custody",
+        "pairedCaseId": "collins-khosa",
+        "caseId": "pebco-three",
+        "stationId": "airport",
+        "title": "The men who went to the airport",
+        "mediaId": "floor:custody:pebco-three:airport",
+        "file": "/rooms/pebco-three/airport.jpg",
+        "sha256": "dd29b4aab06b42f1b91b7a3a5997c3852f57d41fbdfbb60c55c80ed4bdc17b5c",
+        "caption": "The terminal at Port Elizabeth Airport, photographed on 20 November 2014, twenty-nine years after the abduction.",
+        "credit": "Bair175 / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Port_Elizabeth_Airport,_Terminal_Building.jpg",
+        "sourceId": "tour-source-37e8a46393bc7daf",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "date": "20 November 2014",
+        "dateLabel": "20 November 2014",
+        "publicationDate": null
+      }
+    ]
+  },
+  {
+    "id": "floor:custody:pebco-three:post-chalmers",
+    "caseId": "pebco-three",
+    "file": "/rooms/pebco-three/river.jpg",
+    "title": "The record at Post Chalmers",
+    "caption": "A stretch of the Great Fish River, photographed on 3 August 2013. The photographer documents the landscape.",
+    "alt": "A stretch of the Great Fish River, photographed on 3 August 2013. The photographer documents the landscape.",
+    "originalCaptionReference": "https://commons.wikimedia.org/wiki/File:Groot-visriver_-_panoramio.jpg",
+    "originalCredit": "landagent / Wikimedia Commons",
+    "credit": "landagent / Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Groot-visriver_-_panoramio.jpg",
+    "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sha256": "1a0cf4e3e558fdab5d0adc1c00921e1d87cb6ca2b85830218a1ed88e13a0fa08",
+    "usage": "Full-frame photograph on the museum wall and in the reading panel",
+    "consent": "Editorial documentary photograph. See the publisher’s credit and permissions.",
+    "humanEditorialApproval": "Pending production review",
+    "date": "3 August 2013",
+    "dateLabel": "3 August 2013",
+    "publicationDate": null,
+    "sourceId": "tour-source-5a0aa291d4493175",
+    "floorExhibitions": [
+      {
+        "id": "floor:custody:pebco-three:post-chalmers",
+        "floorId": "custody",
+        "pairedCaseId": "collins-khosa",
+        "caseId": "pebco-three",
+        "stationId": "post-chalmers",
+        "title": "The record at Post Chalmers",
+        "mediaId": "floor:custody:pebco-three:post-chalmers",
+        "file": "/rooms/pebco-three/river.jpg",
+        "sha256": "1a0cf4e3e558fdab5d0adc1c00921e1d87cb6ca2b85830218a1ed88e13a0fa08",
+        "caption": "A stretch of the Great Fish River, photographed on 3 August 2013. The photographer documents the landscape.",
+        "credit": "landagent / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Groot-visriver_-_panoramio.jpg",
+        "sourceId": "tour-source-5a0aa291d4493175",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "date": "3 August 2013",
+        "dateLabel": "3 August 2013",
+        "publicationDate": null
+      }
+    ]
+  },
+  {
+    "id": "floor:custody:collins-khosa:alexandra",
+    "caseId": "collins-khosa",
+    "file": "/rooms/collins-khosa/alexandra.jpg",
+    "title": "A home in Alexandra",
+    "caption": "A traffic circle in Alexandra on 7 March 2020, before the national lockdown. This view locates the township. The photographer does not identify Khosa’s home.",
+    "alt": "A traffic circle in Alexandra on 7 March 2020, before the national lockdown. This view locates the township. The photographer does not identify Khosa’s home.",
+    "originalCaptionReference": "https://commons.wikimedia.org/wiki/File:Traffic_circle_in_Alexandra,_GA,_South_Africa.jpg",
+    "originalCredit": "Gsalamander / Wikimedia Commons",
+    "credit": "Gsalamander / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Traffic_circle_in_Alexandra,_GA,_South_Africa.jpg",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "3be1161bc8f00db9ce7e383de25668819f19c18946e5e1ea546d451fb63a51c4",
+    "usage": "Full-frame photograph on the museum wall and in the reading panel",
+    "consent": "Editorial documentary photograph. See the publisher’s credit and permissions.",
+    "humanEditorialApproval": "Pending production review",
+    "date": "7 March 2020",
+    "dateLabel": "7 March 2020",
+    "publicationDate": null,
+    "sourceId": "tour-source-091687e6f6da3e20",
+    "floorExhibitions": [
+      {
+        "id": "floor:custody:collins-khosa:alexandra",
+        "floorId": "custody",
+        "pairedCaseId": "pebco-three",
+        "caseId": "collins-khosa",
+        "stationId": "alexandra",
+        "title": "A home in Alexandra",
+        "mediaId": "floor:custody:collins-khosa:alexandra",
+        "file": "/rooms/collins-khosa/alexandra.jpg",
+        "sha256": "3be1161bc8f00db9ce7e383de25668819f19c18946e5e1ea546d451fb63a51c4",
+        "caption": "A traffic circle in Alexandra on 7 March 2020, before the national lockdown. This view locates the township. The photographer does not identify Khosa’s home.",
+        "credit": "Gsalamander / Wikimedia Commons",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Traffic_circle_in_Alexandra,_GA,_South_Africa.jpg",
+        "sourceId": "tour-source-091687e6f6da3e20",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "date": "7 March 2020",
+        "dateLabel": "7 March 2020",
+        "publicationDate": null
+      }
+    ]
+  },
+  {
+    "id": "audio:senzeni-na",
+    "type": "Audio recording",
+    "file": "/audio/senzeni-na.mp3",
+    "sha256": "afe5500f361f43eae2ed9bb74c580369dbe35d272e0c5dfa259619f1844fe17e",
+    "title": "Senzeni Na?",
+    "subtitle": "Traditional South African struggle song",
+    "credit": "Blood & Betrayal · original instrumental performance",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "transcript": "A quiet, unaccompanied keyboard plays the call and response of Senzeni Na? The title asks “What have we done?” There are no sung words in this performance. Sharpeville survivor Sekolotsa Abram Mofokeng recalled singing the song on 21 March 1960 before police opened fire.",
+    "sources": [
+      {
+        "title": "GroundUp · Sekolotsa Abram Mofokeng’s account, 3 September 2026",
+        "url": "https://groundup.org.za/article/sharpeville/"
+      },
+      {
+        "title": "Chorale Allegria · Traditional melody, Senzeni Na?",
+        "url": "https://www.chorale-allegria.fr/wp/wp-content/uploads/2025/02/Senzeni-na.pdf"
+      }
+    ],
+    "caseId": null,
+    "source": "https://groundup.org.za/article/sharpeville/",
+    "production": "Original instrumental master of the traditional melody. Synthesized keyboard, without third-party sound samples or a borrowed recording."
+  },
+  {
+    "id": "audio:marikana",
+    "type": "Audio recording",
+    "file": "/audio/marikana.mp3",
+    "sha256": "ed797347f4eb19c362db47adba1c46c6f96c7be45ac0c24ca04431423f1cde19",
+    "caseId": "marikana",
+    "title": "The family behind the green blanket",
+    "transcript": "The man in the green blanket was Mgcineni Noki. His family called him Mambush. He worked as a rock-drill operator on the platinum belt. His wages supported his wife, his five children, his sister and his niece. On the sixteenth of August, 2012, police shot and killed thirty-four striking mineworkers at Marikana. The submission made by his family placed him at the first shooting scene. As you look at the commission photograph, remember that the people it shows cannot all be identified from that frame.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Marikana Commission of Inquiry · Heads of argument on behalf of the families of the deceased",
+        "url": "https://www.justice.gov.za/comm-mrk/docs/201411-HoA-Families.pdf"
+      },
+      {
+        "title": "Marikana massacre: the untold story of the strike leader who died for workers’ rights",
+        "url": "https://www.theguardian.com/world/2015/may/19/marikana-massacre-untold-story-strike-leader-died-workers-rights"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:marikana-pretorius",
+    "type": "Audio recording",
+    "file": "/audio/marikana-pretorius.mp3",
+    "sha256": "199c502e0377e971c8342a6b20e339f8909d7b69aec5ae9aacf6c9a84735c86b",
+    "title": "Wendy Pretorius remembers Marikana",
+    "language": "English · interview",
+    "credit": "Wendy Pretorius, interviewed by Anita Powell for Voice of America · March 2019",
+    "license": "Public domain · Voice of America",
+    "terms": "https://www.voanews.com/p/5338.html",
+    "source": "https://www.voanews.com/a/the-rise-of-south-africa-s-third-party/4817005.html",
+    "transcript": "Wendy Pretorius: “The time the killings happened, I was there with the other women. So we were singing, waiting for the president of the country, Jacob Zuma.”",
+    "edit": "Continuous interview excerpt from the VOA report, 00:19.16–00:31.10. The speaker was a Wonderkop ward councillor at the time of the interview. Playback level reduced.",
+    "caseId": "marikana"
+  },
+  {
+    "id": "audio:andries-tatane",
+    "type": "Audio recording",
+    "file": "/audio/andries-tatane.mp3",
+    "sha256": "cd6edae88971b7098687faf4bbb62cc56a788b15e6fc3ea5e9d8e3c65aa88eb5",
+    "caseId": "andries-tatane",
+    "title": "The newspaper in Meqheleng",
+    "transcript": "Before his death, Andries Tatane printed a newspaper for his neighbours. He paid for it himself. It carried news of local services and street fashion. On the thirteenth of April, 2011, he joined a protest over public services in Ficksburg. He died after a confrontation with police. Television footage brought his last moments into homes across the country. Seven officers stood trial and were acquitted. In this room, the public record sits alongside the work he did while he was alive.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Daily Maverick · Police brutality and the mass amnesia that threatens to obscure it",
+        "url": "https://www.dailymaverick.co.za/article/2013-07-22-police-brutality-and-the-mass-amnesia-that-threatens-to-obscure-it/"
+      },
+      {
+        "title": "Mail & Guardian · Who was Andries Tatane?",
+        "url": "https://mg.co.za/article/2011-04-21-who-was-andries-tatane/"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:fees-must-fall",
+    "type": "Audio recording",
+    "file": "/audio/fees-must-fall.mp3",
+    "sha256": "b7cff3cd1da2a91c10cd2624fa06e9632afac532e0bc034258dd34c943898357",
+    "caseId": "fees-must-fall",
+    "title": "A student at registration",
+    "transcript": "Benjamin Phehla was a student leader at Tshwane University of Technology. In October 2016, a vehicle struck him at a gathering in Soshanguve. His university said it was unclear whether he had been taking part. The sound you will hear next was recorded in Cape Town, a year earlier. It belongs to the wider student movement. On the twenty-first of October, 2015, protesters outside Parliament raised their hands and sang.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Mail & Guardian · TUT spokesperson on Phehla’s studies and the collision, 21 October 2016",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/"
+      },
+      {
+        "title": "Citizen FMF · documentary recording at Parliament, 21 October 2015",
+        "url": "https://commons.wikimedia.org/wiki/File:FeesMustFall_protest_outside_Parliament_-_21_October_2015.ogv"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:fees-parliament",
+    "type": "Audio recording",
+    "file": "/audio/fees-parliament.mp3",
+    "sha256": "e1cc4eabe3f5bb107dd4f43492e29b34e4d1d9acf17de76c2191e8ead9087b58",
+    "title": "Voices outside Parliament",
+    "language": "Field sound",
+    "credit": "Citizen FMF · 21 October 2015",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:FeesMustFall_protest_outside_Parliament_-_21_October_2015.ogv",
+    "transcript": "A crowd sings together outside Parliament in Cape Town. Several voices overlap. The filmmaker identifies the song as Nkosi Sikelel’ iAfrika.",
+    "edit": "Opening excerpt of the original recording. Audio extracted and level reduced.",
+    "caseId": "fees-must-fall"
+  },
+  {
+    "id": "audio:esidimeni",
+    "type": "Audio recording",
+    "file": "/audio/esidimeni.mp3",
+    "sha256": "3592d72b09c9843a3017dd8c340088daef7649b243834bf50ea7d75736ac2795",
+    "caseId": "esidimeni",
+    "title": "When his sister last saw him",
+    "transcript": "Ntombifuthi Dhladhla last saw her brother, Joseph Gumede, in December 2015. He died the following July. His family learned of his death in February 2017. When the Gauteng health department moved psychiatric patients out of established care, relatives often had to search for the people they loved. In the photograph, families have gathered outside the department. Joseph’s sister’s account gives the months behind that public demand a name and a date.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "GroundUp · Life Esidimeni repeatedly warned health department, inquest hears",
+        "url": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/"
+      },
+      {
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Ombuds Report",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-ombuds-report"
+      },
+      {
+        "title": "Life Esidimeni memorial · SADAG and SECTION27 · The Arbitration",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-arbitration"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:kwathema-2019",
+    "type": "Audio recording",
+    "file": "/audio/kwathema-2019.mp3",
+    "sha256": "62fb3c513be417658f8b0229f6a7cf5eac6f3cef25efc5e438db525009108a02",
+    "caseId": "kwathema-2019",
+    "title": "The permit in Wajebe Ayelo’s hand",
+    "transcript": "In September 2019, reporter Kimberly Mutandiro met Wajebe Ayelo in KwaThema. He had kept a shop there for five years. He told her that when people ordered him to leave South Africa, he showed them his asylum permit. They laughed. In White City, a twenty-four-year-old South African man had died. His relatives gathered near the covered body. The reporter recorded his age. Her account did not give his name.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Kimberly Mutandiro, GroundUp · Report and original photograph, 5 September 2019",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/"
+      },
+      {
+        "title": "Human Rights Watch · They Have Robbed Me of My Life, 17 September 2020",
+        "url": "https://www.hrw.org/report/2020/09/17/they-have-robbed-me-my-life/xenophobic-violence-against-non-nationals-south"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:thembisa-hospital",
+    "type": "Audio recording",
+    "file": "/audio/thembisa-hospital.mp3",
+    "sha256": "54617afdd752a453f12eedf7bcdbfc7e81e10e766d265e59a88d91020378e23d",
+    "caseId": "thembisa-hospital",
+    "title": "Shonisani Lethole asks for food",
+    "transcript": "From his hospital bed, Shonisani Lethole asked for help getting food. The Health Ombud later calculated that forty-three hours and twenty-four minutes had passed after admission without a meal being offered. Later, on a ventilator, he depended entirely on the staff around him. He died on the twenty-ninth of June, 2020. The findings in this room concern his treatment as a patient. The later inquiry into hospital purchasing examined a separate set of events.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/"
+      },
+      {
+        "title": "SAnews · Parliament’s health committee visits Tembisa Hospital, 1 February 2021",
+        "url": "https://www.sanews.gov.za/south-africa/committee-calls-infrastructure-upgrade-tembisa-hospital"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:deokaran",
+    "type": "Audio recording",
+    "file": "/audio/deokaran.mp3",
+    "sha256": "a3faa7979b99603f1b15922166990ee4a235d1f73f9112f1f19a521593ede806",
+    "caseId": "deokaran",
+    "title": "A family outside its own front door",
+    "transcript": "Babita Deokaran worked in Gauteng’s health department and raised concerns about payments. She was shot outside her home in Johannesburg in August 2021. One year later, family and friends returned with candles and photographs. In 2023, six men pleaded guilty and received prison sentences. Her family’s question about who commissioned the killing is a separate one. You can follow that question into the PEBCO Three room and see what the historical record establishes in each case.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Ihsaan Haffejee / GroundUp · One year after Babita’s death",
+        "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/"
+      },
+      {
+        "title": "IOL · Guilty pleas and sentences, 22 August 2023",
+        "url": "https://iol.co.za/news/crime-and-courts/2023-08-22-babita-deokarans-killers-sentenced-on-eve-of-second-anniversary-of-whistle-blowers-murder/"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:usindiso",
+    "type": "Audio recording",
+    "file": "/audio/usindiso.mp3",
+    "sha256": "58005b4066cde845b45be8d8f3887c279faaf2e5bc68ee94d483549b4259313b",
+    "caseId": "usindiso",
+    "title": "Looking for Memory",
+    "transcript": "After the fire at 80 Albert Street, Mike Ngulube was looking for his daughter’s grave. His wife, Joyce Banda, and their baby, Memory, both died in the building. He took Joyce home to Malawi for burial. In December 2024 he told GroundUp he still wanted to find where Memory had been buried. The photograph shows the building the morning after the fire. His account follows what happened to one family long after that photograph was taken.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Associated Press · Survivors and emergency workers describe the fire, 31 August 2023",
+        "url": "https://apnews.com/article/fire-johannesburg-south-africa-dead-a365fc66541584e61ec5cd3e7b375e67"
+      },
+      {
+        "title": "The Heritage Portal · The pass office at 80 Albert Street",
+        "url": "https://www.theheritageportal.co.za/article/80-albert-street-nerve-centre-controlling-black-peoples-lives-during-early-stages-apartheid"
+      },
+      {
+        "title": "Socio-Economic Rights Institute · The Usindiso Shelter for Women and Children, 31 August 2023",
+        "url": "https://www.seri-sa.org/index.php/latest-news/1315-press-statement-city-of-johannesburgs-wake-up-call-fire-at-usindiso-shelter-for-women-and-children-31-august-2023"
+      },
+      {
+        "title": "GroundUp · Mike Ngulube’s account of the search for his daughter",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/"
+      },
+      {
+        "title": "GroundUp · Inner-city residents interviewed two years after the fire",
+        "url": "https://groundup.org.za/article/two-years-later-joburgs-inner-city-buildings-at-risk-of-another-usindiso-inferno/"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:biko",
+    "type": "Audio recording",
+    "file": "/audio/biko.mp3",
+    "sha256": "e5aa3ec0e7b789389e4531987eb49583f5b0de998decb170fda2dd54d14b6a74",
+    "caseId": "biko",
+    "title": "The journey to Pretoria",
+    "transcript": "Steve Biko grew up in Ginsberg and helped found the South African Students’ Organisation. He wrote about Black people defining themselves and building institutions of their own. In September 1977 he suffered a serious head injury in security police custody in Port Elizabeth. Police drove him to Pretoria, where he died on the floor of a cell. He was thirty. The photograph of his home gives us a place to begin his story before his detention.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "South African History Online · Stephen Bantu Biko",
+        "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+      },
+      {
+        "title": "TRC health sector hearing · Vol. 4, ch. 5, The death in detention of Stephen Bantu Biko",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%204.pdf"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:mido-macia",
+    "type": "Audio recording",
+    "file": "/audio/mido-macia.mp3",
+    "sha256": "54d7902ba583d6c3a5946bf3ce2ed1e8c5cc59d890d2c2c3a387830138907911",
+    "caseId": "mido-macia",
+    "title": "The driver from Daveyton",
+    "transcript": "Mido Macia was a twenty-seven-year-old Mozambican taxi driver. His family depended on his income. In February 2013 police confronted him in Daveyton over the way he had parked. People in the street recorded what happened. He died later in a police cell. In 2015, eight officers were convicted of murder. The court record and the witnesses’ images helped the family establish responsibility for his death.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+        "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia"
+      },
+      {
+        "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+        "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:sharpeville",
+    "type": "Audio recording",
+    "file": "/audio/sharpeville.mp3",
+    "sha256": "be92d3c178fb6693632dc658f9a6483ca1c3350e195d1ebf9b3c7aa96764405c",
+    "caseId": "sharpeville",
+    "title": "Remembering a walk to the police station",
+    "transcript": "Korisatsana Elizabeth Mabona told the Truth and Reconciliation Commission that she had spent part of the morning singing with other people at the police station. It was the twenty-first of March, 1960. Police opened fire on residents protesting the pass laws. Mabona heard the shots on her way home. Her husband, Jacob Ramokoena, was among those killed. In this room, the photograph of the graves returns us to the families behind the public commemoration.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Andrew Hall · Sharpeville Massacre Graves, Phelindaba Cemetery",
+        "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_Massacre_Graves,_Phelindaba_Cemetery,_Sharpeville,_Vereeniging,_South_Africa.jpg"
+      },
+      {
+        "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:mthokozisi-ntumba",
+    "type": "Audio recording",
+    "file": "/audio/mthokozisi-ntumba.mp3",
+    "sha256": "c2fee94289b74c032966b2fbe0b158bc628a546b5bded81b7dbba838a3c6a585",
+    "caseId": "mthokozisi-ntumba",
+    "title": "A bystander in Braamfontein",
+    "transcript": "Mthokozisi Ntumba was a bystander. On the tenth of March, 2021, he had been visiting a clinic in Braamfontein while students protested nearby over university registration and debt. He was shot and died. The gathering pictured in the room took place the next day. The four officers tried over his death were acquitted. His family’s civil claim and the criminal trial are separate proceedings. The photographs belong to the people who gathered after his death.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+        "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/"
+      },
+      {
+        "title": "The Citizen · The acquittal in the Johannesburg High Court, 5 July 2022",
+        "url": "https://www.citizen.co.za/news/south-africa/courts/police-officers-shooting-mthokozisi-ntumba-not-guilty-july-2022/"
+      },
+      {
+        "title": "News24 · Prosecution applies for leave to appeal, 26 October 2022",
+        "url": "https://www.news24.com/southafrica/news/mthokozisi-ntumba-killing-state-applies-for-leave-to-appeal-acquittal-of-four-police-officers-20221026"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:pebco-three",
+    "type": "Audio recording",
+    "file": "/audio/pebco-three.mp3",
+    "sha256": "d0e84bfa8a8defa1c4010be24bf26aa204dc537d096a92a2039d11c5beb0c169",
+    "caseId": "pebco-three",
+    "title": "Three men, three lives",
+    "transcript": "Sipho Hashe was a father of four. Qaqawuli Godolozi worked as a clerk. Champion Galela helped organise residents of Port Elizabeth. They wanted a say over the rents people paid and the streets in which they lived. On the eighth of May, 1985, the three went to the airport. Their families never saw them again. Decades later, Hashe’s daughter Phumeza Mandisa Hashe gave a witness statement. The families’ archive preserves that statement alongside the October 2026 inquest record.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "Foundation for Human Rights · Family profiles, affidavits and the October 2026 inquest record",
+        "url": "https://unfinishedtrc.co.za/pebco-3/"
+      },
+      {
+        "title": "SABC TRC Special Report · Episode 1, section 2, family testimony and airport witness",
+        "url": "https://sabctrc.saha.org.za/tvseries/episode1/section2.htm"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
+  },
+  {
+    "id": "audio:collins-khosa",
+    "type": "Audio recording",
+    "file": "/audio/collins-khosa.mp3",
+    "sha256": "19d2840104602f4e2677f434caa90b8ff28b24028cda799f22672a87c38bfd37",
+    "caseId": "collins-khosa",
+    "title": "What the household saw",
+    "transcript": "Collins Khosa worked at a bakery. He was forty and had three children. On the tenth of April, 2020, soldiers came to his home in Alexandra during the national lockdown. His family described an assault. He died that day. The family went to court and asked for protection for other civilians as well as an investigation into his death. The order issued in Pretoria that May required the authorities to explain to their personnel when force could be used.",
+    "credit": "Blood & Betrayal · synthetic museum narration",
+    "license": "CC BY 4.0",
+    "terms": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium",
+    "sources": [
+      {
+        "title": "GroundUp · The family’s affidavits, 22 April 2020",
+        "url": "https://groundup.org.za/article/covid-19-family-dead-man-ask-court-rule-against-police-and-army/"
+      },
+      {
+        "title": "Gauteng High Court · Khosa and Others v Minister of Defence and Others, order of 15 May 2020",
+        "url": "https://groundup.org.za/media/uploads/documents/KhosaJudgment15May2020.pdf"
+      }
+    ],
+    "production": "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings."
   },
   {
     "id": "entrance-architecture",

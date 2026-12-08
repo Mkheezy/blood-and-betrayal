@@ -52,7 +52,7 @@
         "id": "sharpeville-findings",
         "title": "What the commission found",
         "kind": "Public record",
-        "body": "Police witnesses described officers firing spontaneously after stones were thrown. The Truth and Reconciliation Commission weighed that account against testimony from people in the crowd. It found that police deliberately opened fire on an unarmed, peaceful gathering, gave no order to disperse and kept firing as people fled. Sixty-nine people died. Many of the dead and wounded had been shot in the back.",
+        "body": "Police witnesses described officers firing spontaneously after stones were thrown. The Truth and Reconciliation Commission weighed that account against testimony from people in the crowd. It found that police deliberately opened fire on an unarmed, peaceful gathering, gave no order to disperse and kept firing as people fled. The commonly cited death toll is 69. In September 2026, GroundUp reported at least 91 deaths in its coverage of a civil claim by survivors and relatives. Many of the dead and wounded had been shot in the back.",
         "sources": [
           {
             "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
@@ -61,6 +61,10 @@
           {
             "title": "Truth and Reconciliation Commission · Findings on the Sharpeville massacre, printed page 537",
             "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540"
+          },
+          {
+            "title": "GroundUp · Sharpeville survivors and relatives launch a civil claim, 3 September 2026",
+            "url": "https://groundup.org.za/article/sharpeville/"
           }
         ]
       },
@@ -130,7 +134,8 @@
         "photoSource": "https://www.flickr.com/photos/governmentza/33557758098/",
         "date": "21 March 2019"
       }
-    ]
+    ],
+    "periodLabel": "1960 · National Party · Verwoerd"
   },
   {
     "id": "mthokozisi-ntumba",
@@ -255,6 +260,7 @@
         "photoSource": "https://groundup.org.za/article/npa-says-there-insufficient-evidence-prosecute-students-arrested-during-protests-braamfontein/",
         "date": "11 March 2021"
       }
-    ]
+    ],
+    "periodLabel": "2021 · ANC · Ramaphosa"
   }
 ]

@@ -638,3 +638,115 @@ for (const filename of floorFiles) {
     }
   }
 }
+
+const comparisons = JSON.parse(
+  await readFile(new URL("first-floor-comparisons.json", lib), "utf8"),
+);
+for (const [caseId, account] of Object.entries(comparisons)) {
+  if (
+    !caseIds.has(caseId) ||
+    (account.relatedRoom && !caseIds.has(account.relatedRoom))
+  )
+    throw Error("Unknown comparison room for " + caseId);
+  const citations = account.sources.map(roomSource);
+  for (const [part, text] of [
+    [
+      "apartheid",
+      account.earlier.label +
+        " · " +
+        account.earlier.title +
+        ". " +
+        account.earlier.body,
+    ],
+    [
+      "democracy",
+      account.later.label +
+        " · " +
+        account.later.title +
+        ". " +
+        account.later.body,
+    ],
+    ["finding", account.finding],
+  ]) {
+    tourClaims.push({
+      id: "first-floor:" + caseId + ":" + part,
+      case_id: caseId,
+      station_id: "comparison",
+      text,
+      event_date: null,
+      citations,
+      citationScope: "Paired historical reading",
+    });
+  }
+}
+
+const guideTracks = JSON.parse(
+  await readFile(new URL("museum-audio.json", lib), "utf8"),
+);
+const passageTrack = JSON.parse(
+  await readFile(new URL("passage-sound.json", lib), "utf8"),
+);
+const voiceTerms = "https://creativecommons.org/licenses/by/4.0/";
+const voiceModel =
+  "https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium";
+const audioMaster = async (track, details) => {
+  const file = "/audio/" + track + ".mp3";
+  const data = await readFile(new URL(file.slice(1), assets));
+  return {
+    id: "audio:" + track,
+    type: "Audio recording",
+    file,
+    sha256: createHash("sha256").update(data).digest("hex"),
+    ...details,
+  };
+};
+export const museumAudio = [
+  await audioMaster("senzeni-na", {
+    ...passageTrack,
+    caseId: null,
+    source: passageTrack.sources[0].url,
+    production:
+      "Original instrumental master of the traditional melody. Synthesized keyboard, without third-party sound samples or a borrowed recording.",
+  }),
+];
+passageTrack.sources.forEach(roomSource);
+for (const [caseId, track] of Object.entries(guideTracks)) {
+  if (!caseIds.has(caseId)) throw Error("Unknown audio room " + caseId);
+  const citations = track.sources.map(roomSource);
+  museumAudio.push(
+    await audioMaster(track.id, {
+      caseId,
+      title: track.title,
+      transcript: track.transcript,
+      credit: "Blood & Betrayal · synthetic museum narration",
+      license: "CC BY 4.0",
+      terms: voiceTerms,
+      source: voiceModel,
+      sources: track.sources,
+      production:
+        "Original museum script. Piper en_GB-cori-medium, NVIDIA Hi-Fi TTS data (CC BY 4.0), LibriVox recordings.",
+    }),
+  );
+  tourClaims.push({
+    id: "audio:" + caseId + ":reading",
+    case_id: caseId,
+    text: track.transcript,
+    event_date: null,
+    citations,
+    citationScope: "Spoken museum narration",
+  });
+  if (track.documentary) {
+    const field = track.documentary;
+    roomSource({
+      title: field.credit + " · " + field.title,
+      url: field.source,
+    });
+    museumAudio.push(
+      await audioMaster(field.id, {
+        ...field,
+        id: "audio:" + field.id,
+        caseId,
+      }),
+    );
+  }
+}

@@ -15,7 +15,9 @@ npm run dev
 
 Open http://localhost:3000. For a production build, run `npm run build` followed by `npm start`.
 
-The lift connects three floors. Floor 1 holds the eight original rooms on South Africa after 1994. Floor 2 pairs Steve Biko and Mido Macia around deaths in police custody. Floor 3 pairs Sharpeville and Mthokozisi Ntumba around the policing of public gatherings. Each upper floor has two case rooms and a sourced comparison. The room contents lets visitors move directly to the paired room.
+The museum has 14 rooms. Floor 1 gives each of its eight post-1994 cases a comparison with a named apartheid-era case or institution. Floor 2 pairs Steve Biko with Mido Macia and the PEBCO Three with Collins Khosa. Floor 3 pairs Sharpeville with Mthokozisi Ntumba. Compare eras opens a sourced reading in the hall or the room. The lift is a walkable stop after the last photograph on every floor. Back to hall returns immediately, and visitors can also leave through the room door.
+
+Sound is optional. After a visitor enables it, an original instrumental performance of *Senzeni Na?* plays in the passages. Each room has a spoken account, with documentary excerpts in the Marikana and student galleries. Audio is served locally. The listening guide includes volume, mute, replay, transcripts, source dates and credits. Audio masters and licences are listed in the media-rights registry.
 
 Scroll or swipe to walk. W and S move forward and back. A and D sidestep and the left and right arrows turn. Selecting a hall photograph enters its room. The small wall plaques open their full text when selected. At a hall photograph, Floor plan also offers its caption. Inside a room, use Read wall label for the full account. Continue past the last work to walk through the door to the hall. Room contents also offers a direct route to the doorway. The lift and room doors work with keyboard controls and still viewpoints.
 

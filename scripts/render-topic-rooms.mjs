@@ -12,6 +12,7 @@ const viewports = [
   { width: 450, height: 820, suffix: "-small" },
 ];
 const screenshotStyle = `
+  .museum-sound-controls { visibility: hidden !important; }
   .topic-room-stage > :not(.topic-room-world) { visibility: hidden !important; }
   .topic-room-stage { z-index: 9999 !important; }
   .topic-room-world { z-index: 9999 !important; }

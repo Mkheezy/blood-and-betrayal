@@ -1,3 +1,4 @@
+import soundGuides from "../lib/museum-audio.json";
 import { museumFloors, museumRooms } from "../lib/museum-floors";
 import { tourWorks } from "../lib/tour";
 import { topicRooms } from "../lib/topic-rooms";
@@ -51,7 +52,7 @@ describe("edition integrity", () => {
     expect(tourWorks[0].image).toBe("/tour/marikana.png");
     expect(tourWorks[0].comparison?.title).toContain("Sharpeville");
   });
-  it("links the two upper floor pairs to their own hall cameras and complete sourced exhibits", () => {
+  it("links the upper floor pairs to their own hall cameras and complete sourced exhibits", () => {
     expect(museumFloors.map((floor) => floor.number)).toEqual([1, 2, 3]);
     expect(museumFloors[0].works.map((work) => work.id)).toEqual(
       tourWorks.map((work) => work.id),
@@ -62,13 +63,15 @@ describe("edition integrity", () => {
     expect(museumFloors[1].works.map((work) => work.id)).toEqual([
       "biko",
       "mido-macia",
+      "pebco-three",
+      "collins-khosa",
     ]);
     expect(museumFloors[2].works.map((work) => work.id)).toEqual([
       "sharpeville",
       "mthokozisi-ntumba",
     ]);
     const allIds = museumRooms.map((room) => room.id);
-    expect(new Set(allIds).size).toBe(12);
+    expect(new Set(allIds).size).toBe(14);
     for (const floor of museumFloors) {
       expect(floor.rooms.map((room) => room.id)).toEqual(
         floor.works.map((work) => work.id),
@@ -147,6 +150,41 @@ describe("edition integrity", () => {
         topicRooms.some((r) => r.id === room.id) ? 3 : 2,
       );
     }
+  });
+  it("provides a local recording and a sourced transcript in every room", () => {
+    expect(Object.keys(soundGuides).sort()).toEqual(
+      museumRooms.map((r) => r.id).sort(),
+    );
+    for (const guide of Object.values(soundGuides)) {
+      expect(guide.transcript.length).toBeGreaterThan(100);
+      expect(guide.sources.length).toBeGreaterThan(0);
+      const tracks =
+        "documentary" in guide ? [guide.id, guide.documentary.id] : [guide.id];
+      for (const track of tracks)
+        expect(
+          readFileSync("public/audio/" + track + ".mp3").length,
+        ).toBeGreaterThan(1000);
+    }
+    expect(readFileSync("public/audio/senzeni-na.mp3").length).toBeGreaterThan(
+      1000,
+    );
+    for (const floor of museumFloors) {
+      for (const suffix of ["", "-small"]) {
+        const id = "lift-" + floor.number + suffix;
+        expect(
+          (viewpoints as Record<string, { lift?: unknown[] }>)[id]?.lift
+            ?.length,
+        ).toBeGreaterThan(0);
+        expect(
+          readFileSync("public/tour/views/" + id + ".webp").length,
+        ).toBeGreaterThan(1000);
+      }
+    }
+    for (const room of topicRooms)
+      expect(
+        room.stations.find((s) => s.comparison)?.comparison?.earlier.title,
+        room.id,
+      ).toBeTruthy();
   });
   it("ships separate desktop and phone overview cameras for every room", () => {
     const images = new Set<string>();
