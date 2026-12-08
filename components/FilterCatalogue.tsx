@@ -136,7 +136,7 @@ export function FilterCatalogue({
             <Select
               label="Year"
               value={year}
-              options={members.map((p) => p.year)}
+              options={members.map((p) => p.year).filter(Boolean)}
               onChange={setYear}
             />
             <Select

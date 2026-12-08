@@ -484,5 +484,16 @@
     "consent": "Public documentary collection. Individual consent is not asserted.",
     "rightsReview": "Reuse licence documented in the original publisher or collection record",
     "humanEditorialApproval": "Pending production review"
+  },
+  {
+    "id": "entrance-architecture",
+    "type": "Virtual exhibition scenery",
+    "files": [
+      "/museum/entrance-architecture.webp",
+      "/museum/entrance-architecture-small.webp"
+    ],
+    "credit": "AI-generated virtual architecture commissioned for Blood & Betrayal",
+    "usage": "Fictional empty limestone entrance. Each documentary print is displayed separately with its own credit and licence.",
+    "peopleDepicted": false
   }
 ]

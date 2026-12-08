@@ -484,5 +484,12 @@
     "url": "https://www.justice.gov.za/comm-mrk/",
     "http": "200",
     "title": "Marikana Commission of Inquiry"
+  },
+  {
+    "id": "esidimeni-register",
+    "url": "https://www.lifeesidimeni.org.za/lives-remembered/the-144",
+    "http": "200",
+    "title": "144 Lives Lost",
+    "note": "The family memorial register lists Joseph Gumede and Terence Maphea Chaba."
   }
 ]

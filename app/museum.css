@@ -386,7 +386,7 @@ html:has(.walk-track) {
 .museum-dialog::backdrop {
   background: rgba(9, 9, 8, 0.83);
 }
-body:has(dialog[open]) {
+html:has(dialog[open]) {
   overflow: hidden;
 }
 .museum-panel {

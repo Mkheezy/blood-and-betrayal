@@ -6,6 +6,7 @@ import {
   earlierMilestones,
   rights as baseRights,
   constitution,
+  memorialSources as additionalMemorialSources,
 } from "./catalog.js";
 export const sluggify = (s: string) =>
   s
@@ -48,6 +49,7 @@ export const records = originalCases as CaseRecord[];
 export const people = originalPeople as Person[];
 export const photos = originalPhotos as Record<string, Photo>;
 export { constitution };
+export const memorialSources: Record<string,{title:string;url:string}[]> = additionalMemorialSources;
 export const originals = {
   npa: "https://www.npa.gov.za/media/outcome-life-esidimeni-tragedy-inquest-and-decision-prosecute",
   siu: "https://www.siu.org.za/siu-welcomes-sentencing-of-six-men-linked-to-the-murder-of-babita-deokaran/",

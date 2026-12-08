@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { rooms } from "@/lib/museum";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { rooms, roomAnchor, wings } from "@/lib/museum";
 import { photos, people, records, sluggify } from "@/lib/model";
 import { Icon } from "./Shared";
-import { CaseReading } from "./CaseReading";
+import { CollectionPlate } from "./CollectionPlate";
+import { GalleryTableau } from "./GalleryTableau";
 import { exhibits } from "@/lib/interpretation";
 import { Gallery } from "./Gallery";
 import { Rights, Mandela } from "./Exhibits";
@@ -17,7 +18,7 @@ function syncFilm(video: HTMLVideoElement | null, position: number) {
     video.currentTime = time;
 }
 
-type Panel = "guide" | "work" | "story" | "photographs" | null;
+type Panel = "guide" | "work" | "photographs" | null;
 
 export function MuseumWalk() {
   const track = useRef<HTMLDivElement>(null),
@@ -33,9 +34,18 @@ export function MuseumWalk() {
     "starting",
   );
   const [selectedPlate, setSelectedPlate] = useState<string | null>(null);
+  const currentPrint = useRef<{
+    index: number;
+    image: HTMLImageElement;
+  } | null>(null);
+  const [mounted, setMounted] = useState<{
+    id: string;
+    image: HTMLImageElement;
+  } | null>(null);
   const room = rooms[index],
     photo = room.photo ? photos[room.photo] : null;
-  const hasPlate = exhibits.some((p) => p.caseId === room.caseId);
+  const plate = exhibits.find((p) => p.caseId === room.caseId);
+  const onWall = mounted && mounted.id === plate?.id ? mounted : null;
   const inspected = selectedPlate ? photos[selectedPlate] : photo;
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -68,10 +78,14 @@ export function MuseumWalk() {
         if (!active || !world.current) return;
         try {
           scene.current = mountMuseum(world.current, progress.current, (id) => {
-            setSelectedPlate(id);
-            setPanel("work");
-            dialog.current?.showModal();
+            setSelectedPlate(id.startsWith("@") ? null : id);
+            setPanel(id === "@wallprint" ? "photographs" : "work");
           });
+          if (currentPrint.current)
+            scene.current.mountPrint(
+              currentPrint.current.index,
+              currentPrint.current.image,
+            );
         } catch {
           setMode("film");
         }
@@ -101,6 +115,13 @@ export function MuseumWalk() {
         Math.min(rooms.length - 1, (top - rect.top) / Math.max(1, stride)),
       );
       progress.current = p;
+      // Move through the entrance arch before the live gallery takes over.
+      const threshold = Math.min(1, p / 0.8);
+      stage.current.style.setProperty("--entry-opacity", String(1 - threshold));
+      stage.current.style.setProperty(
+        "--entry-scale",
+        String(1 + 0.22 * threshold),
+      );
       scene.current?.move(p);
       syncFilm(film.current, p);
       select(Math.round(p));
@@ -122,9 +143,34 @@ export function MuseumWalk() {
   }, []);
   useEffect(() => {
     if (dialog.current?.open) dialog.current.close();
+    setMounted(null);
   }, [index]);
+  useLayoutEffect(() => {
+    if (panel && !dialog.current?.open) dialog.current?.showModal();
+  }, [panel]);
+  useEffect(() => {
+    currentPrint.current = onWall ? { index, image: onWall.image } : null;
+    scene.current?.mountPrint(index, onWall?.image ?? null);
+  }, [onWall, index, mode]);
+  async function mountPhotograph(image: HTMLImageElement) {
+    if (!plate) return;
+    try {
+      await image.decode();
+    } catch {
+      return;
+    }
+    if (
+      !dialog.current?.open ||
+      !image.isConnected ||
+      rooms[Math.round(progress.current)].caseId !== plate.caseId
+    )
+      return;
+    setMounted({ id: plate.id, image });
+    dialog.current.close();
+  }
   const go = useCallback((n: number) => {
-    const target = document.getElementById(rooms[n]?.id ?? "explore");
+    const next = rooms[n];
+    const target = document.getElementById(next ? roomAnchor(next) : "explore");
     if (!target) return;
     dialog.current?.close();
     const adjacent = Math.abs(n - progress.current) <= 1.05;
@@ -132,7 +178,9 @@ export function MuseumWalk() {
       history.pushState(null, "", "#" + target.id);
     target.scrollIntoView({
       behavior:
-        adjacent && document.documentElement.dataset.motion !== "off"
+        adjacent &&
+        track.current?.dataset.mode !== "still" &&
+        document.documentElement.dataset.motion !== "off"
           ? "smooth"
           : "instant",
     });
@@ -173,13 +221,13 @@ export function MuseumWalk() {
   function open(p: Panel) {
     setSelectedPlate(null);
     setPanel(p);
-    dialog.current?.showModal();
   }
   return (
     <div
       className="walk-track"
       ref={track}
       data-room={room.id}
+      data-mounted={onWall?.id}
       data-mode={mode}
       style={{ "--room-intervals": rooms.length - 1 } as React.CSSProperties}
     >
@@ -187,7 +235,12 @@ export function MuseumWalk() {
         className="walk-alias"
         id="marikana"
         aria-hidden="true"
-        style={{ top: "calc(4 * var(--walk-stride))" }}
+        style={{
+          top:
+            "calc(" +
+            rooms.findIndex((r) => r.id === "after") +
+            " * var(--walk-stride))",
+        }}
       />
       {rooms.map((r, i) => (
         <div
@@ -243,20 +296,38 @@ export function MuseumWalk() {
             </video>
           )}
           <div className="walk-world" ref={world} aria-hidden="true" />
+          {index <= 1 && (
+            <GalleryTableau
+              image="/media/funeral.webp"
+              small="/media-lite/funeral.webp"
+              caption={photos.funeral.caption}
+              onInspect={index === 0 ? () => open("work") : undefined}
+            />
+          )}
+          {onWall && plate && mode !== "walk" && (
+            <GalleryTableau
+              mounted
+              image={"/collection/" + plate.id + ".jpg"}
+              caption={plate.caption}
+              onInspect={() => open("photographs")}
+            />
+          )}
           <div className="walk-scrim" />
           <div className="walk-top">
             <span className="museum-kicker">
-              <i /> Virtual museum
+              <i /> {index === 0 ? "Virtual museum" : room.wing}
             </span>
             <span>
-              South Africa <b>/</b> Photographic collection
+              South Africa <b>/</b> The permanent collection
             </span>
           </div>
           <div className="walk-copy" key={room.id}>
             {index > 0 && <h1 className="sr-only">Blood &amp; Betrayal</h1>}
             <div className="walk-room-label">
               <i />
-              {index === 0 ? "The permanent exhibition" : room.date}
+              {index === 0
+                ? "An independent South African exhibition"
+                : room.date}
             </div>
             {index === 0 ? (
               <h1>
@@ -266,7 +337,11 @@ export function MuseumWalk() {
                 </span>
               </h1>
             ) : (
-              <h2 aria-label={index === 4 ? "Marikana" : room.title.join(" ")}>
+              <h2
+                aria-label={
+                  room.caseId === "marikana" ? "Marikana" : room.title.join(" ")
+                }
+              >
                 <span>{room.title[0]}</span>
                 <span>{room.title[1]}</span>
               </h2>
@@ -292,32 +367,34 @@ export function MuseumWalk() {
                 >
                   Enter exhibition <Icon name="arrow" />
                 </a>
+              ) : room.caseId ? (
+                <a className="walk-cta" href={"/museum/" + room.caseId}>
+                  {room.caseId === "marikana"
+                    ? "Meet Mgcineni Noki"
+                    : "Read the story"}{" "}
+                  <Icon name="arrow" />
+                </a>
               ) : (
-                <button
-                  className="walk-cta"
-                  onClick={() => open(room.caseId ? "story" : "work")}
-                >
-                  {room.caseId
-                    ? room.caseId === "marikana"
-                      ? "Meet Mgcineni Noki"
-                      : "Read the story"
-                    : room.id === "people"
-                      ? "Read their stories"
-                      : "Open the records"}{" "}
+                <button className="walk-cta" onClick={() => open("work")}>
+                  {room.id === "people"
+                    ? "Read their stories"
+                    : "Open the records"}{" "}
                   <Icon name="arrow" />
                 </button>
               )}
               {index === 0 ? (
-                <a className="walk-skip" href="/archive">
+                <a className="walk-skip" href="/museum">
                   Skip introduction
                 </a>
               ) : (
-                hasPlate && (
+                plate && (
                   <button
                     className="walk-skip"
-                    onClick={() => open("photographs")}
+                    onClick={() =>
+                      onWall ? setMounted(null) : open("photographs")
+                    }
                   >
-                    View photograph
+                    {onWall ? "Hide photograph" : "View photograph"}
                   </button>
                 )
               )}
@@ -325,19 +402,27 @@ export function MuseumWalk() {
           </div>
           <button
             className="walk-plate"
-            onClick={() => open("work")}
-            aria-label={"Inspect " + room.plate}
+            onClick={() => open(onWall ? "photographs" : "work")}
+            aria-label={
+              "Inspect " + (onWall && plate ? plate.title : room.plate)
+            }
           >
             <span className="plate-icon">
               <Icon name="frame" />
             </span>
             <span>
-              <b>{room.plate}</b>
+              <b>{onWall && plate ? plate.title : room.plate}</b>
               <small>
-                {photo ? photo.credit : "Individual memorial records"}
+                {onWall && plate
+                  ? plate.credit
+                  : photo
+                    ? photo.credit
+                    : room.id === "people"
+                      ? "Individual memorial records"
+                      : "Exhibition wall label"}
               </small>
             </span>
-            <Icon name="external" size={13} />
+            <Icon name="arrow" size={13} />
           </button>
         </div>
         <div className="walk-dock">
@@ -349,18 +434,20 @@ export function MuseumWalk() {
             </span>
             <strong>{room.name}</strong>
           </div>
-          <div className="walk-stops" aria-label="Rooms">
-            {rooms.map((r, i) => (
-              <a
-                key={r.id}
-                href={"#" + r.id}
-                aria-label={"Room " + (i + 1) + ", " + r.name}
-                aria-current={index === i ? "step" : undefined}
-              >
-                <i />
-              </a>
-            ))}
-          </div>
+          <nav className="wing-stops" aria-label="Museum wings">
+            {wings.slice(1).map((wing) => {
+              const first = rooms.findIndex((item) => item.wing === wing);
+              return (
+                <a
+                  key={wing}
+                  href={"#" + roomAnchor(rooms[first])}
+                  aria-current={room.wing === wing ? "location" : undefined}
+                >
+                  {wing}
+                </a>
+              );
+            })}
+          </nav>
           <span className="walk-instruction">
             <Icon name="down" /> Scroll to walk
           </span>
@@ -390,6 +477,9 @@ export function MuseumWalk() {
                 index === rooms.length - 1 ? "Leave the gallery" : "Next room"
               }
             >
+              <span className="next-room-title">
+                {rooms[index + 1]?.name ?? "Exit"}
+              </span>{" "}
               →
             </button>
           </div>
@@ -398,6 +488,7 @@ export function MuseumWalk() {
       <dialog
         ref={dialog}
         className="museum-dialog"
+        data-panel={panel}
         aria-labelledby="walk-panel-title"
         onClose={() => {
           setPanel(null);
@@ -423,36 +514,70 @@ export function MuseumWalk() {
             {panel === "guide" ? (
               <>
                 <h2 id="walk-panel-title">Room guide.</h2>
-                <p>Scroll to walk, or choose a room to go there directly.</p>
-                <ol className="walk-guide-list">
+                <p>Follow the rooms in order, or choose a stop below.</p>
+                <nav className="floor-plan" aria-label="Gallery floor plan">
                   {rooms.map((r, i) => (
-                    <li key={r.id}>
-                      <button
-                        onClick={() => go(i)}
-                        aria-current={index === i ? "step" : undefined}
-                      >
-                        <span>0{i + 1}</span>
-                        <strong>{r.name}</strong>
-                        {index === i ? (
-                          <small>You are here</small>
-                        ) : (
-                          <Icon name="arrow" />
-                        )}
-                      </button>
-                    </li>
+                    <button
+                      key={r.id}
+                      title={r.name}
+                      onClick={() => go(i)}
+                      data-wing={r.wing}
+                      aria-label={"Go to room " + (i + 1)}
+                      aria-description={r.name}
+                      aria-current={i === index ? "location" : undefined}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </button>
                   ))}
-                </ol>
+                </nav>
+                <div className="wing-directory">
+                  {wings.map((wing) => (
+                    <section key={wing}>
+                      <h3>{wing}</h3>
+                      <ol className="walk-guide-list">
+                        {rooms.map(
+                          (r, i) =>
+                            r.wing === wing && (
+                              <li key={r.id}>
+                                <button
+                                  onClick={() => go(i)}
+                                  aria-current={
+                                    index === i ? "step" : undefined
+                                  }
+                                >
+                                  <span>{String(i + 1).padStart(2, "0")}</span>
+                                  <strong>{r.name}</strong>
+                                  <small>
+                                    {index === i
+                                      ? "You are here"
+                                      : r.caseId
+                                        ? r.date.split(" · ").at(-1)
+                                        : ""}
+                                  </small>
+                                  <Icon name="arrow" />
+                                </button>
+                              </li>
+                            ),
+                        )}
+                      </ol>
+                    </section>
+                  ))}
+                </div>
               </>
-            ) : (panel === "story" || panel === "photographs") &&
-              room.caseId ? (
+            ) : panel === "photographs" && plate ? (
               <>
                 <h2 id="walk-panel-title">{room.name}</h2>
-                <CaseReading
-                  key={room.caseId}
-                  id={room.caseId}
-                  heading="h3"
-                  photosFirst={panel === "photographs"}
+                <CollectionPlate
+                  key={plate.id}
+                  plate={plate}
+                  wall
+                  initiallyOpen={Boolean(onWall)}
+                  onMountImage={mountPhotograph}
+                  onHide={() => setMounted(null)}
                 />
+                <a className="walk-return" href={"/museum/" + room.caseId}>
+                  Read the story <Icon name="arrow" />
+                </a>
               </>
             ) : (
               <>
@@ -476,6 +601,19 @@ export function MuseumWalk() {
                   </figure>
                 )}
                 <p>{room.intro}</p>
+                {room.id === "opening" && (
+                  <p className="architecture-credit">
+                    The limestone entrance is an imagined museum interior. The
+                    print is Gideon Mendel’s documentary photograph of a funeral
+                    in Queenstown in 1985.
+                  </p>
+                )}
+                {room.id === "after" && (
+                  <p>
+                    The low rail has one light for each of the 34 mineworkers
+                    killed on 16 August 2012.
+                  </p>
+                )}
                 {room.companion && (
                   <a
                     className="walk-companion"
@@ -515,17 +653,11 @@ export function MuseumWalk() {
                   </div>
                 )}
                 {room.caseId && (
-                  <button
-                    className="walk-cta"
-                    onClick={() => {
-                      setPanel("story");
-                      dialog.current?.scrollTo(0, 0);
-                    }}
-                  >
+                  <a className="walk-cta" href={"/museum/" + room.caseId}>
                     Read this story <Icon name="arrow" />
-                  </button>
+                  </a>
                 )}
-                {index === 1 && (
+                {room.id === "before" && (
                   <details className="walk-extra">
                     <summary>
                       More photographs from the apartheid archive
@@ -542,7 +674,7 @@ export function MuseumWalk() {
                     />
                   </details>
                 )}
-                {index === 3 && (
+                {room.id === "transition" && (
                   <>
                     <Rights />
                     <Mandela />

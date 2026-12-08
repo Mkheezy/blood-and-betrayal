@@ -1,25 +1,47 @@
-import { records } from "@/lib/model";
-import { Heading } from "@/components/Shared";
-export const metadata = { title: "Museum reading room" };
+import { rooms, roomAnchor, wings } from "@/lib/museum";
+import { caseReadings } from "@/lib/interpretation";
+export const metadata = { title: "Museum room guide" };
 export default function Page() {
   return (
-    <div className="page">
-      <a className="jump" href="/#public-record">
-        ← Return to the gallery
-      </a>
-      <Heading kicker="The museum" title="Reading room">
-        A short account, the relevant institutions and the sources for every
-        case in the collection.
-      </Heading>
-      <div className="reading-index">
-        {records.map((r) => (
-          <a href={"/museum/" + r.id} key={r.id}>
-            <small>{r.date}</small>
-            <strong>{r.title}</strong>
-            <span>→</span>
-          </a>
-        ))}
-      </div>
-    </div>
+    <article className="museum-directory">
+      <header className="directory-head">
+        <a className="jump" href="/#opening">
+          ← Museum entrance
+        </a>
+        <h1>The room guide.</h1>
+        <p>Choose a room to walk to its exhibit, or open its story here.</p>
+      </header>
+      {wings.map((wing) => (
+        <section className="directory-wing" key={wing}>
+          <h2>{wing}</h2>
+          <ol>
+            {rooms.map(
+              (r, i) =>
+                r.wing === wing && (
+                  <li key={r.id}>
+                    <span className="room-number">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <a className="directory-room" href={"/#" + roomAnchor(r)}>
+                        {r.name} <span>↗</span>
+                      </a>
+                      <small>{r.date}</small>
+                    </div>
+                    {r.caseId && (
+                      <a
+                        className="directory-story"
+                        href={"/museum/" + r.caseId}
+                      >
+                        {caseReadings[r.caseId].title} →
+                      </a>
+                    )}
+                  </li>
+                ),
+            )}
+          </ol>
+        </section>
+      ))}
+    </article>
   );
 }

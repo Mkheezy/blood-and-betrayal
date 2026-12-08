@@ -1,5 +1,5 @@
 import { writeFile, mkdir, readFile } from "node:fs/promises";
-import { photos, records, people } from "../lib/catalog.js";
+import { photos, records, people, memorialSources } from "../lib/catalog.js";
 import { holdings, sources, galleryClaims } from "./exhibition-records.mjs";
 await mkdir("docs/registries", { recursive: true });
 const details = JSON.parse(await readFile("lib/media-details.json", "utf8"));
@@ -8,6 +8,9 @@ const museumSources = JSON.parse(
 );
 const sourceRegistry = Array.from(
   new Set([
+    ...Object.values(memorialSources)
+      .flat()
+      .map((ref) => ref.url),
     ...records.map((r) => r.url),
     ...Object.values(sources).map((s) => s.url),
     ...holdings.map((p) => p.source),
@@ -52,6 +55,17 @@ await writeFile(
           "Reuse licence documented in the original publisher or collection record",
         humanEditorialApproval: "Pending production review",
       })),
+      {
+        id: "entrance-architecture",
+        type: "Virtual exhibition scenery",
+        files: [
+          "/museum/entrance-architecture.webp",
+          "/museum/entrance-architecture-small.webp",
+        ],
+        credit: "AI-generated virtual architecture commissioned for Blood & Betrayal",
+        usage: "Fictional empty limestone entrance. Each documentary print is displayed separately with its own credit and licence.",
+        peopleDepicted: false,
+      },
     ],
     null,
     2,
@@ -73,6 +87,9 @@ const biographicalClaims = people.flatMap((p) =>
     case_id: p.caseId,
     text: text.trim(),
     source: p.url,
+    ...(memorialSources[p.name]
+      ? { sources: [p.url, ...memorialSources[p.name].map((s) => s.url)] }
+      : {}),
   })),
 );
 await writeFile(

@@ -24,3 +24,5 @@ For each subject, locate the strongest public source, check subsequent proceedin
 ## Photographic permissions for the Marikana and Sharpeville rooms
 
 The Marikana room exhibits the GovernmentZA memorial-service photograph under CC BY-ND 2.0. Alon Skuy’s photograph of the fallen mineworkers, Greg Marinovich’s handprint image and Reuters footage remain external research candidates. Obtain reproduction permission and qualified South African review before displaying those images. The Sharpeville Commons file states a US public-domain basis. Confirm territorial rights before an in-gallery reproduction. Continue to trace rights for contemporary photographs of the Life Esidimeni transfers and testimony, and distinguish public demonstrations from photographs of patients in care.
+
+The exhibition identifies Joseph Gumede and Terence Maphea Chaba from the Life Esidimeni family record and published testimony. Seek family-approved biographical details, a documented death date for Chaba and portrait permissions.

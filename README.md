@@ -15,7 +15,7 @@ npm run dev
 
 Open http://localhost:3000. For a production build, run `npm run build` followed by `npm start`.
 
-The entrance opens a nine-room virtual museum. Scroll to walk, use the arrows to change rooms, or choose a destination in the room guide. Enter Marikana at `/#marikana`, Life Esidimeni at `/#life-esidimeni` and Babita Deokaran at `/#babita-deokaran`. Each story and its source notes can be read in the gallery. Photographs of grief are revealed individually. Reduced-motion and low-data visitors can use room stills and the same controls.
+The entrance opens a nineteen-room virtual museum. Scroll to walk, use the arrows to change rooms, or choose a destination in the room guide. Enter Marikana at `/#marikana`, Life Esidimeni at `/#life-esidimeni` and Babita Deokaran at `/#babita-deokaran`. Each of the sixteen historical subjects has its own bay and an on-site reading. The room guide shows the entire route. A visitor can reveal a photograph, hang it on the wall and remove it. Moving on clears that choice. Photographs of grief are revealed individually. Reduced-motion and low-data visitors can use room stills and the same controls.
 
 ## Explore
 

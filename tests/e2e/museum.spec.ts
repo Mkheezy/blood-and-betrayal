@@ -18,22 +18,24 @@ test("read the miner’s story and reveal the original memorial photograph insid
   await page.goto("/");
   external.length = 0;
   await page.getByRole("button", { name: "Room guide", exact: true }).click();
-  await page.getByRole("button", { name: /05 Marikana/ }).click();
+  await page.getByRole("button", { name: /Marikana/ }).click();
   const track = page.locator(".walk-track");
   await expect(track).toHaveAttribute("data-room", "after");
-  await page.getByRole("button", { name: "Meet Mgcineni Noki" }).click();
-  const panel = page.getByRole("dialog");
+  await page.getByRole("link", { name: "Meet Mgcineni Noki" }).click();
+  const reading = page.locator(".exhibition-room");
   await expect(
-    panel.getByRole("heading", { name: "The man in the green blanket" }),
+    reading.getByRole("heading", { name: "The man in the green blanket" }),
   ).toBeVisible();
-  await panel.getByText("Source note 1", { exact: true }).click();
-  await expect(panel.getByText(/Paragraphs 10.2–10.2.4/).first()).toBeVisible();
+  await reading.getByText("Source note 1", { exact: true }).click();
   await expect(
-    panel.getByText(/This photograph shows two women grieving/),
+    reading.getByText(/Paragraphs 10.2–10.2.4/).first(),
+  ).toBeVisible();
+  await expect(
+    reading.getByText(/This photograph shows two women grieving/),
   ).toBeVisible();
   expect(photographs).toEqual([]);
-  await panel.getByRole("button", { name: "Reveal photograph" }).click();
-  const photograph = panel.locator(".collection-original img");
+  await reading.getByRole("button", { name: "Reveal photograph" }).click();
+  const photograph = reading.locator(".collection-original img");
   await expect(photograph).toHaveAttribute(
     "src",
     "/collection/marikana-memorial.jpg",
@@ -44,11 +46,13 @@ test("read the miner’s story and reveal the original memorial photograph insid
     )
     .toBeGreaterThan(0);
   expect(photographs).toEqual(["/collection/marikana-memorial.jpg"]);
-  await panel.getByRole("button", { name: "Hide photograph" }).click();
+  await reading.getByRole("button", { name: "Hide photograph" }).click();
   await expect(photograph).toHaveCount(0);
   expect(external).toEqual([]);
-  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: /Return to the gallery/ }).click();
+  const panel = page.getByRole("dialog");
   await page.getByRole("button", { name: "View photograph" }).click();
+  await expect(panel.getByRole("heading", { name: "Marikana", exact: true })).toBeVisible();
   await expect(
     panel.getByRole("button", { name: "Reveal photograph" }),
   ).toBeVisible();
@@ -72,28 +76,29 @@ test("read the miner’s story and reveal the original memorial photograph insid
     await page.keyboard.press("Escape");
   }
   await page.getByRole("button", { name: "Next room" }).click();
+  await expect(track).toHaveAttribute("data-room", "gnu");
+  await page.getByRole("button", { name: "Next room" }).click();
   await expect(track).toHaveAttribute("data-room", "people");
   await page.getByRole("button", { name: "Read their stories" }).click();
   await expect(
     panel.getByRole("link", { name: "Mgcineni Noki" }),
   ).toBeVisible();
 });
-test("visit the Sharpeville and election rooms on a phone", async ({
-  page,
-}) => {
+test("visit the Sharpeville and Soweto rooms on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#sharpeville");
   await expect(page.locator(".walk-position")).toContainText("Sharpeville");
-  await page.getByRole("button", { name: "Read the story" }).click();
-  await expect(
-    page.getByRole("dialog").locator(".reading-cemetery img"),
-  ).toHaveAttribute("src", "/media/graves.webp");
-  await page.getByRole("button", { name: "Close panel" }).click();
+  await page.getByRole("link", { name: "Read the story" }).click();
+  await expect(page.locator(".reading-cemetery img")).toHaveAttribute(
+    "src",
+    "/media/graves.webp",
+  );
+  await page.getByRole("link", { name: /Return to the gallery/ }).click();
   await page.evaluate(() => window.scrollBy(0, innerHeight * 0.88));
-  await expect(page.locator(".walk-position")).toContainText("The first vote");
+  await expect(page.locator(".walk-position")).toContainText("Soweto");
   await expect(
-    page.getByRole("button", { name: "Read the story" }),
+    page.getByRole("link", { name: "Read the story" }),
   ).toBeInViewport();
 });
 test("read and opt in to the photograph with JavaScript disabled", async ({
@@ -147,4 +152,55 @@ test("a browser without WebGL can walk using the silent film", async ({
   await expect
     .poll(() => film.evaluate((v) => (v as HTMLVideoElement).currentTime))
     .toBeGreaterThan(1.5);
+});
+
+test("walk from the Soweto exhibit into its reading and back to the same room", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#soweto");
+  await expect(page.locator(".walk-position")).toContainText("Soweto");
+  await page.getByRole("link", { name: "Read the story" }).click();
+  await expect(page).toHaveURL(/\/museum\/soweto$/);
+  await expect(
+    page.getByRole("heading", {
+      name: "What language would a child learn in?",
+    }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: /Return to the gallery/ })
+    .first()
+    .click();
+  await expect(page.locator(".walk-position")).toContainText("Soweto");
+});
+
+test("a visitor can mount a revealed print on the wall and leave it behind", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#marikana");
+  const track = page.locator(".walk-track");
+  await page
+    .getByRole("button", { name: "View photograph", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Reveal photograph" }).click();
+  await page
+    .getByRole("button", { name: "View on the gallery wall" })
+    .click({ timeout: 3000 });
+  await expect(track).toHaveAttribute("data-mounted", "marikana-memorial");
+  await expect(page.locator(".gallery-wall-print")).toBeVisible();
+  await page.getByRole("button", { name: "Inspect One week afterwards" }).click();
+  const panel = page.getByRole("dialog");
+  await panel.getByRole("button", { name: "Hide photograph" }).click();
+  await expect(page.locator(".gallery-wall-print")).toHaveCount(0);
+  await panel.getByRole("button", { name: "Reveal photograph" }).click();
+  await panel.getByRole("button", { name: "View on the gallery wall" }).click();
+  await expect(track).toHaveAttribute("data-mounted", "marikana-memorial");
+  await page.getByRole("button", { name: "Next room" }).click();
+  await expect(track).toHaveAttribute("data-room", "life-esidimeni");
+  await expect(page.locator(".gallery-wall-print")).toHaveCount(0);
+  await page.getByRole("button", { name: "Previous room" }).click();
+  await expect(
+    page.getByRole("button", { name: "View photograph", exact: true }),
+  ).toBeVisible();
 });

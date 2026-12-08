@@ -1,3 +1,4 @@
+import { roomForCase, roomAnchor } from "./museum";
 import readings from "./case-readings.json";
 import catalogue from "./curatorial-sources.json";
 import archiveMedia from "./exhibit-media.json";
@@ -28,12 +29,7 @@ export function sourceNote(ref: string, caseId: string): CollectionSource {
     url: photo.source,
   };
 }
-export const galleryRoomFor = (id: string) =>
-  ({
-    marikana: "marikana",
-    esidimeni: "life-esidimeni",
-    deokaran: "babita-deokaran",
-    sharpeville: "sharpeville",
-    election: "transition",
-    passes: "before",
-  })[id] ?? "public-record";
+export function galleryRoomFor(id: string) {
+  const room = roomForCase(id);
+  return room ? roomAnchor(room) : "public-record";
+}

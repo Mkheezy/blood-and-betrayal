@@ -312,6 +312,44 @@
     "source_publisher": "Mail & Guardian · biographical reporting"
   },
   {
+    "id": "joseph-gumede-bio-1",
+    "case_id": "esidimeni",
+    "text": "Ntombifuthi Dhladhla last saw her brother Joseph Gumede on 23 December 2015.",
+    "source": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/"
+  },
+  {
+    "id": "joseph-gumede-bio-2",
+    "case_id": "esidimeni",
+    "text": "He died in July 2016.",
+    "source": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/"
+  },
+  {
+    "id": "joseph-gumede-bio-3",
+    "case_id": "esidimeni",
+    "text": "His family learned of his death in February 2017.",
+    "source": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/"
+  },
+  {
+    "id": "terence-maphea-chaba-bio-1",
+    "case_id": "esidimeni",
+    "text": "The families’ memorial records his name as Terence Maphea Chaba.",
+    "source": "https://www.lifeesidimeni.org.za/what-now/life-esidimeni-inquest",
+    "sources": [
+      "https://www.lifeesidimeni.org.za/what-now/life-esidimeni-inquest",
+      "https://www.lifeesidimeni.org.za/lives-remembered/the-144"
+    ]
+  },
+  {
+    "id": "terence-maphea-chaba-bio-2",
+    "case_id": "esidimeni",
+    "text": "His aunt Suzen Phoshoko listened as the judge spoke his name and described the circumstances of his death at the Life Esidimeni inquest.",
+    "source": "https://www.lifeesidimeni.org.za/what-now/life-esidimeni-inquest",
+    "sources": [
+      "https://www.lifeesidimeni.org.za/what-now/life-esidimeni-inquest",
+      "https://www.lifeesidimeni.org.za/lives-remembered/the-144"
+    ]
+  },
+  {
     "id": "mgcineni-noki-bio-1",
     "case_id": "marikana",
     "text": "Mgcineni Noki came from the Eastern Cape.",

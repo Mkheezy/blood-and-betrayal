@@ -36,4 +36,11 @@ Field Core Web Vitals require representative traffic on the deployed origin. Aut
 
 ## Implementation checks
 
-The self-contained exhibition passed the Next.js production build, TypeScript checks, Vitest model and React tests, and an embedded PostgreSQL integration test. The browser suite checked the nine-room virtual museum, individual case and memorial routes, document search and zoom, map filters, the comparison divider, user preferences and 320px layout. JavaScript-disabled reading was tested on the Marikana route. Automated WCAG A/AA checks passed on eleven principal routes. The Save-Data response served the 15,622-byte 1956 demonstration photograph in place of its 154,760-byte normal version. Room stills are available at phone and desktop sizes. The nine gallery positions also have a silent recorded camera path for browsers without a WebGL context.
+The self-contained exhibition passed the Next.js production build, TypeScript checks, Vitest model and React tests, and an embedded PostgreSQL integration test. The browser suite checked the nineteen-room virtual museum, individual case and memorial routes, document search and zoom, map filters, the comparison divider, user preferences and 320px layout. JavaScript-disabled reading was tested on the Marikana route. Automated WCAG A/AA checks passed on eleven principal routes. The Save-Data response served the 15,622-byte 1956 demonstration photograph in place of its 154,760-byte normal version. Room stills are available at phone and desktop sizes. The nineteen gallery positions also have a silent recorded camera path for browsers without a WebGL context.
+
+
+## Museum rooms and memorial register
+
+All sixteen case records have individual stops across nineteen rooms. Two new memorial entries draw on Ntombifuthi Dhladhla’s account of her brother and Suzen Phoshoko’s account of her nephew. The family memorial’s register gives the spelling Terence Maphea Chaba. Joseph Gumede’s death is recorded to the month. The exact date of Chaba’s death has yet to be verified for this edition.
+
+The entrance architecture is generated exhibition scenery. The Queenstown funeral print is displayed separately with Gideon Mendel’s credit and the photographic record. No image of a historical event or person was generated. The 34 lights in the Marikana installation represent the 34 mineworkers killed on 16 August 2012. The lamps in the Deokaran room interpret the anniversary vigil. The original documentary photographs have separate captions and rights records.

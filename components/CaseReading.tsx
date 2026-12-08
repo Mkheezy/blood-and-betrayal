@@ -5,12 +5,12 @@ import { CollectionPlate } from "./CollectionPlate";
 export function CaseReading({
   id,
   heading = "h2",
-  photosFirst = false,
+  showPlates = true,
   contextPlate = true,
 }: {
   id: string;
   heading?: "h2" | "h3";
-  photosFirst?: boolean;
+  showPlates?: boolean;
   contextPlate?: boolean;
 }) {
   const guide = caseReadings[id],
@@ -29,9 +29,12 @@ export function CaseReading({
         {record.date} · {record.institution}
       </div>
       <Heading className="reader-title">{guide.title}</Heading>
-      {photosFirst && plates}
       {guide.sections.map((p, i) => (
-        <section key={p.title} className="reading-passage">
+        <section
+          key={p.title}
+          id={"passage-" + (i + 1)}
+          className="reading-passage"
+        >
           <h3>{p.title}</h3>
           <p>{p.text}</p>
           <details className="local-citation">
@@ -64,7 +67,7 @@ export function CaseReading({
           </p>
         </details>
       )}
-      {!photosFirst && plates}
+      {showPlates && plates}
       {contextPlate &&
         !holdings.length &&
         (record.photo ? (

@@ -64,7 +64,7 @@ export function NameWall({ members = people }: { members?: Person[] }) {
         >
           <small>{p.date}</small>
           <strong>{p.name}</strong>
-          <span>{p.job}</span>
+          {p.job && <span>{p.job}</span>}
           <Icon name="external" />
         </a>
       ))}

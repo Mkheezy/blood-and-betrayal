@@ -1,5 +1,16 @@
+import { caseById } from "./model";
+
+export const wings = [
+  "Entrance",
+  "Apartheid",
+  "The transition",
+  "Democratic South Africa",
+  "Remembrance",
+] as const;
+export type Wing = (typeof wings)[number];
 export type Room = {
   id: string;
+  wing: Wing;
   name: string;
   title: [string, string];
   date: string;
@@ -11,9 +22,32 @@ export type Room = {
   caseId?: string;
   installation?: [string, string, string];
 };
+function caseRoom(
+  id: string,
+  wing: Wing,
+  name: string,
+  title: [string, string],
+  inscription?: [string, string, string],
+): Room {
+  const record = caseById(id)!;
+  return {
+    id,
+    caseId: id,
+    wing,
+    name,
+    title,
+    date: record.date,
+    intro: record.body,
+    photo: record.photo,
+    plate: inscription?.[0] ?? name,
+    installation: inscription,
+    links: [["Open the case record", "/cases/" + id]],
+  };
+}
 export const rooms: Room[] = [
   {
     id: "opening",
+    wing: "Entrance",
     name: "Entrance hall",
     title: ["BLOOD", "& BETRAYAL."],
     date: "South Africa",
@@ -24,6 +58,7 @@ export const rooms: Room[] = [
   },
   {
     id: "before",
+    wing: "Apartheid",
     caseId: "passes",
     name: "The pass laws",
     title: ["A LIFE", "ON PAPER."],
@@ -40,6 +75,7 @@ export const rooms: Room[] = [
   },
   {
     id: "sharpeville",
+    wing: "Apartheid",
     name: "Sharpeville",
     title: ["AFTER THE", "GUNFIRE."],
     date: "Sharpeville · 21 March 1960",
@@ -50,8 +86,51 @@ export const rooms: Room[] = [
     caseId: "sharpeville",
     links: [["Read the Sharpeville record", "/cases/sharpeville"]],
   },
+  caseRoom(
+    "soweto",
+    "Apartheid",
+    "Soweto",
+    ["SOWETO.", "16 JUNE."],
+    ["SOWETO", "16 June 1976", "Students and the language of instruction"],
+  ),
+  caseRoom(
+    "biko",
+    "Apartheid",
+    "Steve Biko",
+    ["STEVE", "BIKO."],
+    [
+      "STEVE BIKO",
+      "Black Consciousness",
+      "Died in detention · 12 September 1977",
+    ],
+  ),
+  caseRoom("mogopa", "Apartheid", "Mogopa", ["REMOVED", "FROM HOME."]),
+  caseRoom(
+    "cradock",
+    "Apartheid",
+    "The Cradock Four",
+    ["THE CRADOCK", "FOUR."],
+    [
+      "THE CRADOCK FOUR",
+      "Matthew Goniwe · Fort Calata",
+      "Sparrow Mkhonto · Sicelo Mhlauli",
+    ],
+  ),
+  caseRoom(
+    "emergency",
+    "Apartheid",
+    "States of emergency",
+    ["UNDER", "EMERGENCY."],
+    [
+      "STATES OF EMERGENCY",
+      "1985   ·   Selected districts",
+      "1986   ·   Nationwide emergency",
+    ],
+  ),
+  caseRoom("detention", "Apartheid", "Detention", ["HELD WITHOUT", "TRIAL."]),
   {
     id: "transition",
+    wing: "The transition",
     caseId: "election",
     name: "The first vote",
     title: ["THE FIRST", "VOTE."],
@@ -66,8 +145,38 @@ export const rooms: Room[] = [
       ["Explore constitutional rights", "/your-rights"],
     ],
   },
+  caseRoom(
+    "trc",
+    "The transition",
+    "Truth and Reconciliation",
+    ["GIVING", "TESTIMONY."],
+    [
+      "TRUTH AND RECONCILIATION",
+      "1995   ·   The founding Act",
+      "1998   ·   The first five report volumes",
+    ],
+  ),
+  caseRoom(
+    "constitution",
+    "The transition",
+    "The Constitution",
+    ["A BILL", "OF RIGHTS."],
+    ["THE CONSTITUTION", "1996   ·   Adopted", "1997   ·   Came into effect"],
+  ),
+  caseRoom(
+    "andries-tatane",
+    "Democratic South Africa",
+    "Andries Tatane",
+    ["ANDRIES", "TATANE."],
+    [
+      "ANDRIES TATANE",
+      "Ficksburg   ·   13 April 2011",
+      "A community newspaper and a public protest",
+    ],
+  ),
   {
     id: "after",
+    wing: "Democratic South Africa",
     name: "Marikana",
     title: ["MARIKANA.", ""],
     date: "North West · 16 August 2012",
@@ -85,6 +194,7 @@ export const rooms: Room[] = [
   },
   {
     id: "life-esidimeni",
+    wing: "Democratic South Africa",
     caseId: "esidimeni",
     name: "Life Esidimeni",
     title: ["LIFE", "ESIDIMENI."],
@@ -101,6 +211,7 @@ export const rooms: Room[] = [
   },
   {
     id: "babita-deokaran",
+    wing: "Democratic South Africa",
     caseId: "deokaran",
     name: "Babita Deokaran",
     title: ["BABITA", "DEOKARAN."],
@@ -115,8 +226,20 @@ export const rooms: Room[] = [
     ],
     links: [["Read the case record", "/cases/deokaran"]],
   },
+  caseRoom(
+    "gnu",
+    "Democratic South Africa",
+    "Government of National Unity",
+    ["A NEW", "GOVERNMENT."],
+    [
+      "GOVERNMENT OF NATIONAL UNITY",
+      "May 2024   ·   National election",
+      "June 2024   ·   Formation of the GNU",
+    ],
+  ),
   {
     id: "people",
+    wing: "Remembrance",
     name: "The wall of names",
     title: ["SAY THEIR", "NAMES."],
     date: "The memorial",
@@ -127,6 +250,7 @@ export const rooms: Room[] = [
   },
   {
     id: "public-record",
+    wing: "Remembrance",
     name: "The reading room",
     title: ["ON THE", "RECORD."],
     date: "The public record",
@@ -141,3 +265,10 @@ export const rooms: Room[] = [
     ],
   },
 ];
+
+export function roomForCase(id: string) {
+  return rooms.find((room) => room.caseId === id);
+}
+export function roomAnchor(room: Room) {
+  return room.id === "after" ? "marikana" : room.id;
+}

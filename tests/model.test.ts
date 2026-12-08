@@ -1,3 +1,4 @@
+import { rooms } from "../lib/museum";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { caseReadings, exhibits, sourceNote } from "../lib/interpretation";
@@ -11,6 +12,13 @@ import {
   caseById,
 } from "../lib/model";
 describe("edition integrity", () => {
+  it("places every case on the physical museum walk exactly once", () => {
+    const caseIds = rooms.flatMap((room) => (room.caseId ? [room.caseId] : []));
+    expect(caseIds.toSorted()).toEqual(
+      records.map((record) => record.id).toSorted(),
+    );
+    expect(new Set(rooms.map((room) => room.id)).size).toBe(rooms.length);
+  });
   it("links every person and attributed case claim", () => {
     for (const p of people) expect(caseById(p.caseId)).toBeDefined();
     for (const r of records) {

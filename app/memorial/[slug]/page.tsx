@@ -1,6 +1,6 @@
 import { publishedCases, publishedPeople } from "@/lib/published";
 import { notFound } from "next/navigation";
-import { people, sluggify, caseById } from "@/lib/model";
+import { people, sluggify, memorialSources } from "@/lib/model";
 import { Heading, Source, RecordRow } from "@/components/Shared";
 import { ExhibitMotion } from "@/components/Motion";
 export function generateStaticParams() {
@@ -15,9 +15,10 @@ export default async function Page({
     p = (await publishedPeople()).find((p) => sluggify(p.name) === slug);
   if (!p) notFound();
   const related = (await publishedCases()).find((r) => r.id === p.caseId);
-  const age = p.birth
-    ? Math.floor((Date.parse(p.date) - Date.parse(p.birth)) / 31556952000)
-    : null;
+  const age =
+    p.birth && p.date
+      ? Math.floor((Date.parse(p.date) - Date.parse(p.birth)) / 31556952000)
+      : null;
   return (
     <section className="page">
       <ExhibitMotion />
@@ -55,12 +56,22 @@ export default async function Page({
               </>
             )}
             <dt>Died</dt>
-            <dd>{p.date}</dd>
+            <dd>{p.date || "Date awaiting verification"}</dd>
             <dt>Province of death</dt>
             <dd>{p.province} (present-day)</dd>
           </dl>
           <Source url={p.url}>Biographical record</Source>
+          {memorialSources[p.name]?.map((s) => (
+            <Source key={s.url} url={s.url}>
+              {s.title}
+            </Source>
+          ))}
           <h2>Related investigation</h2>
+          {related && (
+            <a className="inline-route" href={"/museum/" + related.id}>
+              Visit the {related.title} exhibit →
+            </a>
+          )}
           {related && <RecordRow r={related} />}
         </article>
       </div>

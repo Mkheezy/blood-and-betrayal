@@ -1,20 +1,16 @@
 import * as T from "three";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
-import { rooms } from "./museum";
+import { rooms, type Room, type Wing } from "./museum";
 import { people } from "./model";
 
 const BAY = 10.5;
-const tint = [
-  "#623b34",
-  "#70685b",
-  "#554f46",
-  "#786e5f",
-  "#563732",
-  "#786849",
-  "#493a37",
-  "#3b3935",
-  "#635b51",
-];
+const finishes: Record<Wing, string> = {
+  Entrance: "#58362e",
+  Apartheid: "#534b3d",
+  "The transition": "#a8997e",
+  "Democratic South Africa": "#343432",
+  Remembrance: "#302c29",
+};
 type Surface = T.MeshBasicMaterial;
 
 function painted(
@@ -299,6 +295,8 @@ export function mountMuseum(
     marikana: 756 / 1119,
     pass: 940 / 692,
     ballot: 1200 / 1600,
+    removal: 1800 / 1203,
+    prison: 1400 / 931,
   };
   function frame(
     g: T.Group,
@@ -413,6 +411,92 @@ export function mountMuseum(
         }
     }
   }
+  const wallMaterials = new Map<string, Surface>();
+  function finish(room: Room) {
+    const color =
+      room.id === "after"
+        ? "#442e2c"
+        : room.id === "babita-deokaran"
+          ? "#2e2223"
+          : finishes[room.wing];
+    const cached = wallMaterials.get(color);
+    if (cached) return cached;
+    const surface = material("#ffffff", wallFinish(color));
+    wallMaterials.set(color, surface);
+    return surface;
+  }
+  const deepBronze = hardware("#6a5140", 0.4, 0.55);
+  const porticoStone = hardware("#ac9b7f", 0.79);
+  function threshold(g: T.Group) {
+    // Three stepped architraves open into each historical wing.
+    for (let k = 0; k < 3; k++) {
+      const x = 4.97 + k * 0.32,
+        z = 3.02 - k * 0.45,
+        top = 5.17 + k * 0.23;
+      for (const sign of [-1, 1]) {
+        box(g, sign * x, top / 2, z, 0.33, top, 0.43, porticoStone);
+        const bend = box(
+          g,
+          sign * (x - 0.57),
+          top + 0.51,
+          z,
+          0.35,
+          1.66,
+          0.43,
+          porticoStone,
+        );
+        bend.rotation.z = sign * 0.82;
+      }
+      box(g, 0, top + 1.07, z, 2 * x - 2.1, 0.36, 0.43, porticoStone);
+    }
+  }
+  const grille = material(
+    "#ffffff",
+    painted(256, 48, (c) => {
+      c.fillStyle = "#201b18";
+      c.fillRect(0, 0, 256, 48);
+      for (let x = 0; x < 256; x += 8) {
+        c.fillStyle = "#574435";
+        c.fillRect(x, 0, 2, 48);
+        c.fillStyle = "#30251e";
+        c.fillRect(x + 2, 0, 3, 48);
+      }
+    }),
+  );
+  const lamp = hardware("#ac956f", 0.32, 0.48);
+  const amber = material("#ffe6a7");
+  function mountInstallation(g: T.Group, room: Room, i: number) {
+    const lines = room.installation!;
+    // Documentary labels are original exhibit typography, distinct from archival paper.
+    const panel = material(
+      "#fff",
+      painted(960, 680, (c) => {
+        const dark = room.wing !== "The transition";
+        c.fillStyle = dark ? "#25231f" : "#d7ceb5";
+        c.fillRect(0, 0, 960, 680);
+        c.fillStyle = dark ? "#c5a979" : "#51432c";
+        c.font = "22px monospace";
+        c.fillText(room.wing.toUpperCase(), 54, 70, 850);
+        c.fillRect(54, 104, 852, 2);
+        c.fillStyle = dark ? "#f2e4c9" : "#252019";
+        c.font = "57px Georgia";
+        c.fillText(lines[0], 54, 277, 848);
+        c.font = "32px Georgia";
+        c.fillText(lines[1], 54, 385, 850);
+        c.fillText(lines[2], 54, 447, 850);
+        c.fillStyle = dark ? "#c5a979" : "#51432c";
+        c.fillRect(54, 560, 852, 1);
+        c.font = "20px monospace";
+        c.fillText(room.date.toUpperCase(), 54, 615, 854);
+      }),
+    );
+    box(g, 2.55, 2.26, 0.12, 4.52, 2.92, 0.16, deepBronze);
+    const label = flat(g, 2.55, 2.26, 0.207, 4.37, 2.79, panel);
+    label.userData = { room: i, plate: "@record" };
+    pickable.push(label);
+    // Bronze fins and a deep reveal give each wall case its own physical depth.
+    for (const x of [0.16, 4.94]) flat(g, x, 2.26, 0.12, 0.22, 3.15, grille);
+  }
   rooms.forEach((room, i) => {
     const g = new T.Group();
     g.position.z = -i * BAY;
@@ -425,16 +509,9 @@ export function mountMuseum(
       box(g, 0, 0.001, z, 12, 0.006, 0.012, inset);
     box(g, -1.64, 0.004, 0.15, 2.55, 0.006, BAY, marble);
     atrium(g, i);
+    if (i === 0 || room.wing !== rooms[i - 1].wing) threshold(g);
     box(g, 2.75, 2.2, -0.11, 6.2, 4.4, 0.27, plinth);
-    flat(
-      g,
-      2.75,
-      2.2,
-      0.03,
-      6.2,
-      4.4,
-      material("#ffffff", wallFinish(tint[i])),
-    );
+    flat(g, 2.75, 2.2, 0.03, 6.2, 4.4, finish(room));
     const joint = material("#4e4038");
     // Cast-concrete panel joints and form-tie recesses give the partitions scale.
     for (const x of [-0.33, 1.21, 2.76, 4.31, 5.83]) {
@@ -469,7 +546,7 @@ export function mountMuseum(
           2.24,
           0.083,
           1.28,
-          i === 4 ? 2.15 : 1.65,
+          room.id === "after" ? 2.15 : 1.65,
           i,
         );
       flat(
@@ -482,30 +559,7 @@ export function mountMuseum(
         lettering([room.name.toUpperCase(), "PHOTOGRAPHIC RECORD"], false, 69),
       );
     } else if (room.installation) {
-      const lines = room.installation;
-      const inscription = material(
-        "#ffffff",
-        painted(1000, 640, (c) => {
-          c.fillStyle = "#25231f";
-          c.fillRect(0, 0, 1000, 640);
-          c.strokeStyle = "#ab926b";
-          c.strokeRect(28, 28, 944, 584);
-          c.font = "24px monospace";
-          c.fillStyle = "#c9b694";
-          c.fillText("SOUTH AFRICAN PUBLIC RECORD", 58, 119);
-          c.font = "58px Georgia";
-          c.fillStyle = "#f1e7d4";
-          c.fillText(lines[0], 58, 255, 877);
-          c.fillStyle = "#ad9879";
-          c.fillRect(58, 299, 882, 2);
-          c.font = "33px Georgia";
-          c.fillStyle = "#e1d2bb";
-          c.fillText(lines[1], 58, 390, 880);
-          c.fillText(lines[2], 58, 476, 880);
-        }),
-      );
-      box(g, 2.15, 2.32, 0.08, 4.13, 2.72, 0.12, bronze);
-      flat(g, 2.15, 2.32, 0.15, 4.02, 2.62, inscription);
+      mountInstallation(g, room, i);
     } else {
       const memorial = material(
         "#ffffff",
@@ -521,7 +575,12 @@ export function mountMuseum(
             c.fillText(
               p.name,
               42 + (n % 2) * 463,
-              160 + Math.floor(n / 2) * 91,
+              140 +
+                Math.floor(n / 2) *
+                  Math.min(
+                    91,
+                    412 / Math.max(1, Math.ceil(people.length / 2) - 1),
+                  ),
               430,
             ),
           );
@@ -529,6 +588,36 @@ export function mountMuseum(
       );
       box(g, 2.15, 2.3, 0.082, 4.15, 2.66, 0.11, black);
       flat(g, 2.15, 2.3, 0.144, 4.05, 2.55, memorial);
+    }
+    if (room.id === "after") {
+      // Thirty-four illuminated notches along a single rail mark the 34 workers killed on 16 August.
+      box(g, 2.03, 0.61, 0.15, 4.56, 0.21, 0.13, deepBronze);
+      for (let n = 0; n < 34; n++)
+        flat(g, -0.1 + n * 0.129, 0.61, 0.22, 0.017, 0.125, light);
+    }
+    if (room.id === "babita-deokaran") {
+      // Low gallery lights evoke the anniversary vigil without reconstructing it.
+      box(g, 2.54, 0.38, 1.08, 4.28, 0.09, 0.64, plinth);
+      for (let n = 0; n < 13; n++) {
+        const x = 0.63 + n * 0.315,
+          z = 1.08 + Math.sin(n * 3.2) * 0.16;
+        box(g, x, 0.5, z, 0.076, 0.17, 0.076, lamp);
+        box(g, x, 0.6, z, 0.044, 0.046, 0.044, amber);
+      }
+    }
+    if (room.id === "life-esidimeni") {
+      for (const [n, name] of ["Joseph Gumede", "Terence Chaba"].entries()) {
+        box(g, 1.1 + n * 1.82, 0.69, 1.03, 1.62, 0.54, 0.09, deepBronze);
+        flat(
+          g,
+          1.1 + n * 1.82,
+          0.69,
+          1.084,
+          1.48,
+          0.405,
+          lettering([name, "IN REMEMBRANCE"], false, 84),
+        );
+      }
     }
     if (room.id === "sharpeville") {
       // Two bands of quiet side light fall across the cemetery gallery.
@@ -563,8 +652,8 @@ export function mountMuseum(
         box(g, x, 1.085, 1.56, 0.57, 0.023, 0.38, plinth);
       }
       groundShadow(g, 2.14, 1.61, 4.1, 2.2);
-    } else if (i === 3 || i === 4) {
-      const face = i === 4 ? "16 AUGUST 2012" : "APRIL 1994";
+    } else if (room.id === "transition" || room.id === "after") {
+      const face = room.id === "after" ? "16 AUGUST 2012" : "APRIL 1994";
       const plaque = new T.Group();
       g.add(plaque);
       plaque.position.set(2.44, 0.98, 1.72);
@@ -621,6 +710,42 @@ export function mountMuseum(
   reflection.rotation.x = -Math.PI / 2;
   reflection.position.set(0, 0.009, (-(rooms.length - 2) * BAY) / 2);
   scene.add(reflection);
+  let mountedPrint: {
+    group: T.Group;
+    surface: Surface;
+    texture: T.Texture;
+    print: T.Object3D;
+  } | null = null;
+  function removePrint() {
+    if (!mountedPrint) return;
+    const { group, surface, texture, print } = mountedPrint;
+    group.removeFromParent();
+    pickable.splice(pickable.indexOf(print), 1);
+    surface.dispose();
+    texture.dispose();
+    mountedPrint = null;
+  }
+  function mountPrint(index: number, image: HTMLImageElement | null) {
+    removePrint();
+    if (image && image.naturalWidth && groups[index]) {
+      const group = new T.Group();
+      const texture = new T.Texture(image);
+      texture.colorSpace = T.SRGBColorSpace;
+      texture.needsUpdate = true;
+      const surface = new T.MeshBasicMaterial({ map: texture, fog: false });
+      const ratio = image.naturalWidth / image.naturalHeight;
+      const width = Math.min(4.94, 3.03 * ratio),
+        height = width / ratio;
+      groups[index].add(group);
+      box(group, 2.53, 2.24, 0.57, 5.91, 3.59, 0.15, black);
+      flat(group, 2.23, 2.26, 0.653, width + 0.13, height + 0.13, paper);
+      const print = flat(group, 2.23, 2.26, 0.66, width, height, surface);
+      print.userData = { room: index, plate: "@wallprint" };
+      pickable.push(print);
+      mountedPrint = { group, surface, texture, print };
+    }
+    draw();
+  }
   const loaded = new Set<string>();
   function render() {
     raf = 0;
@@ -684,12 +809,14 @@ export function mountMuseum(
   observer.observe(host);
   draw();
   return {
+    mountPrint,
     move(p: number) {
       progress = p;
       draw();
     },
     dispose() {
       disposed = true;
+      removePrint();
       cancelAnimationFrame(raf);
       observer.disconnect();
       reflection.dispose();

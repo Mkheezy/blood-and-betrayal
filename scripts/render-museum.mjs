@@ -28,11 +28,11 @@ try {
     [480, 870, "-small"],
   ]) {
     await page.setViewportSize({ width, height });
-    await page.goto(origin, { waitUntil: "networkidle" });
+    await page.goto(origin, { waitUntil: "domcontentloaded" });
     await page.locator(".walk-world[data-ready=true]").waitFor();
     await page.addStyleTag({
       content:
-        ".walk-copy,.walk-scrim,.walk-plate,.walk-top,.walk-poster,nextjs-portal{visibility:hidden!important}",
+        ".entry-tableau,.walk-copy,.walk-scrim,.walk-plate,.walk-top,.walk-poster,nextjs-portal{visibility:hidden!important}",
     });
     const ids = await page
       .locator(".walk-anchor")
@@ -55,7 +55,7 @@ try {
         );
       }, f / steps);
       if (f % steps === 0) {
-        await page.waitForLoadState("networkidle");
+        await page.locator(".walk-world[data-ready=true]").waitFor();
         await page.waitForTimeout(160);
       }
       const file = path.join(temp, String(f).padStart(4, "0") + ".jpg");

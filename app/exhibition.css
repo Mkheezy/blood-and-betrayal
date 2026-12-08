@@ -1,6 +1,16 @@
 @import "tailwindcss/utilities" layer(utilities);
-@view-transition {
-  navigation: auto;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition {
+  pointer-events: none;
+}
+html[data-motion="off"]::view-transition-group(*),
+html[data-motion="off"]::view-transition-old(*),
+html[data-motion="off"]::view-transition-new(*) {
+  animation-duration: 0s;
 }
 ::view-transition-old(root) {
   animation-duration: 0.22s;
