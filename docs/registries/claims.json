@@ -1440,7 +1440,7 @@
   {
     "id": "andries-tatane-reading-2",
     "case_id": "andries-tatane",
-    "text": "Tatane died on 13 April 2011 during a protest about local services. A recording of police confronting him circulated widely. People who had never visited Ficksburg encountered the final moments of his life before they knew about his work. A reporter who went to his home soon afterwards spoke with relatives and friends as they prepared for his funeral. There were mourners to receive and food to prepare. Public figures arrived, too. The attention brought the family’s loss into national view while the ordinary work of burying a relative continued.",
+    "text": "Tatane died on 13 April 2011 during a protest about local services. A recording showed police beating him with batons. Daily Maverick reported that he was shot in the chest with rubber bullets. The footage was broadcast on television. People who had never visited Ficksburg encountered the final moments of his life before they knew about his work. A reporter who went to his home soon afterwards spoke with relatives and friends as they prepared for his funeral. There were mourners to receive and food to prepare. Public figures arrived, too. The attention brought the family’s loss into national view while the ordinary work of burying a relative continued.",
     "event_date": "13 April 2011",
     "citations": [
       {
@@ -1461,7 +1461,7 @@
   {
     "id": "andries-tatane-reading-3",
     "case_id": "andries-tatane",
-    "text": "Seven police officers were tried and acquitted in March 2013. The acquittals form part of the case history, alongside the eyewitness record of a man dying during a public demonstration. The photograph in this exhibit was made at a National Prosecuting Authority briefing on 3 April 2013. It shows an official answering questions about the outcome two years after Tatane died. Its date matters. Visitors looking at the briefing are seeing the public response to a verdict. Opening the biographical record takes them back to the township where a man once thought the news of his neighbours mattered enough to pay to print it.",
+    "text": "Seven police officers were tried and acquitted in March 2013. The acquittals form part of the case history, alongside the eyewitness record of a man dying during a public demonstration. The photograph in this exhibit was made at a National Prosecuting Authority briefing on 3 April 2013. It shows an official answering questions about the outcome two years after Tatane died. The woman at the microphones is Xolisile Khanyile. The NPA’s caption identifies her and dates the briefing. The account of the newspaper came from Meqheleng itself, where a friend still remembered the local stories Tatane had paid to put into print.",
     "event_date": "13 April 2011",
     "citations": [
       {
@@ -1479,5 +1479,380 @@
         "url": "https://www.flickr.com/photos/governmentza/8617741003/"
       }
     ]
+  },
+  {
+    "id": "usindiso-tour-reading-1",
+    "case_id": "usindiso",
+    "text": "In the early hours of 31 August 2023, fire spread through the five-storey Usindiso building in Johannesburg. Adam Taiwo told Associated Press reporters that he threw his one-year-old son from a window into the arms of people below, then jumped after him. When the reporters spoke to him that day, he was still searching for his wife, Joyce. At least 76 people died in the fire. Many more lost their homes.",
+    "event_date": "31 August 2023",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-8322648b22c94bae",
+        "url": "https://apnews.com/article/fire-johannesburg-south-africa-dead-a365fc66541584e61ec5cd3e7b375e67",
+        "title": "Associated Press · Survivors and emergency workers describe the fire, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-19412533770e28ed",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/",
+        "title": "GroundUp · Mike Ngulube’s account of the search for his daughter",
+        "tier": 2,
+        "publication_date": "2024-12-04"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "usindiso-tour-reading-2",
+    "case_id": "usindiso",
+    "text": "The address was 80 Albert Street. Johannesburg’s municipal government had opened the building in 1954 to house the officials who administered the pass system. Black people seeking work in the city had to register with the authorities. Clerks here issued reference books and recorded employment contracts. After apartheid the building served as a shelter for abused women and children. By 2023 it was still city-owned, and families were living there. In the photograph taken the following day, soot reaches several storeys up the brick walls.",
+    "event_date": "1954–2023",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-ce757674d7827e29",
+        "url": "https://www.theheritageportal.co.za/article/80-albert-street-nerve-centre-controlling-black-peoples-lives-during-early-stages-apartheid",
+        "title": "The Heritage Portal · The pass office at 80 Albert Street",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-f2b46f722d4d3d8e",
+        "url": "https://www.seri-sa.org/index.php/latest-news/1315-press-statement-city-of-johannesburgs-wake-up-call-fire-at-usindiso-shelter-for-women-and-children-31-august-2023",
+        "title": "Socio-Economic Rights Institute · The Usindiso Shelter for Women and Children, 31 August 2023",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-2cc855b2c72fe805",
+        "url": "https://commons.wikimedia.org/wiki/File:Fire_disaster_building1.jpg",
+        "title": "Bobbyshabangu, Wikimedia Commons. Original photograph, full frame. · The scorched walls and broken windows of the Usindiso building on 1 September 2023, the day after the fire. Yellow tape runs across the courtyard.",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "usindiso-tour-reading-3",
+    "case_id": "usindiso",
+    "text": "For Mike Ngulube, the search continued long after the emergency crews left. His wife, Joyce Banda, and their baby daughter, Memory, died in the fire. Ngulube took Joyce home to Malawi for burial. In December 2024 he told GroundUp he was still trying to find Memory’s grave. He wanted to be able to visit his daughter.",
+    "event_date": "August 2023–December 2024",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-19412533770e28ed",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/",
+        "title": "GroundUp · Mike Ngulube’s account of the search for his daughter",
+        "tier": 2,
+        "publication_date": "2024-12-04"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "usindiso-tour-reading-4",
+    "case_id": "usindiso",
+    "text": "Two years after the fire, GroundUp spoke to residents in other inner-city buildings that the subsequent inquiry had inspected. Residents described broken toilets, unsafe wiring and the difficulty of getting water. They also described what kept them in the neighbourhood. Their children went to school there, they earned their living nearby, and local shops sold food they could afford.",
+    "event_date": "September 2025",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-12f6a992acb37b9d",
+        "url": "https://groundup.org.za/article/two-years-later-joburgs-inner-city-buildings-at-risk-of-another-usindiso-inferno/",
+        "title": "GroundUp · Inner-city residents interviewed two years after the fire",
+        "tier": 2,
+        "publication_date": "2025-09-02"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "fees-must-fall-tour-reading-1",
+    "case_id": "fees-must-fall",
+    "text": "At registration time, Benjamin Phehla could be found keeping an eye on the queues of students waiting to enrol. The vice-chancellor of the Tshwane University of Technology recalled at his memorial service that he had done this year after year. Phehla was in the final year of his information and communication technology studies at the university’s Soshanguve South campus. He chaired the student council for his faculty.",
+    "event_date": "October 2016",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-451b03ea6c7a1f7a",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/",
+        "title": "Mail & Guardian · TUT spokesperson on Phehla’s studies and the collision, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-9244603b68196d77",
+        "url": "https://www.news24.com/tut-names-bursary-after-student-leader-who-died-during-protest-20161027",
+        "title": "News24 · TUT names bursary after student leader who died during protest, 27 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-27"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "fees-must-fall-tour-reading-2",
+    "case_id": "fees-must-fall",
+    "text": "On Thursday 20 October 2016, students gathered on the road between the university’s two Soshanguve campuses during the campaign for free higher education. A car struck several people. Phehla was taken to hospital and his death was reported the next morning. The university told the Mail & Guardian that it could confirm his role as a student leader. Whether he had been taking part in the protest when he was struck was still unclear. Police opened a culpable homicide investigation into the collision.",
+    "event_date": "20–21 October 2016",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-451b03ea6c7a1f7a",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/",
+        "title": "Mail & Guardian · TUT spokesperson on Phehla’s studies and the collision, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-73e6eef7d31950b0",
+        "url": "https://businesstech.co.za/news/lifestyle/140933/student-killed-in-feesmustfall-protests/",
+        "title": "BusinessTech · Police account of the collision between the campuses, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "fees-must-fall-tour-reading-3",
+    "case_id": "fees-must-fall",
+    "text": "On 21 October, President Jacob Zuma sent condolences to Phehla’s family. He acknowledged the cost of a university education for poor families, pointed to government loans and bursaries, and asked students to make submissions to the commission investigating higher education funding. He also called on them to return to class. A youth structure of the National Union of Mineworkers remembered Phehla as a fellow campaigner for free education and asked students to carry on that work in his name.",
+    "event_date": "21–22 October 2016",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-6ad84cab5903ff60",
+        "url": "https://www.gov.za/speeches/passing-student-leader-21-oct-2016-0000",
+        "title": "The Presidency · Condolences on the death of the student leader, 21 October 2016",
+        "tier": 1,
+        "publication_date": "2016-10-21"
+      },
+      {
+        "id": "tour-source-cbddb5cafd6912c3",
+        "url": "https://num.org.za/news-reports-speeches/posts/num-youth-structure-in-pwv-mourns-the-passing-away-of-benjamin-phehla/",
+        "title": "National Union of Mineworkers · Youth structure’s tribute to Benjamin Phehla, 22 October 2016",
+        "tier": 3,
+        "publication_date": "2016-10-22"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "fees-must-fall-tour-reading-4",
+    "case_id": "fees-must-fall",
+    "text": "At least 2,000 students attended his memorial service on 27 October, according to News24’s report from the service. Vice-chancellor Laurens van Staden announced that the university would dedicate a bursary in Phehla’s name to a student in his own field. Student leaders who spoke that day asked their classmates to finish the academic year in his memory.",
+    "event_date": "27 October 2016",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-9244603b68196d77",
+        "url": "https://www.news24.com/tut-names-bursary-after-student-leader-who-died-during-protest-20161027",
+        "title": "News24 · TUT names bursary after student leader who died during protest, 27 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-27"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "thembisa-hospital-tour-reading-1",
+    "case_id": "thembisa-hospital",
+    "text": "On 23 June 2020, Albert Lethole accompanied his son Shonisani to Tembisa Provincial Tertiary Hospital. Shonisani was 34. He had been struggling to breathe and had chest pain. A clinic in Kempton Park had referred him to the hospital, where staff admitted him to an isolation area while he waited for a coronavirus test result.",
+    "event_date": "23 June 2020",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "thembisa-hospital-tour-reading-2",
+    "case_id": "thembisa-hospital",
+    "text": "The next day he told his parents that he had gone without food. His mother and father separately bought him food. It never reached him. On 25 June he addressed a tweet to the Minister of Health. He wrote, “Didn’t eat for 48 hours.” His family and others sought answers after he died on the night of 29 June. More than 21,000 people signed a petition.",
+    "event_date": "24–29 June 2020 and subsequent petition",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "thembisa-hospital-tour-reading-3",
+    "case_id": "thembisa-hospital",
+    "text": "The Health Ombud, Professor Malegapuru Makgoba, released his findings on 27 January 2021. From the recorded time of admission, he calculated that the hospital had gone 43 hours and 24 minutes without offering Lethole a meal. On 27 June, staff sedated him and put him on a ventilator. They failed to insert a feeding tube. He went another 57 hours and 30 minutes without feeding.",
+    "event_date": "June 2020 and 27 January 2021",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "thembisa-hospital-tour-reading-4",
+    "case_id": "thembisa-hospital",
+    "text": "The inquiry also found that senior doctors had failed to act on blood tests showing severe kidney dysfunction. Lethole died without learning his coronavirus test result. The Ombud found his care negligent and recommended disciplinary inquiries and an independent assessment of the hospital’s leadership. Members of Parliament who visited after the report called for better clinical records and closer supervision of junior staff.",
+    "event_date": "June 2020 and January 2021",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      },
+      {
+        "id": "tour-source-00fa908cdab9a0c7",
+        "url": "https://www.sanews.gov.za/south-africa/committee-calls-infrastructure-upgrade-tembisa-hospital",
+        "title": "SAnews · Parliament’s health committee visits Tembisa Hospital, 1 February 2021",
+        "tier": 2,
+        "publication_date": "2021-02-01"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "thembisa-hospital-tour-reading-5",
+    "case_id": "thembisa-hospital",
+    "text": "In 2021, Gauteng health official Babita Deokaran raised concerns about payments involving the same hospital. The subsequent procurement investigation examined alleged fraud in hospital purchases. Makgoba’s findings about Lethole came from a separate investigation into the care he received in June 2020.",
+    "event_date": "2020–2025",
+    "allegation": true,
+    "citations": [
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Findings on the care and death of Shonisani Lethole, 27 January 2021",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      },
+      {
+        "id": "tour-source-5ea505f54b106b0d",
+        "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/",
+        "title": "GroundUp · Babita Deokaran’s family demands justice for slain public servant, 24 August 2022",
+        "tier": 2,
+        "publication_date": "2022-08-24"
+      },
+      {
+        "id": "tour-source-48bdca5d0826dd72",
+        "url": "https://www.sanews.gov.za/south-africa/siu-determined-claw-back-every-cent-taken-tembisa-hospital",
+        "title": "SAnews · SIU reports on the separate investigation into hospital procurement, 12 October 2025",
+        "tier": 2,
+        "publication_date": "2025-10-12"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "kwathema-2019-tour-reading-1",
+    "case_id": "kwathema-2019",
+    "text": "On the afternoon of 4 September 2019, a 24-year-old South African man died in White City, a section of KwaThema near Springs. Kimberly Mutandiro, reporting for GroundUp, photographed the scene from across the road. A strip of tape runs between the people on the pavement and the silver covering over his body. Mutandiro wrote that relatives had gathered there and were weeping. Her report gives his age, which the local police confirmed, and says he lived about three kilometres away. It leaves his name unrecorded.",
+    "event_date": "4 September 2019",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-653eab759a06aee0",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "Kimberly Mutandiro, GroundUp · Report and original photograph, 5 September 2019",
+        "tier": 2,
+        "publication_date": "2019-09-05"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "kwathema-2019-tour-reading-2",
+    "case_id": "kwathema-2019",
+    "text": "Witnesses told Mutandiro that people had gathered outside a shop run by an immigrant and that the landlord had tried to protect his tenant. Police said a 45-year-old woman was also wounded and taken to hospital. They reported an arrest that day. The man who died had apparently been on his way back from a shop, according to the account Mutandiro gathered.",
+    "event_date": "4 September 2019",
+    "allegation": true,
+    "citations": [
+      {
+        "id": "tour-source-653eab759a06aee0",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "Kimberly Mutandiro, GroundUp · Report and original photograph, 5 September 2019",
+        "tier": 2,
+        "publication_date": "2019-09-05"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "kwathema-2019-tour-reading-3",
+    "case_id": "kwathema-2019",
+    "text": "In the Deep Level section of the same township, Mutandiro met Wajebe Ayelo, an Ethiopian shopkeeper. He had traded there for five years. He sat on the ground holding his asylum permit as the last of his stock was carried off. Ayelo told her that people had ordered him to leave South Africa. When he showed them his permit, they laughed. He said they took the money he kept in his sleeping quarters too.",
+    "event_date": "September 2019",
+    "allegation": true,
+    "citations": [
+      {
+        "id": "tour-source-653eab759a06aee0",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "Kimberly Mutandiro, GroundUp · Report and original photograph, 5 September 2019",
+        "tier": 2,
+        "publication_date": "2019-09-05"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "kwathema-2019-tour-reading-4",
+    "case_id": "kwathema-2019",
+    "text": "In a 2020 report, Human Rights Watch traced the displacement that followed the September violence. In nearby Katlehong, two community halls temporarily housed 588 adults and 227 children. Families who fled lost income, and children missed school. At Tsolo Community Hall alone, a representative told researchers, 200 people took shelter for two weeks. Four of the women who stayed there were pregnant.",
+    "event_date": "September 2019",
+    "allegation": false,
+    "citations": [
+      {
+        "id": "tour-source-256a48ee902af4d5",
+        "url": "https://www.hrw.org/report/2020/09/17/they-have-robbed-me-my-life/xenophobic-violence-against-non-nationals-south",
+        "title": "Human Rights Watch · They Have Robbed Me of My Life, 17 September 2020",
+        "tier": 2,
+        "publication_date": "2020-09-17"
+      }
+    ],
+    "citationScope": "Paragraph"
+  },
+  {
+    "id": "marikana-tour-exhibit-i4",
+    "case_id": "marikana",
+    "text": "Uniformed officers stand among people lying on the ground beside a police vehicle at Marikana on 16 August 2012. The recording does not identify the people in this frame or establish their condition. Full frame at 00:18.240 in Exhibit I4.",
+    "event_date": "16 August 2012",
+    "citations": [
+      {
+        "id": "tour-source-61704d5a63c1d1a5",
+        "url": "https://www.justice.gov.za/comm-mrk/exhibits/Exhibit-I-Captain-Ryland-video-VID00028-20120816-1636_x264.mp4",
+        "title": "Marikana Commission of Inquiry, Exhibit I4 · Captain Ryland’s recording, 16 August 2012",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-e74773d80da6b845",
+        "url": "https://www.justice.gov.za/comm-mrk/exhibits.html",
+        "title": "Marikana Commission of Inquiry · Exhibit I4, Captain Ryland’s recording of 16 August 2012",
+        "tier": 1,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Exhibit I4, 00:18.240"
   }
 ]

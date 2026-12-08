@@ -1,4 +1,5 @@
-import { rooms } from "../lib/museum";
+import { tourWorks } from "../lib/tour";
+import viewpoints from "../lib/tour-viewpoints.json";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { caseReadings, exhibits, sourceNote } from "../lib/interpretation";
@@ -12,12 +13,40 @@ import {
   caseById,
 } from "../lib/model";
 describe("edition integrity", () => {
-  it("places every case on the physical museum walk exactly once", () => {
-    const caseIds = rooms.flatMap((room) => (room.caseId ? [room.caseId] : []));
-    expect(caseIds.toSorted()).toEqual(
-      records.map((record) => record.id).toSorted(),
+  it("places each post-1994 print and its sourced account on one museum floor", () => {
+    const ids = tourWorks.map((w) => w.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "marikana",
+        "fees-must-fall",
+        "thembisa-hospital",
+        "esidimeni",
+        "usindiso",
+        "kwathema-2019",
+      ]),
     );
-    expect(new Set(rooms.map((room) => room.id)).size).toBe(rooms.length);
+    for (const [i, work] of tourWorks.entries()) {
+      expect(Number(work.year)).toBeGreaterThan(1994);
+      expect(
+        work.paragraphs.join(" ").split(/\s+/).length,
+      ).toBeGreaterThanOrEqual(255);
+      expect(work.sources.length).toBeGreaterThan(0);
+      expect(work.photoSource).toMatch(/^https:/);
+      expect(readFileSync("public" + work.image).byteLength).toBeGreaterThan(
+        1000,
+      );
+      for (const suffix of ["", "-small"]) {
+        const v = viewpoints[(work.id + suffix) as keyof typeof viewpoints];
+        expect(v.hotspots.some((h) => h.index === i)).toBe(true);
+        expect(
+          readFileSync("public/tour/views/" + work.id + suffix + ".webp")
+            .byteLength,
+        ).toBeGreaterThan(1000);
+      }
+    }
+    expect(tourWorks[0].image).toBe("/tour/marikana.png");
+    expect(tourWorks[0].comparison?.title).toContain("Sharpeville");
   });
   it("links every person and attributed case claim", () => {
     for (const p of people) expect(caseById(p.caseId)).toBeDefined();

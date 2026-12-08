@@ -2,13 +2,11 @@
 
 ## Exhibition
 
-Next.js App Router renders the primary reading content on the server. React client components enhance filtering, the document reader, map and comparison divider. The application uses strict TypeScript, MDX, Tailwind utilities and local archival typefaces.
+The public entrance is the sole visitor page. Three.js renders a connected hall with a physical camera path, lateral movement and free looking. Wheel, touch, keyboard and floor controls share one continuous position. A raycast identifies the photograph under the pointer. Its account opens in a native dialog over the room. Exiting the label restores focus and leaves the camera in place. Legacy URLs redirect to gallery fragments.
 
-The entrance is a single three-dimensional gallery with nineteen bays. Native scroll position sets the camera’s distance down a continuous aisle. A pinned stage, room arrows and a directly addressable room guide share the same position. Three.js loads on demand and renders only on scroll, resize or texture arrival. Static room photographs of the virtual set preserve wayfinding on reduced-motion and low-data devices. The silent pre-rendered camera path supports browsers without WebGL. The museum’s limestone piers, paired staircases, faceted ceiling and suspended rings draw on the light and geometry of I. M. Pei’s atrium at the [Museum of Islamic Art in Doha](https://mia.org.qa/en/about-us/architecture/). The entrance combines a generated image of an empty, fictional building with a separate unaltered documentary print of the Queenstown funeral. Native scrolling carries the visitor through the entrance into the three-dimensional set. Every case opens a complete local reading with section-level citations. Bereavement photographs load only on deliberate reveal. A text edition remains available without JavaScript.
+`lib/tour.ts` supplies the works, photographic records and sources. The building is a virtual set. The wall images are full-frame documentary photographs and a frame from an official commission exhibit. The concrete material comes from [Poly Haven](https://polyhaven.com/a/concrete_floor_02).
 
-The `scripts/render-museum.mjs` utility records the live camera path into desktop and mobile MP4 files and extracts room stills. Run against a development server with Chromium, ImageMagick and FFmpeg available, for example `CHROMIUM_PATH=/usr/bin/chromium MUSEUM_ORIGIN=http://localhost:3000 node scripts/render-museum.mjs`. The architectural set uses the CC0 [Concrete Floor 02 material from Poly Haven](https://polyhaven.com/a/concrete_floor_02). The rights and credits for each exhibited work appear in the media registry.
-
-The data-saving preference persists in a cookie as well as local storage. The image proxy serves small WebP variants for that preference or the Save-Data request header. The map starts with a D3 geographic index. MapLibre loads on request using a local Natural Earth boundary. React Flow renders institution and administration relationships. Geographic markers are approximate locality centres.
+Small and desktop viewpoints are captured from the same renderer. Each includes projected photo polygons so the pictures remain selectable without WebGL. The reduced-motion and low-data modes use these stills. Without JavaScript, the server presents the open photographs and expandable summaries on the same page. Regenerate the stills against a production build with Chromium and ImageMagick using `CHROMIUM_PATH=/usr/bin/chromium MUSEUM_ORIGIN=http://localhost:3000 node scripts/render-tour.mjs`. Rebuild after capturing to include the generated geometry.
 
 ## Edition and workflow
 
@@ -25,5 +23,3 @@ The corrections endpoint validates request size, fields, URL scheme and origin. 
 ## Operational boundaries
 
 The self-contained exhibition and live staff service have distinct data lifecycles. Curated timelines, network edges, quotation exhibits and rights-cleared local photographs are versioned with the application. Review and redeploy these curated exhibits after a source change. Database-backed case and memorial views use published snapshots. The repository includes tests, Vercel configuration and encrypted backup automation.
-
-The optional gallery-wall action uploads the visitor’s already revealed print to the WebGL texture for that room. Stills and film modes use the accessible two-dimensional alcove. Moving rooms removes the print and releases its texture.

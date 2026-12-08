@@ -15,22 +15,15 @@ npm run dev
 
 Open http://localhost:3000. For a production build, run `npm run build` followed by `npm start`.
 
-The entrance opens a nineteen-room virtual museum. Scroll to walk, use the arrows to change rooms, or choose a destination in the room guide. Enter Marikana at `/#marikana`, Life Esidimeni at `/#life-esidimeni` and Babita Deokaran at `/#babita-deokaran`. Each of the sixteen historical subjects has its own bay and an on-site reading. The room guide shows the entire route. A visitor can reveal a photograph, hang it on the wall and remove it. Moving on clears that choice. Photographs of grief are revealed individually. Reduced-motion and low-data visitors can use room stills and the same controls.
+The public museum is a single walkable gallery devoted to South Africa after 1994. Scroll or swipe to move along the floor, drag to look around, and click a photograph to read its account in place. W and S walk, A and D sidestep, and the left and right arrows turn. The floor plan, keyboard controls and still viewpoints work throughout the visit.
 
-## Explore
+The entrance looks toward the Marikana Commission’s 16 August 2012 police recording. Other walls cover Andries Tatane, Benjamin Phehla during the 2016 Fees Must Fall protests, Life Esidimeni, a death in KwaThema, Shonisani Lethole at Tembisa Hospital, Babita Deokaran and the Usindiso building fire. Each photographed subject has its own caption, date, credit and sources. The Marikana and student labels include historical comparisons with Sharpeville and Soweto. Visitors can open any label and return to exactly where they stood.
 
-- `/museum` indexes sixteen case readings. Each entry includes local source notes and its photographic record where available.
-- `/archive`, `/cases/[slug]`, `/history` and `/timeline` present historical and institutional context.
-- `/memorial` and `/memorial/[slug]` hold individually sourced biographies.
-- `/then-and-now` compares historical and democratic-era records across nine subjects.
-- `/evidence` and `/evidence/[id]` contain the source-linked catalogue, full-frame photographic records and document reader.
-- `/accountability`, `/network` and `/map` provide legal milestones, institutional relationships and geographic discovery.
-- `/your-rights`, `/about`, `/contact`, `/corrections` and `/methodology` explain the public-interest context and editorial process.
-- `/admin` provides the authenticated editorial desk when a database is connected.
+The main route is `/`. Fragments such as `/#marikana`, `/#fees-must-fall` and `/#thembisa-hospital` take the visitor directly to a work. Earlier public routes now lead back to the floor. The optional staff desk is at `/admin`.
 
 ## Database and staff access
 
-The public preview uses a versioned exhibition edition in `lib/catalog.js`. Supabase adds staff authentication, private source storage, review records, correspondence and approved editions. Case and memorial directories can read released database snapshots. Documentary chapters and curatorial exhibits remain versioned with the application.
+The public floor uses the versioned works in `lib/tour.ts`. Supabase adds staff authentication, private source storage, review records, correspondence and approved editions.
 
 1. Install the Supabase CLI and Docker for local development. Run `supabase start` from this directory. The SQL migration and `supabase/seed.sql` initialize a fresh local database.
 2. For a new hosted project, run `supabase login`, `supabase link --project-ref YOUR_PROJECT_REF`, then `supabase db push --include-seed`. Apply migrations to a staging project before production.
@@ -59,7 +52,7 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-Vitest covers source references, elapsed-time logic, memorial filtering and the publication workflow using an embedded PostgreSQL engine. Playwright exercises routes, responsive controls, the document reader, no-JavaScript reading and axe accessibility checks. With an existing Chromium installation, set `CHROMIUM_PATH`. To test a running production service, set `TEST_BASE_URL`.
+Vitest covers source references, elapsed-time logic, memorial filtering and the publication workflow using an embedded PostgreSQL engine. Playwright checks the tour, photograph labels, mobile and keyboard navigation, historic bookmarks, reading without JavaScript and axe accessibility checks. With an existing Chromium installation, set `CHROMIUM_PATH`. To test a running production service, set `TEST_BASE_URL`.
 
 Run `npm run registry` and `npm run db:seed` after changing the source edition. Review generated changes before committing.
 

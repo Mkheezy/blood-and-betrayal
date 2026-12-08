@@ -1,0 +1,963 @@
+html:has(.virtual-tour),
+body:has(.virtual-tour) {
+  overflow: hidden;
+  background: #121310;
+  color: #f0ebe1;
+  height: 100%;
+  scroll-behavior: auto;
+}
+.virtual-tour,
+.tour-dialog,
+.tour-without-js {
+  --stone: #ede7dc;
+  --muted-stone: #b7b3a9;
+  --bronze: #b8956a;
+  --signal: #a63239;
+  --ink: #141511;
+  font-family: Inter, Arial, sans-serif;
+  color: var(--stone);
+}
+.virtual-tour {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 62px minmax(0, 1fr) 83px;
+  isolation: isolate;
+  background: #121310;
+}
+.virtual-tour button,
+.tour-dialog button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.virtual-tour button:focus-visible,
+.tour-dialog button:focus-visible,
+.tour-dialog summary:focus-visible,
+.tour-stage:focus-visible {
+  outline: 2px solid #f8c47d;
+  outline-offset: -3px;
+}
+.tour-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+  white-space: nowrap;
+}
+.tour-header {
+  position: relative;
+  z-index: 2;
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  padding: 0 clamp(16px, 3.1vw, 58px);
+  background: #141511;
+  border-bottom: 1px solid #48463e;
+}
+.tour-header .tour-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  font:
+    400 21px/1 Anton,
+    Impact,
+    sans-serif;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+.tour-brand i {
+  font-style: normal;
+  color: #c54d4d;
+}
+.tour-brand img {
+  width: 25px;
+  height: 25px;
+}
+.header-rule {
+  height: 18px;
+  width: 1px;
+  background: #504d43;
+}
+.tour-subbrand {
+  font:
+    italic 15px Georgia,
+    serif;
+  color: #c8c0ae;
+}
+.tour-header-location,
+.tour-label,
+.floor-label,
+.initial-orientation,
+.tour-position > .tour-label,
+.tour-references small,
+.tour-header nav button,
+.tour-plan-list small {
+  font-family: "IBM Plex Mono", monospace;
+}
+.tour-header-location {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c8c4b7;
+}
+.tour-header-location i {
+  font-style: normal;
+  color: #887c68;
+  margin: 0 7px;
+}
+.tour-header nav {
+  margin-left: auto;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 12px;
+}
+.tour-header nav button {
+  background: none;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 39px;
+  min-width: 35px;
+  font-size: 11px;
+  color: #e4ded2;
+}
+.tour-header nav .nav-map {
+  padding: 0 13px;
+  border: 1px solid #59584c;
+  height: 32px;
+}
+.tour-header nav button:hover,
+.tour-dialog button:hover,
+.tour-back:hover:not(:disabled),
+.dock-inspect:hover {
+  color: #fff;
+  background: #38382f;
+}
+.tour-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 0;
+  touch-action: none;
+  outline: none;
+  user-select: none;
+  background: #2b2922;
+}
+.tour-world,
+.tour-view-still,
+.tour-view-still img,
+.tour-world canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tour-view-still {
+  background: #25251f;
+  pointer-events: none;
+}
+.tour-view-still img {
+  object-fit: cover;
+}
+.tour-world {
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.26s;
+}
+.tour-world[data-ready="true"] {
+  opacity: 1;
+}
+.tour-stage[data-mode="still"] .tour-world {
+  pointer-events: none;
+}
+.tour-world:active {
+  cursor: grabbing;
+}
+.floor-label {
+  position: absolute;
+  top: clamp(16px, 3vh, 32px);
+  left: clamp(16px, 3.1vw, 58px);
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ece6d6;
+  background: #191a15df;
+  border: 1px solid #837a656b;
+  padding: 9px 10px;
+  pointer-events: none;
+}
+.floor-label b {
+  width: 6px;
+  height: 6px;
+  background: #bba077;
+  transform: rotate(45deg);
+}
+.photo-pin {
+  position: absolute;
+  z-index: 2;
+  left: var(--pin-x, 71%);
+  top: var(--pin-y, 50%);
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: none;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+}
+.photo-pin .pin-disc {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #f7ebb7;
+  border-radius: 50%;
+  background: #211b14cf;
+  color: #fff3cc;
+  box-shadow:
+    0 0 0 4px #221d1452,
+    0 2px 9px #19160da1;
+  font:
+    300 23px/0.9 Inter,
+    sans-serif;
+}
+.pin-hint {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  padding: 5px 8px;
+  background: #191815ec;
+  font:
+    500 9px/1.2 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.025em;
+  color: #f2eee1;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.photo-pin:hover .pin-hint,
+.photo-pin:focus-visible .pin-hint,
+.tour-stage[data-stop="entrance"] .pin-hint {
+  opacity: 1;
+}
+.tour-stage[data-mode="walk"] .photo-pin[data-visible="false"] {
+  visibility: hidden;
+}
+.initial-orientation {
+  position: absolute;
+  left: clamp(16px, 3.1vw, 58px);
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #fcf4e5;
+  font-size: 10px;
+  background: #1e1c18d9;
+  padding: 6px 10px;
+  pointer-events: none;
+}
+.initial-orientation i {
+  margin: 0 4px;
+  color: #b99570;
+}
+.direction-line {
+  width: 24px;
+  height: 1px;
+  background: #c19e6d;
+}
+.phone-hint {
+  display: none;
+}
+.tour-transport {
+  position: relative;
+  display: flex;
+  gap: clamp(15px, 2.3vw, 42px);
+  align-items: center;
+  padding: 0 clamp(16px, 3.1vw, 58px);
+  border-top: 1px solid #514f42;
+  background: #151612;
+}
+.tour-position {
+  min-width: 175px;
+  max-width: 32%;
+}
+.tour-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.145em;
+  color: #c7ad89;
+}
+.tour-position > .tour-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+.tour-position strong {
+  font:
+    400 clamp(20px, 1.85vw, 32px) / 1.12 Georgia,
+    serif;
+  color: #eee8dc;
+  display: block;
+  margin-top: 4px;
+}
+.tour-track {
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 490px;
+  flex: 1;
+}
+.tour-track button {
+  position: relative;
+  border: none;
+  background: transparent;
+  height: 38px;
+  padding: 0;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+}
+.tour-track button:before {
+  content: "";
+  height: 1px;
+  background: #625e50;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+}
+.tour-track button:first-child:before {
+  left: 50%;
+}
+.tour-track button:last-child:before {
+  right: 50%;
+}
+.tour-track i {
+  z-index: 1;
+  width: 6px;
+  height: 6px;
+  background: #7e7867;
+  box-shadow: 0 0 0 4px #151612;
+  transform: rotate(45deg);
+}
+.tour-track button[data-current="true"] i {
+  background: #d5ae79;
+  width: 10px;
+  height: 10px;
+  outline: 1px solid #bda376;
+  outline-offset: 3px;
+}
+.travel-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.travel-controls button,
+.dock-inspect {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+.tour-back,
+.dock-inspect {
+  border: 1px solid #5f5d51;
+  background: transparent;
+}
+.tour-back:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.travel-controls .tour-forward {
+  color: #f9ece5;
+  background: #872e36;
+  border: 1px solid #b45354;
+  font-weight: 600;
+}
+.tour-forward:hover {
+  background: #9b3a42;
+}
+.dock-inspect {
+  border: 0;
+  color: #d6cbb7 !important;
+}
+.tour-dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  background: #20211c;
+  width: min(570px, 100%);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  border: 0;
+  border-left: 1px solid #655d4d;
+  padding: 0;
+  box-shadow: -20px 0 65px #0008;
+  overflow: hidden;
+}
+.tour-dialog::backdrop {
+  background: #0709067a;
+}
+.tour-dialog[open] {
+  animation: drawer-in 0.26s ease-out;
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0.5;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.tour-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: #e9e3d6;
+}
+.tour-panel > header {
+  height: 53px;
+  flex: none;
+  background: #191a15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 21px;
+  border-bottom: 1px solid #575243;
+}
+.tour-panel > header button {
+  display: grid;
+  place-items: center;
+  height: 35px;
+  width: 35px;
+  background: none;
+  border: 0;
+}
+.tour-modal-body {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #746b58 #20211c;
+}
+.reading-interior,
+.directory-interior {
+  padding: 32px clamp(21px, 3vw, 46px) 38px;
+}
+.reading-interior .tour-label,
+.directory-interior .tour-label {
+  margin: 0 0 12px;
+}
+.reading-interior h2,
+.directory-interior h2,
+.tour-without-js h1 {
+  margin: 0 0 13px;
+  font:
+    400 clamp(39px, 4.1vw, 68px) / 1.06 Anton,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+.reading-place {
+  margin: 0 0 23px;
+  font:
+    11px/1.55 "IBM Plex Mono",
+    monospace;
+  color: #d1c1a7;
+}
+.reading-place span {
+  margin: 0 4px;
+  color: #968a73;
+}
+.reader-print,
+.tour-comparison figure {
+  margin: 0 0 24px;
+}
+.reader-print img,
+.tour-comparison img,
+.tour-without-js img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 55vh;
+  object-fit: contain;
+  background: #141510;
+}
+.reader-print figcaption,
+.tour-comparison figcaption,
+.tour-without-js figcaption {
+  font:
+    12px/1.5 Inter,
+    Arial,
+    sans-serif;
+  color: #dad4c6;
+  margin-top: 9px;
+}
+.reader-print figcaption small,
+.tour-comparison figcaption small {
+  display: block;
+  color: #b9af9e;
+  font:
+    9px/1.5 "IBM Plex Mono",
+    monospace;
+  margin-top: 4px;
+}
+.tour-prose p,
+.tour-comparison > p:last-child,
+.tour-without-js article p {
+  font:
+    400 18px/1.62 Georgia,
+    serif;
+  color: #eee6d6;
+  margin: 0 0 1.15em;
+}
+.tour-comparison {
+  padding: 24px 0 0;
+  border-top: 1px solid #635e50;
+  margin-top: 30px;
+}
+.tour-comparison h3 {
+  font:
+    32px/1.14 Georgia,
+    serif;
+  margin: 0 0 16px;
+}
+.tour-references {
+  padding: 16px 0;
+  border-top: 1px solid #5f584b;
+}
+.tour-references summary,
+.tour-without-js summary {
+  cursor: pointer;
+  color: #ebc69e;
+}
+.tour-references li {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+.tour-references small {
+  display: block;
+  color: #bfb3a0;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.tour-return {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  justify-content: center;
+  font-size: 13px;
+  padding: 16px;
+  background: #292922;
+  border: 0;
+  border-top: 1px solid #635b4b;
+}
+.directory-interior > p,
+.tour-controls-list {
+  font:
+    15px/1.55 Inter,
+    sans-serif;
+  color: #d6cfc1;
+}
+.tour-plan-list {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+}
+.tour-plan-list li {
+  border-top: 1px solid #4e4c41;
+}
+.tour-plan-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 27px 1fr 35px 18px;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 4px;
+  text-align: left;
+  background: none;
+  border: none;
+}
+.tour-plan-list button[aria-current] {
+  color: #f3cd94;
+}
+.tour-plan-list button > span,
+.tour-plan-list small {
+  font:
+    10px "IBM Plex Mono",
+    monospace;
+  color: #c1b396;
+}
+.tour-plan-list strong {
+  font:
+    21px/1.18 Georgia,
+    serif;
+}
+.tour-controls-list {
+  margin: 25px 0;
+}
+.tour-controls-list div {
+  border-top: 1px solid #565246;
+  padding: 12px 0;
+}
+.tour-controls-list dt {
+  font-weight: bold;
+  color: #f0e3d0;
+}
+.tour-controls-list dd {
+  margin: 3px 0 0;
+}
+.tour-motion-control {
+  padding: 10px 15px;
+  font-size: 13px;
+  background: #36352d;
+  border: 1px solid #8e826d;
+}
+.tour-without-js {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 36px 22px;
+  background: #20211c;
+}
+.tour-without-js article {
+  border-top: 1px solid #635c4c;
+  padding: 32px 0;
+}
+.tour-without-js figure {
+  margin: 0 0 16px;
+}
+.tour-without-js details p:first-of-type {
+  margin-top: 18px;
+}
+.tour-without-js li {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1650px) {
+  .virtual-tour {
+    grid-template-rows: 72px 1fr 92px;
+  }
+}
+@media (max-width: 900px) {
+  .tour-subbrand,
+  .header-rule {
+    display: none;
+  }
+  .tour-header-location {
+    font-size: 8px;
+  }
+  .tour-transport {
+    gap: 13px;
+  }
+  .tour-track {
+    max-width: 280px;
+  }
+  .tour-position {
+    min-width: 135px;
+  }
+  .dock-inspect {
+    padding: 0 5px;
+  }
+}
+@media (max-width: 650px) {
+  .virtual-tour {
+    grid-template-rows: 52px minmax(0, 1fr) 77px;
+  }
+  .tour-header {
+    gap: 6px;
+    padding: 0 13px;
+  }
+  .tour-header .tour-brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .tour-brand img {
+    width: 20px;
+    height: 20px;
+  }
+  .tour-header-location,
+  .tour-fullscreen,
+  .tour-header nav .tour-fullscreen {
+    display: none;
+  }
+  .tour-header nav {
+    gap: 4px;
+  }
+  .tour-header nav .nav-map {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 10px;
+  }
+  .tour-header nav button {
+    min-width: 29px;
+  }
+  .tour-header nav svg {
+    width: 15px;
+  }
+  .tour-transport {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .tour-position {
+    min-width: 0;
+    max-width: none;
+    flex: 1;
+  }
+  .tour-position strong {
+    font-size: 19px;
+  }
+  .tour-position > .tour-label {
+    font-size: 8px;
+  }
+  .tour-track {
+    display: none;
+  }
+  .travel-controls {
+    gap: 4px;
+  }
+  .travel-controls button,
+  .dock-inspect {
+    height: 37px;
+    padding: 0 9px;
+  }
+  .travel-controls .tour-forward {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .dock-inspect span {
+    display: none;
+  }
+  .dock-inspect {
+    border: 1px solid #68604e;
+  }
+  .floor-label {
+    top: 12px;
+    left: 13px;
+    font-size: 8px;
+    padding: 7px 8px;
+  }
+  .initial-orientation {
+    bottom: 12px;
+    left: 13px;
+    font-size: 9px;
+  }
+  .phone-hint {
+    display: inline;
+  }
+  .desktop-hint {
+    display: none;
+  }
+  .pin-disc {
+    height: 27px;
+    width: 27px;
+  }
+  .tour-dialog {
+    width: 100%;
+    border: 0;
+  }
+  .reading-interior,
+  .directory-interior {
+    padding: 23px 20px;
+  }
+}
+@media (max-width: 355px) {
+  .travel-controls .tour-forward span {
+    display: none;
+  }
+  .tour-position strong {
+    font-size: 17px;
+  }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .virtual-tour {
+    grid-template-rows: 40px minmax(0, 1fr) 49px;
+  }
+  .tour-position strong {
+    font-size: 17px;
+  }
+  .tour-transport button {
+    height: 32px;
+  }
+  .initial-orientation {
+    bottom: 8px;
+  }
+  .tour-header nav .nav-map {
+    height: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-dialog[open],
+  .tour-world {
+    animation: none;
+    transition: none;
+  }
+}
+
+.tour-stage {
+  container-type: size;
+}
+.static-camera {
+  --aspect: var(--large-aspect);
+  width: max(100cqw, calc(100cqh * var(--aspect)));
+  height: max(100cqh, calc(100cqw / var(--aspect)));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.static-geometry {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.static-work {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  pointer-events: auto;
+  cursor: zoom-in !important;
+}
+.static-geometry .static-pin {
+  position: absolute;
+  pointer-events: auto;
+}
+.static-small {
+  display: none;
+}
+.tour-stage:not([data-mode="walk"]) .live-pin {
+  display: none;
+}
+.tour-stage:not([data-mode="walk"]) .tour-world {
+  pointer-events: none;
+}
+@media (max-width: 650px) {
+  .static-camera {
+    --aspect: var(--small-aspect);
+  }
+  .static-small {
+    display: block;
+  }
+  .static-large {
+    display: none;
+  }
+  .pin-hint {
+    max-width: 125px;
+    white-space: normal;
+    width: max-content;
+    text-align: center;
+    line-height: 1.4;
+  }
+}
+.tour-references .formstack {
+  margin: 15px 0 0;
+}
+.tour-panel .formstack small {
+  font-family: Inter, Arial, sans-serif;
+  color: #cec5b5;
+}
+.floor-diagram {
+  height: 107px;
+  position: relative;
+  margin: 22px 0 24px;
+  background: #191b16;
+  border: 1px solid #514d40;
+  overflow: hidden;
+}
+.diagram-aisle {
+  position: absolute;
+  inset: 18px 12px;
+  border: 2px solid #9a907b;
+  border-left: 0;
+}
+.diagram-aisle::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 5px;
+  top: 50%;
+  border-top: 1px dashed #665f50;
+}
+.diagram-door {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid #9a907b;
+}
+.diagram-door::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 32%;
+  height: 36%;
+  width: 5px;
+  background: #191b16;
+}
+.diagram-work {
+  position: absolute;
+  transform: translateX(-50%);
+  font:
+    10px/1 "IBM Plex Mono",
+    monospace;
+  text-align: center;
+  color: #cec7b7;
+  min-width: 19px;
+}
+.diagram-work.near {
+  bottom: 24px;
+  border-bottom: 3px solid #92836b;
+  padding-bottom: 4px;
+}
+.diagram-work.far {
+  top: 24px;
+  border-top: 3px solid #92836b;
+  padding-top: 4px;
+}
+.diagram-work[data-current="true"] {
+  color: #ffdda5;
+  border-color: #eac494;
+}
+.diagram-start {
+  position: absolute;
+  left: 9px;
+  top: 43%;
+  color: #d8aa71;
+  font-size: 11px;
+}

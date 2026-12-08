@@ -1,85 +1,95 @@
-import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("documentary, archive, memorial and evidence reader", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("link", { name: "Enter exhibition" }).click();
-  await expect(page).toHaveURL(/#before$/);
-  await page.goto("/archive?era=Democratic");
-  await page.getByRole("searchbox").fill("Marikana");
-  await page.getByRole("link", { name: /16 August 2012/ }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Marikana.");
-  await page.goto("/memorial");
-  await page.getByRole("searchbox").fill("Calata");
-  await page.getByRole("link", { name: /Fort Calata/ }).click();
-  await expect(page.locator("h1")).toContainText("Fort Calata");
-  await page.goto("/evidence/bill-of-rights");
-  await page.getByRole("searchbox").fill("dignity");
-  await expect(page.locator("mark").first()).toHaveText(/dignity/i);
-  await page.getByRole("button", { name: "Zoom in" }).click();
-});
-test("geography, comparison, preferences and no horizontal document overflow", async ({
+import { test, expect } from "@playwright/test";
+
+test("previous public paths return to their exhibit inside the tour", async ({
   page,
 }) => {
-  await page.goto("/map");
-  await page.getByLabel("province", { exact: true }).selectOption("Free State");
-  await expect(page.locator(".record-row")).toHaveCount(1);
-  await page.goto("/then-and-now");
-  await page.getByRole("slider").focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("slider")).toHaveValue("51");
-  await page.setViewportSize({ width: 320, height: 768 });
-  await expect(page.locator(".compare-mobile").first()).toBeVisible();
-  await page.getByRole("button", { name: "Open exhibition menu" }).click();
-  await page.getByRole("button", { name: /Reduced motion/ }).click();
-  await page.getByRole("button", { name: /Low data/ }).click();
-  await page.keyboard.press("Escape");
-  await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBeTruthy();
-});
-test("core pages meet automated WCAG checks", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const route of [
-    "/",
-    "/archive",
-    "/museum",
-    "/museum/marikana",
-    "/memorial",
-    "/then-and-now",
-    "/accountability",
-    "/evidence",
-    "/network",
-    "/map",
-    "/corrections",
+  for (const [url, id] of [
+    ["/museum/marikana", "marikana"],
+    ["/memorial/joseph-gumede", "esidimeni"],
+    ["/archive", "entrance"],
+    ["/museum/photograph/deokaran-vigil", "deokaran"],
   ]) {
-    await page.goto(route);
+    await page.goto(url);
+    await expect(page).toHaveURL(new RegExp("/#" + id + "$"));
+    await expect(
+      page.getByRole("region", { name: "Museum floor" }),
+    ).toHaveAttribute("data-stop", id);
+  }
+});
+test("phone visitors can reach each new exhibit with the floor plan and read on site", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const [name, id] of [
+    [/Phehla/, "fees-must-fall"],
+    [/Lethole/, "thembisa-hospital"],
+    [/KwaThema/, "kwathema-2019"],
+  ]) {
+    await page.getByRole("button", { name: "Floor plan", exact: true }).click();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: name as RegExp })
+      .click();
+    await expect(page.locator(".tour-stage")).toHaveAttribute(
+      "data-stop",
+      id as string,
+    );
+    await page
+      .getByRole("button", { name: "Inspect print", exact: true })
+      .click();
+    await expect(
+      page.getByRole("dialog").locator(".tour-prose p").first(),
+    ).toBeVisible();
+    expect(new URL(page.url()).pathname).toBe("/");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page
+      .getByRole("button", { name: "Close and return to tour" })
+      .click();
+  }
+});
+test("museum floor, plan and photograph label pass automated accessibility checks", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#marikana");
+  for (const destination of ["floor", "plan", "reading"]) {
+    if (destination === "plan")
+      await page
+        .getByRole("button", { name: "Floor plan", exact: true })
+        .click();
+    if (destination === "reading")
+      await page
+        .getByRole("button", { name: "Inspect print", exact: true })
+        .click();
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(
-      results.violations.map((v) => ({
-        id: v.id,
-        targets: v.nodes.map((n) => n.target),
-      })),
-      route,
+      results.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
     ).toEqual([]);
+    if (destination !== "floor") await page.keyboard.press("Escape");
   }
 });
-test("reading remains available without JavaScript", async ({ browser }) => {
-  const ctx = await browser.newContext({ javaScriptEnabled: false });
-  const p = await ctx.newPage();
+test("the same wall prints and stories remain on one page without JavaScript", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const p = await context.newPage();
   await p.goto(
-    (process.env.TEST_BASE_URL || "http://127.0.0.1:3000") + "/cases/marikana",
+    (process.env.TEST_BASE_URL || "http://127.0.0.1:3000") +
+      "/#thembisa-hospital",
   );
-  await expect(
-    p.getByRole("heading", { name: "Marikana.", exact: true }),
-  ).toBeVisible();
-  await expect(
-    p.getByRole("link", { name: "Marikana Commission of Inquiry" }).first(),
-  ).toBeVisible();
-  await ctx.close();
+  const work = p.locator(".tour-without-js #thembisa-hospital");
+  await expect(work.locator("img")).toBeVisible();
+  await work.locator("summary").click();
+  await expect(work.getByText(/Albert Lethole accompanied/)).toBeVisible();
+  await context.close();
 });

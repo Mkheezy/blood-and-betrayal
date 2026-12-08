@@ -1,6 +1,12 @@
 import { writeFile } from "node:fs/promises";
 import { records, people, photos } from "../lib/catalog.js";
 import { holdings, galleryClaims } from "./exhibition-records.mjs";
+import {
+  tourCases,
+  tourClaims,
+  tourPhotos,
+  tourSources,
+} from "./tour-records.mjs";
 const esc = (s) =>
   s == null ? "NULL" : "'" + String(s).replaceAll("'", "''") + "'";
 const slug = (s) =>
@@ -143,6 +149,55 @@ for (const claim of galleryClaims) {
       page_reference: source.locator,
     });
   }
+}
+for (const source of tourSources.values()) {
+  add("sources", source);
+}
+const catalogueIds = new Set(records.map((r) => r.id));
+for (const record of tourCases) {
+  if (catalogueIds.has(record.id)) continue;
+  add("cases", record);
+  add("historical_events", {
+    id: record.id,
+    case_id: record.id,
+    event_date: record.date,
+    description: record.title,
+    source_id: tourSources.get(record.url).id,
+  });
+}
+for (const claim of tourClaims) {
+  add("claims", {
+    id: claim.id,
+    case_id: claim.case_id,
+    statement: claim.text,
+    event_date: claim.event_date,
+    attribution: claim.citations.map((c) => c.title).join(" / "),
+    allegation: Boolean(claim.allegation),
+  });
+  for (const source of claim.citations) {
+    add("claim_sources", { claim_id: claim.id, source_id: source.id });
+  }
+}
+for (const photo of tourPhotos) {
+  add("media_assets", {
+    id: photo.id,
+    caption: photo.caption,
+    photographer: photo.photographer || photo.credit,
+    copyright_holder: photo.copyrightHolder,
+    source_url: photo.source,
+    location: photo.location,
+    event_date: photo.date,
+    alt: photo.alt,
+    consent: photo.consent,
+    sensitive: Boolean(photo.warning),
+    warning: photo.warning,
+  });
+  add("media_permissions", {
+    id: photo.id + "-license",
+    asset_id: photo.id,
+    licence: photo.license,
+    terms_url: photo.terms,
+  });
 }
 sql.push("commit;");
 await writeFile("supabase/seed.sql", sql.join("\n") + "\n");
