@@ -246,27 +246,6 @@
   color: #eddfbd;
   padding: 0 12px;
 }
-.nearby-plaque {
-  position: absolute;
-  z-index: 4;
-  bottom: clamp(12px, 2.5vw, 32px);
-  left: clamp(12px, 3vw, 44px);
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  max-width: min(65vw, 440px);
-  border: 1px solid #d5c3a3;
-  border-left: 4px solid #927342;
-  padding: 10px 16px;
-  text-align: left;
-  background: #e6dcc9;
-  color: #211c15 !important;
-  box-shadow: 2px 4px 10px #16120f59;
-}
-.nearby-plaque > span {
-  min-width: 0;
-}
-.nearby-plaque small,
 .lift-destination small {
   display: block;
   font:
@@ -274,16 +253,6 @@
     monospace;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-}
-.nearby-plaque strong {
-  display: block;
-  margin-top: 3px;
-  font:
-    clamp(15px, 1.3vw, 21px) / 1.15 Georgia,
-    serif;
-}
-.nearby-plaque:hover {
-  background: #f4ebdc;
 }
 .lift-directory {
   padding: clamp(20px, 4vw, 48px);
@@ -434,16 +403,6 @@
   }
   .tour-header nav {
     gap: 5px;
-  }
-  .nearby-plaque {
-    bottom: 12px;
-    left: 12px;
-    max-width: 68%;
-    gap: 8px;
-    padding: 7px 9px;
-  }
-  .nearby-plaque strong {
-    font-size: 15px;
   }
   .lift-directory li button {
     grid-template-columns: 41px 1fr 16px;

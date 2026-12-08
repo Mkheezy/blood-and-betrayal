@@ -850,47 +850,36 @@ export function mountTourSpace(
   );
 
   const plaques: T.Mesh[] = [];
-  function label(anchor: T.Group, work: Work, index: number) {
-    const ticket = ink(1080, 252);
+  function label(anchor: T.Group, work: Work) {
+    const ticket = ink(640, 288);
     const c = ticket.context;
-    c.fillStyle = "#f2ecd9";
-    c.fillRect(0, 0, 1080, 252);
-    c.fillStyle = "#262925";
-    c.font = "bold 41px Arial, sans-serif";
-    c.fillText("CASE DATE  ·  " + work.date.toUpperCase(), 42, 59, 998);
-    c.font = "bold 77px Arial, sans-serif";
+    c.fillStyle = "#d4cebc";
+    c.fillRect(0, 0, 640, 288);
+    c.fillStyle = "#38382f";
+    c.font = "20px monospace";
+    c.fillText(work.date.toUpperCase(), 34, 51, 566);
+    c.font = "bold 38px Arial, sans-serif";
     const lines: string[] = [];
     let lineText = "";
     for (const word of work.title.split(/\s+/)) {
-      if (
-        !lines.length &&
-        lineText &&
-        c.measureText(lineText + " " + word).width > 992
-      ) {
+      if (lineText && c.measureText(lineText + " " + word).width > 564) {
         lines.push(lineText);
         lineText = "";
       }
       lineText += (lineText ? " " : "") + word;
     }
     lines.push(lineText);
-    lines.forEach((t, i) =>
-      c.fillText(t, 40, (lines.length === 1 ? 177 : 143) + 76 * i, 998),
-    );
-    ticket.map.needsUpdate = true;
-    // The plaque has its own raised face, entirely in front of its mounting rail.
-    // In particular the rail never bisects lettering from a lower eye height.
-    box(anchor, black, 0, 0.9, 0.117, 2.86, 0.7, 0.12);
-    const face = decal(
+    lines.slice(0, 3).forEach((t, i) => c.fillText(t, 33, 110 + i * 43, 572));
+    c.fillRect(34, 247, 45, 3);
+    return decal(
       anchor,
-      basic("#ffffff", ticket.map),
+      basic("#e4dfcf", ticket.map),
       0,
-      0.9,
-      0.183,
-      2.79,
-      0.65,
+      1.42,
+      0.012,
+      0.36,
+      0.162,
     );
-    face.userData.plaque = index;
-    plaques.push(face);
   }
 
   const loaders: (() => void)[] = [];
@@ -906,7 +895,9 @@ export function mountTourSpace(
     box(anchor, wall, 0, 2.07, -0.22, 4.53, 4.14, 0.44);
     box(anchor, steel, 0, 0.031, -0.225, 4.49, 0.062, 0.42);
     lamp(anchor);
-    label(anchor, work, index);
+    const ticket = label(anchor, work);
+    ticket.userData.plaque = index;
+    plaques.push(ticket);
     if (index % 3 === 2)
       bench(-side * 3.55, FIRST_Z - index * BAY + 1.0, Math.PI * 0.5);
     if (index % 3 === 1 && index < works.length - 1) {
@@ -918,7 +909,7 @@ export function mountTourSpace(
       box(scene, cement, 0, 4.16, passageZ, 4.34, 1.36, 0.63);
     }
     const mount = new T.Group();
-    mount.position.set(0, 2.53, 0.015);
+    mount.position.set(0, 2.09, 0.015);
     anchor.add(mount);
     const shadow = decal(mount, shadowMat, 0.026, -0.025, 0.002, 1, 1);
     const back = shape(
@@ -960,13 +951,14 @@ export function mountTourSpace(
     };
     frames.push(frame);
     function sizeFrame(aspect: number) {
-      const maxHeight = index === 0 ? 2.4 : 2.38;
+      const maxHeight = index === 0 ? 2.67 : 2.51;
       const maxWidth = 3.2;
       const height = Math.min(maxWidth / aspect, maxHeight);
       const width = height * aspect;
       const border = aspect < 0.65 ? 0.115 : 0.095;
       frame.width = width + border * 2 + 0.11;
       frame.height = height + border * 2 + 0.11;
+      ticket.position.x = side * (frame.width / 2 + 0.28);
       photo.scale.set(width, height, 1);
       board.scale.set(width + border * 2, height + border * 2, 1);
       bevel.scale.set(frame.width - 0.043, frame.height - 0.043, 0.014);
@@ -1060,7 +1052,7 @@ export function mountTourSpace(
       (f.width * 0.53 + 0.31) / (camera.aspect * halfTan),
     );
     eye.set(-0.2, 1.67, distance);
-    aim.set(0.02, 2.1, 0);
+    aim.set(0.02, 1.95, 0);
     f.anchor.localToWorld(eye);
     f.anchor.localToWorld(aim);
   }

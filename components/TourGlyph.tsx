@@ -3,7 +3,6 @@ const shape = {
     <path d="M3 5h18v16H3zM12 5v16M7 12V8m-2 2 2-2 2 2m7 3v4m-2-2 2 2 2-2M9 2h6" />
   ),
   door: <path d="M4 21V3h14v18M4 3l10 3v15L4 19m6-7v2m8 0h4m-2-2 2 2-2 2" />,
-  plaque: <path d="M2 5h20v14H2zM6 9h12M6 13h8" />,
   map: (
     <>
       <path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15" />

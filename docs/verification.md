@@ -84,3 +84,9 @@ Each new comparison cites the particular proceeding and its scope. The Biko mate
 The three hall entrances, 12 hall photographs, 12 room entrances and 12 exit doorways have desktop and phone views from their actual cameras. The stills preserve the projected interaction regions for visible works, plaques, doors and lifts. Clicking a plaque in the moving scene and in the captured view opens a larger, selectable text version. The hall plaque distinguishes the case date from the photographic record. Reading the label preserves the visitor’s place in the room.
 
 The production build, TypeScript, all 11 unit and database tests, and all 29 Chromium browser tests passed. The browser suite visited every work at phone size and exercised the lift, the two-way case pairings, live raycast selection, still-image plaque and door selection, keyboard-only departure, direct bookmarks and restored hall positions. A separate 390-pixel-wide accessibility check covered the upper landing, lift controls, enlarged hall plaque, paired room contents and exit doorway.
+
+## Restored wall labels, 8 December 2026
+
+The hall labels use the typography, size and side placement from the eight-room edition at commit `22147b5`. Room photographs again have compact cards beside or just below their frames, and the written wall panels use their earlier typography. Cards that sit below a photograph clear the timber trim. Selecting a card opens its full reading. The floating plaque shortcut has been removed from the gallery view. The hall floor plan and the room’s Read wall label control provide alternative access to the same readings.
+
+The restored Marikana hall and room were compared side by side with their archived camera views. The production build, TypeScript, 11 unit and database tests and 29 browser tests passed, including direct plaque selection in the 3D and still-image tours.

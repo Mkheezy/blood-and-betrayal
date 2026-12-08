@@ -392,19 +392,6 @@ function MuseumFloor({
               {room ? active.title : "Enter " + active.title}
             </span>
           </button>
-          {stop > 0 && !atDoor && (
-            <button
-              className="nearby-plaque"
-              aria-label={"Read plaque for " + active.title}
-              onClick={() => (room ? show(index) : show({ plaque: index }))}
-            >
-              <Glyph kind="plaque" size={19} />
-              <span>
-                <small>Read plaque for</small>
-                <strong>{active.title}</strong>
-              </span>
-            </button>
-          )}
           {!room && floor.number > 1 && !stop && (
             <aside className="comparison-intro">
               <p>{floor.question}</p>
@@ -699,6 +686,14 @@ function MuseumFloor({
                         Walk to the doorway
                       </button>
                     </div>
+                  )}
+                  {!room && stop > 0 && (
+                    <button
+                      className="change-level"
+                      onClick={() => show({ plaque: index })}
+                    >
+                      Read plaque for {active.title}
+                    </button>
                   )}
                   {!room && (
                     <button

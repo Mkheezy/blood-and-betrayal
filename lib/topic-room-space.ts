@@ -897,62 +897,36 @@ export function mountTopicRoom(
     width: number;
     height: number;
     pin: T.Vector3;
-    railWidth: number;
   }[] = [];
   const cards: T.Mesh[] = [];
   function createLabel(item: Installation) {
-    const { map, c } = canvasTexture(1920, 510);
-    c.scale(1.5, 1.5);
-    c.fillStyle = "#f1ebdc";
-    c.fillRect(0, 0, 1280, 340);
-    c.fillStyle = "#544937";
-    c.font = "bold 30px Arial,sans-serif";
+    const { map, c } = canvasTexture(880, 300);
+    c.fillStyle = "#d0c8b4";
+    c.fillRect(0, 0, 880, 300);
+    c.fillStyle = "#423d33";
+    c.font = "22px monospace";
     c.fillText(
-      [item.kind, item.date]
-        .filter(Boolean)
-        .join("   ·   ")
-        .toLocaleUpperCase(),
-      42,
-      53,
-      1196,
+      [item.kind, item.date].filter(Boolean).join("  ·  ").toLocaleUpperCase(),
+      37,
+      48,
+      806,
     );
-    const title = fitText(c, item.title, "bold %px Georgia,serif", 77, 1196, 1);
-    c.fillStyle = "#211e19";
-    c.fillText(title.wrapped[0], 40, 138, 1198);
-    c.fillStyle = "#433a2e";
-    c.fillRect(42, 161, 75, 4);
-    const original = (item.caption || item.body).trim();
-    const sentence = original.match(/^.*?[.!?](?=\s|$)/)?.[0];
-    const caption =
-      sentence && sentence.length <= 171
-        ? sentence
-        : shortExcerpt(original, 145);
-    const body = fitText(
-      c,
-      caption,
-      "normal %px Arial,sans-serif",
-      56,
-      1196,
-      3,
-    );
-    c.fillStyle = "#2a2822";
-    body.wrapped.forEach((line, i) =>
-      c.fillText(
-        line,
-        41,
-        (body.wrapped.length === 3 ? 211 : 228) + i * body.size * 1.0,
-        1197,
-      ),
-    );
+    c.font = "bold 40px Georgia,serif";
+    const title = lines(c, item.title, 810).slice(0, 2);
+    title.forEach((s, i) => c.fillText(s, 35, 106 + i * 43, 810));
+    c.font = "24px Arial,sans-serif";
+    const caption = shortExcerpt(item.caption || item.body, 115);
+    lines(c, caption, 805)
+      .slice(0, 3)
+      .forEach((s, i) => c.fillText(s, 36, 190 + i * 31, 806));
     return flat("#fff", map);
   }
   function createInscription(item: Installation) {
-    const { map, c } = canvasTexture(1920, 1448);
-    c.scale(1.5, 1.5);
-    c.fillStyle = "#efe9dc";
+    const { map, c } = canvasTexture(1280, 965);
+    c.fillStyle = "#e1d8c6";
     c.fillRect(0, 0, 1280, 965);
     c.fillStyle = "#795335";
-    c.font = "bold 34px Arial,sans-serif";
+    c.font = "30px monospace";
     c.fillText(item.kind.toLocaleUpperCase(), 82, 91, 1110);
     c.fillStyle = "#362d24";
     const title = fitText(
@@ -970,10 +944,10 @@ export function mountTopicRoom(
     const rule = t0 + (title.wrapped.length - 1) * title.size * 1.02 + 46;
     c.fillStyle = "#a68a63";
     c.fillRect(80, rule, 92, 4);
-    c.fillStyle = "#24221d";
-    const excerpt = shortExcerpt(item.body, 238);
+    c.fillStyle = "#332f27";
+    const excerpt = shortExcerpt(item.body, 355);
     const available = 965 - rule - 102;
-    let font = 73,
+    let font = 50,
       paragraph: string[] = [];
     do {
       c.font = font + "px Georgia,serif";
@@ -989,10 +963,10 @@ export function mountTopicRoom(
   room.stations.forEach((item, i) => {
     const anchor = anchors[i];
     const mount = new T.Group();
-    mount.position.set(0, item.image ? 2.1 : 2.04, 0.18);
+    mount.position.set(0, 1.99, 0.017);
     anchor.add(mount);
     const outer = new T.Mesh(cube, frame);
-    outer.position.z = -0.035;
+    outer.position.z = 0.052;
     mount.add(outer);
     const lip = new T.Mesh(cube, frameEdge);
     lip.position.z = 0.103;
@@ -1001,42 +975,23 @@ export function mountTopicRoom(
     const artwork = item.image ? flat("#ffffff") : createInscription(item);
     const face = surface(mount, artwork, 0, 0, 0.121, 1, 1);
     face.userData.index = i;
-    // A reading rail projects past the timber and pilasters. The slight tilt
-    // keeps its face toward the viewer at standing or seated eye height.
-    const rail = new T.Group();
-    const railWidth = i === 0 ? 2.82 : 2.61,
-      railHeight = (railWidth * 510) / 1920;
-    if (item.image) {
-      anchor.add(rail);
-      const slab = new T.Mesh(cube, bronze);
-      slab.scale.set(railWidth + 0.045, railHeight + 0.035, 0.075);
-      rail.add(slab);
-      const card = surface(
-        rail,
-        createLabel(item),
-        0,
-        0,
-        0.043,
-        railWidth,
-        railHeight,
-      );
-      card.userData.index = i;
-      cards.push(card);
-      for (const side of [-1, 1]) {
-        const cleat = new T.Mesh(cube, dark);
-        cleat.position.set(side * railWidth * 0.33, 0, -0.14);
-        cleat.scale.set(0.09, 0.1, 0.23);
-        rail.add(cleat);
-      }
-      rail.rotation.x = -0.23;
-    }
+    const card = surface(
+      anchor,
+      createLabel(item),
+      0,
+      0.93,
+      0.073,
+      0.62,
+      0.211,
+    );
+    card.userData.index = i;
+    cards.push(card);
     const display = {
       group: mount,
       plane: face,
       width: 0,
       height: 0,
       pin: v(),
-      railWidth: item.image ? railWidth : 0,
     };
     displayed.push(display);
     function size(aspect: number) {
@@ -1049,15 +1004,22 @@ export function mountTopicRoom(
       display.height = h + margin * 2 + 0.108;
       face.scale.set(w, h, 1);
       mat.scale.set(w + margin * 2, h + margin * 2, 1);
-      outer.scale.set(display.width, display.height, 0.27);
+      outer.scale.set(display.width, display.height, 0.1);
       lip.scale.set(display.width - 0.046, display.height - 0.046, 0.021);
       display.pin.set(w * 0.34, -h * 0.34, 0.14);
-      if (item.image)
-        rail.position.set(
-          0,
-          mount.position.y - display.height * 0.5 - 0.07 - railHeight * 0.5,
-          0.315,
+      // Put small cards beside portraits and beneath broad prints.
+      const wallWidth = wallSegments.find(
+        (segment) => segment.station === i,
+      )!.width;
+      if (display.width + 0.88 < wallWidth) {
+        card.position.set(display.width * 0.5 + 0.385, 1.25, 0.055);
+      } else {
+        card.position.set(
+          Math.max(0, display.width * 0.5 - 0.34),
+          mount.position.y - display.height * 0.5 - 0.165,
+          0.108,
         );
+      }
     }
     size(item.image ? 1.46 : 1280 / 965);
     if (item.image) {
@@ -1187,14 +1149,10 @@ export function mountTopicRoom(
     const item = displayed[index - 1];
     const distance = Math.min(
       8.82,
-      Math.max(
-        item.railWidth ? 3.9 : 3.26,
-        (Math.max(item.width, item.railWidth) * 0.51 + 0.22) /
-          (camera.aspect * halfTan),
-      ),
+      Math.max(3.26, (item.width * 0.51 + 0.22) / (camera.aspect * halfTan)),
     );
     eye.set(0, 1.65, distance);
-    aim.set(0, item.railWidth ? 1.7 : 1.96, 0.05);
+    aim.set(0, 1.91, 0.05);
     anchors[index - 1].localToWorld(eye);
     anchors[index - 1].localToWorld(aim);
   }

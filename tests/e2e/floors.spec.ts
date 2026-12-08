@@ -120,7 +120,10 @@ test("phone visitors can read the complete hall and room plaques without losing 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#marikana");
   const hall = page.locator(".main-hall");
-  await hall
+  await expect(page.locator(".nearby-plaque")).toHaveCount(0);
+  await hall.getByRole("button", { name: "Floor plan", exact: true }).click();
+  await page
+    .getByRole("dialog")
     .getByRole("button", { name: "Read plaque for Marikana", exact: true })
     .click();
   const label = page.locator("dialog[open]");
@@ -139,7 +142,7 @@ test("phone visitors can read the complete hall and room plaques without losing 
   await room.getByRole("button", { name: "Next work", exact: true }).click();
   await room
     .getByRole("button", {
-      name: "Read plaque for The commission frame",
+      name: "Read wall label",
       exact: true,
     })
     .click();
