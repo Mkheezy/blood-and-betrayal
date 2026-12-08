@@ -1,4 +1,4 @@
-import { PhotoPlanes, type ProjectedWork } from "./PhotoPlanes";
+import { PhotoPlanes, SpatialTarget, type ProjectedWork } from "./PhotoPlanes";
 import type { CSSProperties } from "react";
 import captured from "@/lib/tour-viewpoints.json";
 import type { TourWork } from "@/lib/tour";
@@ -6,6 +6,8 @@ import type { TourWork } from "@/lib/tour";
 type Viewpoint = {
   size: [number, number];
   pin: [number, number];
+  plaques?: ProjectedWork[];
+  lift?: [number, number][][];
   hotspots: { index: number; polygon: [number, number][] }[];
 };
 const views = captured as unknown as Record<string, Viewpoint>;
@@ -16,12 +18,16 @@ export function TourViewpoint({
   works,
   interactive,
   inspect,
+  onLift,
+  onPlaque,
 }: {
   id: string;
   index: number;
   works: TourWork[];
   interactive: boolean;
   inspect: (index: number) => void;
+  onLift: () => void;
+  onPlaque: (index: number) => void;
 }) {
   const view = views[id],
     small = views[id + "-small"];
@@ -60,6 +66,24 @@ export function TourViewpoint({
               key={device as string}
               className={"static-geometry static-" + device}
             >
+              {v?.lift?.map((poly, i) => (
+                <SpatialTarget
+                  key={i}
+                  polygon={poly}
+                  label="Open the lift controls"
+                  onSelect={onLift}
+                />
+              ))}
+              {v?.plaques?.map((spot) => (
+                <SpatialTarget
+                  key={"plaque-" + spot.index}
+                  polygon={spot.polygon}
+                  label={
+                    "Enlarge the wall plaque for " + works[spot.index].title
+                  }
+                  onSelect={() => onPlaque(spot.index)}
+                />
+              ))}
               <PhotoPlanes
                 hotspots={shapes as ProjectedWork[]}
                 items={works}

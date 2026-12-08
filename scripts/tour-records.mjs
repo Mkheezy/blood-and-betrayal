@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
-import { records } from "../lib/catalog.js";
-import { galleryClaims } from "./exhibition-records.mjs";
+import { photos, records } from "../lib/catalog.js";
+import { galleryClaims, holdings } from "./exhibition-records.mjs";
 
 const lib = new URL("../lib/", import.meta.url);
 const assets = new URL("../public/", import.meta.url);
@@ -128,6 +128,22 @@ export const tourCases = [];
 
 const knownPublicationDates = new Map([
   [
+    "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia",
+    "2015-08-25",
+  ],
+  [
+    "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial",
+    "2015-11-12",
+  ],
+  [
+    "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+    "2021-03-10",
+  ],
+  [
+    "https://www.timeslive.co.za/news/south-africa/2025-03-10-mediation-process-with-cops-in-ntumba-case-to-start-in-april/",
+    "2025-03-10",
+  ],
+  [
     "https://www.sanews.gov.za/south-africa/tembisa-hospital-freezing-order-granted-against-officials",
     "2026-09-28",
   ],
@@ -172,7 +188,11 @@ function cite({ title, url, publicationDate }) {
 
 async function addPhoto(work, photoId, photo, registerSource = cite) {
   const terms = photo.terms || work.terms || work.photoSource;
-  const bytes = await readFile(new URL(work.image.slice(1), assets));
+  const sha256 =
+    photo.sha256 ??
+    createHash("sha256")
+      .update(await readFile(new URL(work.image.slice(1), assets)))
+      .digest("hex");
   tourPhotos.push({
     id: photoId,
     caseId: work.id,
@@ -186,7 +206,7 @@ async function addPhoto(work, photoId, photo, registerSource = cite) {
     license: work.license,
     source: work.photoSource,
     terms,
-    sha256: createHash("sha256").update(bytes).digest("hex"),
+    sha256,
     usage: "Full-frame photograph on the museum wall and in the reading panel",
     consent:
       "Editorial documentary photograph. See the publisher’s credit and permissions.",
@@ -415,5 +435,206 @@ for (const { caseId, plates } of roomEditions) {
         citationScope: "Room label",
       },
     );
+  }
+}
+
+// A comparison can rehang an existing archival print. Its wall label and its
+// contextual reading have individual citations even when the file is reused.
+const catalogueFiles = await Promise.all(
+  Object.values(photos).map(async (photo) => {
+    const file = "/media/" + photo.id + ".webp";
+    const bytes = await readFile(new URL(file.slice(1), assets));
+    return {
+      ...photo,
+      file,
+      sha256: createHash("sha256").update(bytes).digest("hex"),
+    };
+  }),
+);
+const cataloguePhotos = [
+  ...catalogueFiles,
+  ...holdings.map((p) => ({ ...p, file: "/collection/" + p.id + ".jpg" })),
+  ...tourPhotos,
+];
+const photosByPath = new Map(cataloguePhotos.map((p) => [p.file, p]));
+const photosByHash = new Map(
+  cataloguePhotos.filter((p) => p.sha256).map((p) => [p.sha256, p]),
+);
+export const floorPhotoUses = [];
+const floorDirectory = new URL("floors/", lib);
+const floorEntries = await readdir(floorDirectory).catch((error) => {
+  if (error.code === "ENOENT") return [];
+  throw error;
+});
+const floorFiles = floorEntries.filter((name) => name.endsWith(".json")).sort();
+const floorContexts = {
+  "mido-macia": {
+    institution: "South African Police Service",
+    administration: "Zuma administration",
+    category: "Death in police custody",
+    primaryUrl:
+      "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia",
+  },
+  "mthokozisi-ntumba": {
+    institution: "South African Police Service",
+    administration: "Ramaphosa administration",
+    category: "Policing of a student protest",
+    primaryUrl:
+      "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+  },
+};
+
+for (const filename of floorFiles) {
+  const floorId = filename.slice(0, -5);
+  const rooms = JSON.parse(
+    await readFile(new URL(filename, floorDirectory), "utf8"),
+  );
+  for (const room of rooms) {
+    let firstImage = null;
+    const bibliography = new Map();
+    for (const station of room.stations) {
+      const id = "floor:" + floorId + ":" + room.id + ":" + station.id;
+      if (usedIds.has(id)) throw Error("Duplicate floor station: " + id);
+      usedIds.add(id);
+      const citations = new Map();
+      for (const reference of station.sources) {
+        const item = roomSource(reference);
+        citations.set(item.id, item);
+        bibliography.set(item.id, item);
+      }
+      if (!station.body || !citations.size)
+        throw Error("Missing sourced reading: " + id);
+      let mediaId;
+      if (station.image) {
+        const sha256 = createHash("sha256")
+          .update(await readFile(new URL(station.image.slice(1), assets)))
+          .digest("hex");
+        const existing =
+          photosByPath.get(station.image) ?? photosByHash.get(sha256);
+        if (existing?.sha256 && existing.sha256 !== sha256)
+          throw Error("Archived photo content changed: " + station.image);
+        const license = station.license ?? existing?.license;
+        const photoSource = station.photoSource ?? existing?.source;
+        const terms = station.terms ?? existing?.terms ?? photoSource;
+        const credit = station.credit ?? existing?.credit;
+        const caption = station.caption ?? existing?.caption;
+        if (!license || !photoSource || !credit || !caption)
+          throw Error("Incomplete floor photo rights: " + id);
+        const source = roomSource(
+          station.sources.find((ref) => ref.url === photoSource) ?? {
+            title: credit + " · " + station.title,
+            url: photoSource,
+          },
+        );
+        roomSource({ title: license, url: terms });
+        const dateLabel =
+          station.date ?? existing?.dateLabel ?? existing?.date ?? null;
+        const published = /^Published (.+)$/i.exec(dateLabel ?? "")?.[1];
+        const captureDate =
+          published || /uncertain|unknown|undated/i.test(dateLabel ?? "")
+            ? null
+            : dateLabel;
+        const publicationDate = published
+          ? new Date(published + " 00:00:00 GMT").toISOString().slice(0, 10)
+          : (source.publication_date ?? null);
+        mediaId = existing?.id ?? id;
+        const use = {
+          id,
+          floorId,
+          pairedCaseId: room.pairedRoom,
+          caseId: room.id,
+          stationId: station.id,
+          title: station.title,
+          mediaId,
+          file: station.image,
+          sha256,
+          caption,
+          credit,
+          license,
+          source: photoSource,
+          sourceId: source.id,
+          terms,
+          date: captureDate,
+          dateLabel,
+          publicationDate,
+        };
+        if (!existing) {
+          await addPhoto(
+            {
+              ...station,
+              id: room.id,
+              credit,
+              license,
+              photoSource,
+              caption,
+              terms,
+            },
+            mediaId,
+            {
+              sha256,
+              date: captureDate,
+              dateLabel,
+              publicationDate,
+              sourceId: source.id,
+            },
+            roomSource,
+          );
+          const photo = tourPhotos.at(-1);
+          photosByPath.set(photo.file, photo);
+          photosByHash.set(sha256, photo);
+        }
+        firstImage ??= mediaId;
+        floorPhotoUses.push(use);
+        tourClaims.push({
+          id: id + ":caption",
+          case_id: room.id,
+          floor_id: floorId,
+          station_id: station.id,
+          station_title: station.title,
+          paired_case_id: room.pairedRoom,
+          media_id: mediaId,
+          text: caption,
+          event_date: captureDate,
+          citations: [source],
+          citationScope: "Photograph and caption",
+        });
+      }
+      tourClaims.push({
+        id: id + ":reading",
+        case_id: room.id,
+        floor_id: floorId,
+        station_id: station.id,
+        station_title: station.title,
+        paired_case_id: room.pairedRoom,
+        ...(mediaId ? { media_id: mediaId } : {}),
+        text: station.body,
+        event_date: station.passageDate ?? null,
+        citations: [...citations.values()],
+        citationScope: "Floor station",
+      });
+    }
+    if (!caseIds.has(room.id)) {
+      const context = floorContexts[room.id] ?? room;
+      const { primaryUrl } = context;
+      const primary = primaryUrl
+        ? [...bibliography.values()].find((ref) => ref.url === primaryUrl)
+        : bibliography.values().next().value;
+      if (!primary) throw Error("Missing case source for " + room.id);
+      tourCases.push({
+        id: room.id,
+        title: room.title,
+        date: room.date,
+        era: Number(room.year) >= 1994 ? "Democratic" : "Apartheid",
+        category: context.category ?? "Documentary exhibition",
+        institution: context.institution ?? "See case sources",
+        administration: context.administration ?? "See case sources",
+        body: room.stations.map((station) => station.body).join("\n\n"),
+        url: primary.url,
+        source: primary.title,
+        sourceId: primary.id,
+        photo: firstImage,
+      });
+      caseIds.add(room.id);
+    }
   }
 }

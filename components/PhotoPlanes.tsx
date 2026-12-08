@@ -1,4 +1,5 @@
 export type ProjectedWork = { index: number; polygon: [number, number][] };
+
 export function PhotoPlanes({
   hotspots,
   items,
@@ -10,6 +11,7 @@ export function PhotoPlanes({
   onSelect: (i: number) => void;
   verb: "Enter" | "Read";
 }) {
+  // Foreground works are painted last so they receive the pointer at an overlap.
   return (
     <>
       {hotspots
@@ -18,44 +20,64 @@ export function PhotoPlanes({
         .map(({ index, polygon }) => {
           const item = items[index];
           if (!item) return null;
-          const xs = polygon.map(([x]) => x),
-            ys = polygon.map(([, y]) => y);
-          const left = Math.min(...xs),
-            top = Math.min(...ys),
-            width = Math.max(...xs) - left,
-            height = Math.max(...ys) - top;
-          if (width <= 0 || height <= 0) return null;
-          const clipped =
-            "polygon(" +
-            polygon
-              .map(
-                ([x, y]) =>
-                  ((x - left) * 100) / width +
-                  "% " +
-                  ((y - top) * 100) / height +
-                  "%",
-              )
-              .join(",") +
-            ")";
           return (
-            <button
+            <SpatialTarget
               key={index}
-              type="button"
-              className="static-work"
-              aria-label={
+              polygon={polygon}
+              label={
                 verb + " " + item.title + (verb === "Enter" ? " room" : "")
               }
-              style={{
-                left: left * 100 + "%",
-                top: top * 100 + "%",
-                width: width * 100 + "%",
-                height: height * 100 + "%",
-                clipPath: clipped,
-              }}
-              onClick={() => onSelect(index)}
+              onSelect={() => onSelect(index)}
             />
           );
         })}
     </>
+  );
+}
+
+export function SpatialTarget({
+  polygon,
+  label,
+  onSelect,
+}: {
+  polygon: [number, number][];
+  label: string;
+  onSelect: () => void;
+}) {
+  if (polygon.length < 3) return null;
+  const xs = polygon.map((p) => p[0]),
+    ys = polygon.map((p) => p[1]);
+  const left = Math.min(...xs),
+    top = Math.min(...ys);
+  const width = Math.max(...xs) - left,
+    height = Math.max(...ys) - top;
+  if (!width || !height) return null;
+  const clipPath =
+    "polygon(" +
+    polygon
+      .map(
+        ([x, y]) =>
+          ((x - left) * 100) / width + "% " + ((y - top) * 100) / height + "%",
+      )
+      .join(",") +
+    ")";
+  return (
+    <span
+      className="projected-target"
+      style={{
+        left: left * 100 + "%",
+        top: top * 100 + "%",
+        width: width * 100 + "%",
+        height: height * 100 + "%",
+      }}
+    >
+      <button
+        type="button"
+        className="static-work"
+        aria-label={label}
+        onClick={onSelect}
+        style={{ clipPath }}
+      />
+    </span>
   );
 }

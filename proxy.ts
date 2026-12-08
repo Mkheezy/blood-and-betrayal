@@ -16,7 +16,10 @@ const oldStops: Record<string, string> = {
   "tatane-briefing": "andries-tatane",
   "fees-must-fall": "fees-must-fall",
   "thembisa-hospital": "thembisa-hospital",
-  sharpeville: "marikana",
+  sharpeville: "sharpeville",
+  biko: "biko",
+  "mido-macia": "mido-macia",
+  "mthokozisi-ntumba": "mthokozisi-ntumba",
   soweto: "fees-must-fall",
 };
 export function proxy(req: NextRequest) {

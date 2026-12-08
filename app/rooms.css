@@ -240,3 +240,285 @@
     animation: none;
   }
 }
+
+.tour-header nav .nav-lift {
+  border: 1px solid #827561;
+  color: #eddfbd;
+  padding: 0 12px;
+}
+.nearby-plaque {
+  position: absolute;
+  z-index: 4;
+  bottom: clamp(12px, 2.5vw, 32px);
+  left: clamp(12px, 3vw, 44px);
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  max-width: min(65vw, 440px);
+  border: 1px solid #d5c3a3;
+  border-left: 4px solid #927342;
+  padding: 10px 16px;
+  text-align: left;
+  background: #e6dcc9;
+  color: #211c15 !important;
+  box-shadow: 2px 4px 10px #16120f59;
+}
+.nearby-plaque > span {
+  min-width: 0;
+}
+.nearby-plaque small,
+.lift-destination small {
+  display: block;
+  font:
+    10px/1.3 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.nearby-plaque strong {
+  display: block;
+  margin-top: 3px;
+  font:
+    clamp(15px, 1.3vw, 21px) / 1.15 Georgia,
+    serif;
+}
+.nearby-plaque:hover {
+  background: #f4ebdc;
+}
+.lift-directory {
+  padding: clamp(20px, 4vw, 48px);
+  color: #eee6d8;
+}
+.lift-directory h2 {
+  font:
+    clamp(30px, 4vw, 57px) / 1.05 Georgia,
+    serif;
+  margin: 0 0 24px;
+}
+.lift-directory ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #716354;
+}
+.lift-directory li {
+  border-bottom: 1px solid #61584a;
+}
+.lift-directory li button {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: 50px 1fr 20px;
+  align-items: center;
+  gap: 16px;
+  color: #eee3cc;
+}
+.lift-key {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: #e6d3a9;
+  background: #302d25;
+  border: 2px outset #ad9b75;
+  border-radius: 50%;
+  font:
+    23px/1 Georgia,
+    serif;
+}
+.lift-directory [aria-current] .lift-key {
+  background: #dfcc9d;
+  color: #27231b;
+  box-shadow:
+    0 0 0 3px #211d18,
+    0 0 0 4px #aa9b72;
+}
+.lift-destination {
+  display: grid;
+  gap: 4px;
+}
+.lift-destination small {
+  color: #cab899;
+}
+.lift-destination strong {
+  font:
+    clamp(19px, 2.5vw, 29px) / 1.12 Georgia,
+    serif;
+}
+.lift-destination > span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #d1c8b8;
+}
+.room-directions {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+.room-directions button,
+.change-level {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #93826a;
+  background: #28261f;
+  color: #f0e5d5;
+  padding: 11px 15px;
+  font:
+    500 14px/1.4 Inter,
+    sans-serif;
+}
+.change-level {
+  margin-top: 16px;
+}
+.reader-print figcaption {
+  font:
+    16px/1.55 Georgia,
+    serif;
+}
+.reader-print figcaption small {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.lift-arrival {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  animation: lift-done 0.66s forwards;
+  visibility: hidden;
+}
+.lift-arrival span {
+  width: 50%;
+  height: 100%;
+  background: #302d27 url(/museum/concrete.webp) center/620px;
+  background-blend-mode: multiply;
+  border-inline: 1px solid #9d8662;
+  animation: lift-left 0.6s cubic-bezier(0.55, 0.12, 0.18, 1) forwards;
+}
+.lift-arrival span + span {
+  animation-name: lift-right;
+}
+@keyframes lift-left {
+  to {
+    transform: translateX(-101%);
+  }
+}
+@keyframes lift-right {
+  to {
+    transform: translateX(101%);
+  }
+}
+@keyframes lift-done {
+  0%,
+  98% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+.tour-without-js nav a {
+  display: block;
+  padding: 4px 0;
+}
+@media (max-width: 650px) {
+  .tour-header nav .nav-lift {
+    padding: 0 7px;
+    gap: 3px;
+  }
+  .tour-header nav {
+    gap: 5px;
+  }
+  .nearby-plaque {
+    bottom: 12px;
+    left: 12px;
+    max-width: 68%;
+    gap: 8px;
+    padding: 7px 9px;
+  }
+  .nearby-plaque strong {
+    font-size: 15px;
+  }
+  .lift-directory li button {
+    grid-template-columns: 41px 1fr 16px;
+    gap: 12px;
+  }
+  .lift-key {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+}
+@media (max-width: 390px) {
+  .tour-header nav .nav-lift span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift-arrival {
+    display: none;
+  }
+}
+.tour-track .door-stop {
+  color: #d3bd98;
+}
+.tour-track .door-stop svg {
+  position: relative;
+  background: #1b1c17;
+}
+.photo-pin[hidden] {
+  display: none;
+}
+.comparison-intro {
+  position: absolute;
+  bottom: clamp(12px, 3vw, 38px);
+  left: clamp(12px, 3vw, 46px);
+  max-width: min(87%, 465px);
+  padding: 14px 18px 12px;
+  border-left: 2px solid #c7b18b;
+  background: #191915ed;
+  color: #f1e8d8;
+  pointer-events: none;
+}
+.comparison-intro p {
+  margin: 0;
+  font:
+    clamp(16px, 1.65vw, 25px) / 1.22 Georgia,
+    serif;
+}
+.comparison-intro span {
+  display: block;
+  color: #d0bea1;
+  font:
+    10px/1.4 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  margin-top: 7px;
+}
+
+.projected-target {
+  position: absolute;
+  container: projected-target / size;
+  pointer-events: none;
+}
+.projected-target > .static-work {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 24px);
+  height: max(100%, 24px);
+  transform: translate(-50%, -50%);
+}
+/* At distant viewpoints the visitor can approach a work or use the directory.
+   Keep tiny, overlapping, edge-on signs out of the pointer and focus order. */
+@container projected-target (max-width: 11px) or (max-height: 9px) {
+  .static-work {
+    display: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { museumFloors, museumRooms } from "../lib/museum-floors";
 import { tourWorks } from "../lib/tour";
 import { topicRooms } from "../lib/topic-rooms";
 import roomViewpoints from "../lib/room-viewpoints.json";
@@ -50,12 +51,74 @@ describe("edition integrity", () => {
     expect(tourWorks[0].image).toBe("/tour/marikana.png");
     expect(tourWorks[0].comparison?.title).toContain("Sharpeville");
   });
+  it("links the two upper floor pairs to their own hall cameras and complete sourced exhibits", () => {
+    expect(museumFloors.map((floor) => floor.number)).toEqual([1, 2, 3]);
+    expect(museumFloors[0].works.map((work) => work.id)).toEqual(
+      tourWorks.map((work) => work.id),
+    );
+    expect(museumFloors[0].rooms.map((room) => room.id)).toEqual(
+      topicRooms.map((room) => room.id),
+    );
+    expect(museumFloors[1].works.map((work) => work.id)).toEqual([
+      "biko",
+      "mido-macia",
+    ]);
+    expect(museumFloors[2].works.map((work) => work.id)).toEqual([
+      "sharpeville",
+      "mthokozisi-ntumba",
+    ]);
+    const allIds = museumRooms.map((room) => room.id);
+    expect(new Set(allIds).size).toBe(12);
+    for (const floor of museumFloors) {
+      expect(floor.rooms.map((room) => room.id)).toEqual(
+        floor.works.map((work) => work.id),
+      );
+      const entrance =
+        floor.number === 1 ? "entrance" : "floor-" + floor.number;
+      for (const suffix of ["", "-small"]) {
+        for (const [i, id] of [
+          entrance,
+          ...floor.works.map((work) => work.id),
+        ].entries()) {
+          const key = id + suffix;
+          const view = (
+            viewpoints as Record<
+              string,
+              {
+                size: number[];
+                hotspots: { index: number }[];
+                lift?: number[][][];
+                plaques?: { index: number }[];
+              }
+            >
+          )[key];
+          expect(view?.size.length, key).toBe(2);
+          if (i) {
+            expect(
+              view.plaques?.some((hit) => hit.index === i - 1),
+              key + " active plaque",
+            ).toBe(true);
+            expect(
+              view.hotspots.some((hit) => hit.index === i - 1),
+              key,
+            ).toBe(true);
+          } else
+            expect(
+              view.lift?.some((polygon) => polygon.length >= 3),
+              key,
+            ).toBe(true);
+          const image = readFileSync("public/tour/views/" + key + ".webp");
+          expect(image.toString("ascii", 8, 12), key).toBe("WEBP");
+        }
+      }
+    }
+  });
   it("gives every room distinct photographic works and an individually sourced story for each station", () => {
     expect(topicRooms.map((room) => room.id)).toEqual(
       tourWorks.map((work) => work.id),
     );
     const stories = new Set<string>();
-    for (const room of topicRooms) {
+    for (const room of museumRooms) {
       const ids = room.stations.map((station) => station.id);
       expect(new Set(ids).size, room.id).toBe(ids.length);
       expect(ids).not.toContain("overview");
@@ -80,12 +143,14 @@ describe("edition integrity", () => {
         expect(file.byteLength).toBeGreaterThan(1000);
         photos.add(createHash("sha256").update(file).digest("hex"));
       }
-      expect(photos.size, room.id).toBeGreaterThanOrEqual(3);
+      expect(photos.size, room.id).toBeGreaterThanOrEqual(
+        topicRooms.some((r) => r.id === room.id) ? 3 : 2,
+      );
     }
   });
   it("ships separate desktop and phone overview cameras for every room", () => {
     const images = new Set<string>();
-    for (const room of topicRooms) {
+    for (const room of museumRooms) {
       for (const suffix of ["", "-small"]) {
         const view = (
           roomViewpoints as Record<
@@ -93,12 +158,14 @@ describe("edition integrity", () => {
             {
               size: number[];
               hotspots: { index: number; polygon: number[][] }[];
+              plaques?: { index: number; polygon: number[][] }[];
             }
           >
         )[room.id + suffix];
         expect(view?.size.length).toBe(2);
         expect(view.hotspots.some((spot) => spot.index === 0)).toBe(true);
-        for (const spot of view.hotspots) {
+        expect(view.plaques?.length, room.id + suffix).toBeGreaterThan(0);
+        for (const spot of [...view.hotspots, ...(view.plaques || [])]) {
           expect(room.stations[spot.index]).toBeDefined();
           expect(spot.polygon.length).toBeGreaterThanOrEqual(3);
           for (const [x, y] of spot.polygon) {
@@ -117,7 +184,31 @@ describe("edition integrity", () => {
         images.add(createHash("sha256").update(file).digest("hex"));
       }
     }
-    expect(images.size).toBe(topicRooms.length * 2);
+    expect(images.size).toBe(museumRooms.length * 2);
+  });
+  it("provides a photographic doorway camera and a selectable exit for every room and phone", () => {
+    const views = roomViewpoints as unknown as Record<
+      string,
+      { size: number[]; door: { polygon: number[][] } | null }
+    >;
+    for (const { id } of museumRooms) {
+      for (const suffix of ["", "-small"]) {
+        const key = id + "-exit" + suffix;
+        const view = views[key];
+        expect(view?.size, key).toEqual(views[id + suffix].size);
+        const polygon = view.door?.polygon;
+        expect(polygon?.length, key).toBeGreaterThanOrEqual(3);
+        for (const [x, y] of polygon!) {
+          expect(x, key).toBeGreaterThanOrEqual(0);
+          expect(x, key).toBeLessThanOrEqual(1);
+          expect(y, key).toBeGreaterThanOrEqual(0);
+          expect(y, key).toBeLessThanOrEqual(1);
+        }
+        const camera = readFileSync("public/rooms/views/" + key + ".webp");
+        expect(camera.toString("ascii", 8, 12), key).toBe("WEBP");
+        expect(camera.byteLength).toBeGreaterThan(1000);
+      }
+    }
   });
   it("links every person and attributed case claim", () => {
     for (const p of people) expect(caseById(p.caseId)).toBeDefined();

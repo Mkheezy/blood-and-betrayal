@@ -1,0 +1,262 @@
+[
+  {
+    "id": "biko",
+    "title": "Steve Biko",
+    "location": "Ginsberg, Port Elizabeth and Pretoria",
+    "date": "12 September 1977",
+    "year": "1977",
+    "subtitle": "A writer and organiser in security police custody",
+    "accent": "#69503c",
+    "pairedRoom": "mido-macia",
+    "stations": [
+      {
+        "id": "ginsberg",
+        "title": "A home in Ginsberg",
+        "kind": "Photograph",
+        "body": "At 698 Ngxata Street in Ginsberg stands a house associated with Steve Biko. The township shaped his childhood. As a medical student, he helped found the South African Students’ Organisation. His writing on Black Consciousness asked Black South Africans to define themselves and to build institutions of their own. In 1973 the apartheid government banned him, restricting his movements and public work. He continued working on community programmes in the Eastern Cape.",
+        "sources": [
+          {
+            "title": "South African History Online · Stephen Bantu Biko",
+            "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+          },
+          {
+            "title": "Wikimedia Commons · Thuvack’s photograph of Biko’s house",
+            "url": "https://commons.wikimedia.org/wiki/File:Steve_Biko_House.jpg"
+          }
+        ],
+        "image": "/rooms/biko/ginsberg-house.jpg",
+        "caption": "Steve Biko’s house in Ginsberg, photographed on 1 November 2012.",
+        "credit": "Thuvack / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:Steve_Biko_House.jpg",
+        "date": "1 November 2012"
+      },
+      {
+        "id": "detention",
+        "title": "From Port Elizabeth to Pretoria",
+        "kind": "Custodial record",
+        "body": "On 18 August 1977 security police detained Biko and his travelling companion, Peter Jones. Biko suffered a severe head injury during interrogation in Port Elizabeth. His condition deteriorated in custody. Police drove him more than a thousand kilometres to Pretoria, where he died on 12 September. He was thirty. His family had to piece together what had happened from the accounts of the people who had detained, examined and transported him.",
+        "sources": [
+          {
+            "title": "South African History Online · Stephen Bantu Biko",
+            "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+          },
+          {
+            "title": "Daily Maverick · The Biko family’s application for a postponement, 9 September 2026",
+            "url": "https://www.dailymaverick.co.za/article/2026-09-09-biko-family-welcomes-indefinite-inquest-postponement-with-heavy-hearts/"
+          }
+        ]
+      },
+      {
+        "id": "inquest",
+        "title": "The first inquest",
+        "kind": "Photograph",
+        "body": "In December 1977 Pretoria magistrate Martinus Prins accepted the police account of a scuffle and attributed criminal responsibility to no one. Two decades later, former security police officers applied to the Truth and Reconciliation Commission for amnesty. One application failed in December 1998. In February 1999 the Commission announced that four more had failed. Its Amnesty Committee rejected their account of the injury and found that they had failed to make full disclosure.",
+        "sources": [
+          {
+            "title": "South African History Online · The December 1977 inquest finding",
+            "url": "https://www.sahistory.org.za/dated-event/due-insufficient-evidence-south-african-police-are-cleared-charges-regards-death-steve"
+          },
+          {
+            "title": "Truth and Reconciliation Commission · Amnesty decision on the death of Steve Biko, 16 February 1999",
+            "url": "https://www.justice.gov.za/trc/media/pr/1999/p990216a.htm"
+          },
+          {
+            "title": "Wikimedia Commons · Socrammm’s photograph of Biko’s grave",
+            "url": "https://commons.wikimedia.org/wiki/File:StevenBantuBiko%27sGrave.jpg"
+          }
+        ],
+        "image": "/collection/biko-grave.jpg",
+        "caption": "Steve Biko’s grave in the Eastern Cape, photographed on 1 March 2001.",
+        "credit": "Socrammm / Wikimedia Commons",
+        "license": "CC BY 3.0",
+        "terms": "https://creativecommons.org/licenses/by/3.0/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:StevenBantuBiko%27sGrave.jpg",
+        "date": "1 March 2001"
+      },
+      {
+        "id": "reopened",
+        "title": "The family returns to court",
+        "kind": "Public record",
+        "body": "In September 2026 the High Court in Gqeberha granted the Biko family an indefinite postponement of the reopened inquest. Their lawyers sought time to examine the historical records, including Afrikaans documents from 1977. Nkosinathi Biko, Steve’s son, spoke of the cost of further delay and of his concern that the family have a meaningful opportunity to participate.",
+        "sources": [
+          {
+            "title": "Daily Maverick · The Biko family’s application for a postponement, 9 September 2026",
+            "url": "https://www.dailymaverick.co.za/article/2026-09-09-biko-family-welcomes-indefinite-inquest-postponement-with-heavy-hearts/"
+          }
+        ]
+      },
+      {
+        "id": "comparison",
+        "title": "Two courts asking different questions",
+        "kind": "Historical comparison",
+        "body": "The 1977 inquest recorded a cause of death and considered whether anyone bore responsibility. The later amnesty hearings tested applicants’ disclosure and political purpose. In Mido Macia’s case, the Pretoria High Court heard a criminal prosecution following an independent police investigation. On 25 August 2015 it found eight officers guilty of murder. The different proceedings gave each family a different kind of public answer.",
+        "sources": [
+          {
+            "title": "South African History Online · The December 1977 inquest finding",
+            "url": "https://www.sahistory.org.za/dated-event/due-insufficient-evidence-south-african-police-are-cleared-charges-regards-death-steve"
+          },
+          {
+            "title": "Truth and Reconciliation Commission · Amnesty decision on the death of Steve Biko, 16 February 1999",
+            "url": "https://www.justice.gov.za/trc/media/pr/1999/p990216a.htm"
+          },
+          {
+            "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+            "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia"
+          },
+          {
+            "title": "SAnews · Judge Bert Bam’s finding, 22 September 2015",
+            "url": "https://www.sanews.gov.za/south-africa/mido-macia-trial-sentencing-resumes"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mido-macia",
+    "title": "Mido Macia",
+    "location": "Daveyton and Pretoria, Gauteng",
+    "date": "26 February 2013",
+    "year": "2013",
+    "subtitle": "A taxi driver, his family and the Daveyton case",
+    "accent": "#455b65",
+    "pairedRoom": "biko",
+    "stations": [
+      {
+        "id": "pretoria",
+        "title": "The court in Pretoria",
+        "kind": "Photograph",
+        "body": "Mido Macia was a 27-year-old Mozambican taxi driver in Daveyton. On 26 February 2013, South African Police Service officers confronted him over the way he had parked. He died in a holding cell that day. His family had depended on the money he earned. When eight former officers stood trial for his murder, it was the High Court sitting in Pretoria that had to decide what each could be held responsible for.",
+        "sources": [
+          {
+            "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+            "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia"
+          },
+          {
+            "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+            "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial"
+          },
+          {
+            "title": "SAnews · Daveyton witnesses and the recording of the arrest, 30 July 2013",
+            "url": "https://www.sanews.gov.za/south-africa/police-mido-macia-case-reapply-bail"
+          },
+          {
+            "title": "TimesLIVE · The Macia family’s civil settlement, 21 November 2018",
+            "url": "https://www.timeslive.co.za/news/south-africa/2018-11-21-police-killed-him-five-years-ago--now-mido-macias-family-gets-paid-out/"
+          },
+          {
+            "title": "Wikimedia Commons · The Palace of Justice in Pretoria",
+            "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG"
+          }
+        ],
+        "image": "/rooms/mido-macia/palace-of-justice.jpg",
+        "caption": "The Palace of Justice, a seat of the Gauteng High Court, on Church Square in Pretoria. This architectural photograph predates Macia’s case.",
+        "credit": "Cvanrooyen / Wikimedia Commons",
+        "license": "CC BY-SA 3.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+        "date": "27 April 2011"
+      },
+      {
+        "id": "video",
+        "title": "What the street recording showed",
+        "kind": "Witness record",
+        "body": "A bystander recorded officers handcuffing Macia to the back of a police vehicle and dragging him along the street. The video reached a wide audience. It followed only part of his last day. The post-mortem examination provided evidence of a severe beating, and the Independent Police Investigative Directorate investigated the death in custody. At trial, the judge found that the arrest itself had been unlawful.",
+        "sources": [
+          {
+            "title": "SAnews · Daveyton witnesses and the recording of the arrest, 30 July 2013",
+            "url": "https://www.sanews.gov.za/south-africa/police-mido-macia-case-reapply-bail"
+          },
+          {
+            "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+            "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial"
+          },
+          {
+            "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+            "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia"
+          }
+        ]
+      },
+      {
+        "id": "discipline",
+        "title": "What the police did internally",
+        "kind": "Photograph",
+        "body": "In July 2014 the police announced that an internal disciplinary hearing had resulted in eight dismissals. National Commissioner Riah Phiyega publicly addressed the officers’ conduct. A ninth officer was cleared in that process. The criminal case had still to be decided. In August 2015 Judge Bert Bam rejected the eight defendants’ accounts and found that the prosecution had proved murder beyond reasonable doubt. A ninth accused was acquitted.",
+        "sources": [
+          {
+            "title": "SAnews · The SAPS disciplinary hearing, 4 July 2014",
+            "url": "https://www.sanews.gov.za/south-africa/police-implicated-macias-death-fired"
+          },
+          {
+            "title": "SAnews · Judge Bert Bam’s finding, 22 September 2015",
+            "url": "https://www.sanews.gov.za/south-africa/mido-macia-trial-sentencing-resumes"
+          },
+          {
+            "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+            "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia"
+          },
+          {
+            "title": "GovernmentZA · National Commissioner General Riah Phiyega, 1 September 2013",
+            "url": "https://www.flickr.com/photos/governmentza/9653381010/"
+          }
+        ],
+        "image": "/rooms/mido-macia/riah-phiyega.jpg",
+        "caption": "National Commissioner Riah Phiyega at a briefing on her first year in office on 1 September 2013. She announced the disciplinary outcome the following year.",
+        "credit": "Government Communication and Information System / GovernmentZA",
+        "license": "CC BY-ND 2.0",
+        "terms": "https://creativecommons.org/licenses/by-nd/2.0/",
+        "photoSource": "https://www.flickr.com/photos/governmentza/9653381010/",
+        "date": "1 September 2013"
+      },
+      {
+        "id": "family",
+        "title": "A family’s claim",
+        "kind": "Family record",
+        "body": "On 11 November 2015 the court sentenced each of the eight men to fifteen years in prison. Macia’s parents, partner and son also had to live with the loss of his income. Their lawyer Jose Nascimento reported a civil settlement with the police minister in 2018. He said it would help support them. He said the agreement could never make up for the loss of a son, a partner and a father.",
+        "sources": [
+          {
+            "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+            "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial"
+          },
+          {
+            "title": "TimesLIVE · The Macia family’s civil settlement, 21 November 2018",
+            "url": "https://www.timeslive.co.za/news/south-africa/2018-11-21-police-killed-him-five-years-ago--now-mido-macias-family-gets-paid-out/"
+          }
+        ]
+      },
+      {
+        "id": "comparison",
+        "title": "A verdict and a refusal of amnesty",
+        "kind": "Historical comparison",
+        "body": "After Steve Biko died in 1977, an apartheid-era inquest assigned no criminal responsibility. The Truth and Reconciliation Commission later refused five former security officers amnesty. Macia’s family saw identifiable defendants sentenced by a criminal court in democratic South Africa. Alongside that verdict stand two separate decisions, the police service’s dismissals and the family’s civil settlement. Each answered a different question about what was owed after his death.",
+        "sources": [
+          {
+            "title": "South African History Online · The December 1977 inquest finding",
+            "url": "https://www.sahistory.org.za/dated-event/due-insufficient-evidence-south-african-police-are-cleared-charges-regards-death-steve"
+          },
+          {
+            "title": "Truth and Reconciliation Commission · Amnesty decision on the death of Steve Biko, 16 February 1999",
+            "url": "https://www.justice.gov.za/trc/media/pr/1999/p990216a.htm"
+          },
+          {
+            "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+            "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia"
+          },
+          {
+            "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+            "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial"
+          },
+          {
+            "title": "SAnews · The SAPS disciplinary hearing, 4 July 2014",
+            "url": "https://www.sanews.gov.za/south-africa/police-implicated-macias-death-fired"
+          },
+          {
+            "title": "TimesLIVE · The Macia family’s civil settlement, 21 November 2018",
+            "url": "https://www.timeslive.co.za/news/south-africa/2018-11-21-police-killed-him-five-years-ago--now-mido-macias-family-gets-paid-out/"
+          }
+        ]
+      }
+    ]
+  }
+]

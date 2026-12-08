@@ -2804,5 +2804,899 @@
       }
     ],
     "citationScope": "Room label"
+  },
+  {
+    "id": "floor:assembly:sharpeville:sharpeville-graves:caption",
+    "case_id": "sharpeville",
+    "floor_id": "assembly",
+    "station_id": "sharpeville-graves",
+    "station_title": "The graves at Phelindaba",
+    "paired_case_id": "mthokozisi-ntumba",
+    "media_id": "graves",
+    "text": "Graves of Sharpeville massacre victims at Phelindaba Cemetery, photographed in 2017.",
+    "event_date": "8 February 2017",
+    "citations": [
+      {
+        "id": "tour-source-2eebfb1a6f9a026a",
+        "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_Massacre_Graves,_Phelindaba_Cemetery,_Sharpeville,_Vereeniging,_South_Africa.jpg",
+        "title": "Andrew Hall · Sharpeville Massacre Graves, Phelindaba Cemetery",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:assembly:sharpeville:sharpeville-graves:reading",
+    "case_id": "sharpeville",
+    "floor_id": "assembly",
+    "station_id": "sharpeville-graves",
+    "station_title": "The graves at Phelindaba",
+    "paired_case_id": "mthokozisi-ntumba",
+    "media_id": "graves",
+    "text": "In 2017 Andrew Hall photographed this row of graves at Phelindaba Cemetery. The headstones commemorate people whom police killed at Sharpeville on 21 March 1960. Jacob Ramokoena was among the dead. His wife, Korisatsana Elizabeth Mabona, had spent part of that morning singing hymns with people at the police station. She was walking home when she heard the shots. Decades later she told the Truth and Reconciliation Commission how she had wondered where her husband was.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-2eebfb1a6f9a026a",
+        "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_Massacre_Graves,_Phelindaba_Cemetery,_Sharpeville,_Vereeniging,_South_Africa.jpg",
+        "title": "Andrew Hall · Sharpeville Massacre Graves, Phelindaba Cemetery",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-825ccdcea1daaeb0",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536",
+        "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+        "tier": 1,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:assembly:sharpeville:sharpeville-passes:reading",
+    "case_id": "sharpeville",
+    "floor_id": "assembly",
+    "station_id": "sharpeville-passes",
+    "station_title": "Arriving without a pass",
+    "paired_case_id": "mthokozisi-ntumba",
+    "text": "The Pan Africanist Congress asked Black South Africans to leave their passes at home and present themselves for arrest. The passes enabled the state to control where people could live and work. At Sharpeville, people gathered outside the police station. Mabona told the commission that she opposed the pass system and belonged to no political organisation. The commission also heard from residents whom organisers had prevented from going to work that morning.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "source-sharpeville",
+        "title": "South African History Online · The Sharpeville massacre, 21 March 1960",
+        "url": "https://www.sahistory.org.za/article/sharpeville-massacre-21-march-1960"
+      },
+      {
+        "id": "tour-source-825ccdcea1daaeb0",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536",
+        "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+        "tier": 1,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:assembly:sharpeville:sharpeville-findings:reading",
+    "case_id": "sharpeville",
+    "floor_id": "assembly",
+    "station_id": "sharpeville-findings",
+    "station_title": "What the commission found",
+    "paired_case_id": "mthokozisi-ntumba",
+    "text": "Police witnesses described officers firing spontaneously after stones were thrown. The Truth and Reconciliation Commission weighed that account against testimony from people in the crowd. It found that police deliberately opened fire on an unarmed, peaceful gathering, gave no order to disperse and kept firing as people fled. Sixty-nine people died. Many of the dead and wounded had been shot in the back.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-825ccdcea1daaeb0",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536",
+        "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-5202785ab2e1aa91",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540",
+        "title": "Truth and Reconciliation Commission · Findings on the Sharpeville massacre, printed page 537",
+        "tier": 1,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:assembly:sharpeville:sharpeville-amsterdam:caption",
+    "case_id": "sharpeville",
+    "floor_id": "assembly",
+    "station_id": "sharpeville-amsterdam",
+    "station_title": "Florence Gadebeku in Amsterdam",
+    "paired_case_id": "mthokozisi-ntumba",
+    "media_id": "floor:assembly:sharpeville:sharpeville-amsterdam",
+    "text": "Florence Gadebeku speaking at an anti-apartheid meeting in Amsterdam, the Netherlands.",
+    "event_date": "28 March 1960",
+    "citations": [
+      {
+        "id": "tour-source-5b00e282cd55bc8b",
+        "url": "https://commons.wikimedia.org/wiki/File:Protestvergadering_van_de_PvdA_in_Koopmansbeurs_te_Amsterdam_tegen_apartheidspol,_Bestanddeelnr_911-1271.jpg",
+        "title": "Wikimedia Commons · Nationaal Archief photograph and CC0 dedication",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:assembly:sharpeville:sharpeville-amsterdam:reading",
+    "case_id": "sharpeville",
+    "floor_id": "assembly",
+    "station_id": "sharpeville-amsterdam",
+    "station_title": "Florence Gadebeku in Amsterdam",
+    "paired_case_id": "mthokozisi-ntumba",
+    "media_id": "floor:assembly:sharpeville:sharpeville-amsterdam",
+    "text": "One week later Florence Gadebeku, from Liberia, stood at a lectern in Amsterdam to address a Dutch Labour Party meeting against apartheid. The microphones and rows of seats place the photograph in a public hall. It records how people far from the Vaal heard and discussed South African events. The shootings also brought apartheid before the United Nations Security Council.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-b88b5682f38dc294",
+        "url": "https://hdl.handle.net/10648/a9ab28de-d0b4-102d-bcf8-003048976d84",
+        "title": "Nationaal Archief · Florence Gadebeku addresses an anti-apartheid meeting, archival item 911-1271",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-5b00e282cd55bc8b",
+        "url": "https://commons.wikimedia.org/wiki/File:Protestvergadering_van_de_PvdA_in_Koopmansbeurs_te_Amsterdam_tegen_apartheidspol,_Bestanddeelnr_911-1271.jpg",
+        "title": "Wikimedia Commons · Nationaal Archief photograph and CC0 dedication",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-825ccdcea1daaeb0",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536",
+        "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+        "tier": 1,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:assembly:sharpeville:sharpeville-assembly:caption",
+    "case_id": "sharpeville",
+    "floor_id": "assembly",
+    "station_id": "sharpeville-assembly",
+    "station_title": "The right to gather",
+    "paired_case_id": "mthokozisi-ntumba",
+    "media_id": "floor:assembly:sharpeville:sharpeville-assembly",
+    "text": "President Cyril Ramaphosa arrives at Sharpeville for a wreath-laying ceremony honouring the victims.",
+    "event_date": "21 March 2019",
+    "citations": [
+      {
+        "id": "tour-source-8ef7a8841a1a0716",
+        "url": "https://www.flickr.com/photos/governmentza/33557758098/",
+        "title": "GovernmentZA · President arrives for the Sharpeville commemoration",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:assembly:sharpeville:sharpeville-assembly:reading",
+    "case_id": "sharpeville",
+    "floor_id": "assembly",
+    "station_id": "sharpeville-assembly",
+    "station_title": "The right to gather",
+    "paired_case_id": "mthokozisi-ntumba",
+    "media_id": "floor:assembly:sharpeville:sharpeville-assembly",
+    "text": "President Cyril Ramaphosa came to Sharpeville for Human Rights Day in 2019. Under the democratic Constitution, everyone has the right to assemble, demonstrate and picket peacefully and unarmed. The students who gathered in Braamfontein in 2021 were protesting over access to university. The man killed there, Mthokozisi Ntumba, had just visited his doctor. Mabona remembered singing at a police station with people who opposed the pass laws. Ntumba encountered the police response to a gathering he had never joined.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8ef7a8841a1a0716",
+        "url": "https://www.flickr.com/photos/governmentza/33557758098/",
+        "title": "GovernmentZA · President arrives for the Sharpeville commemoration",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-22b0f3a97e77a254",
+        "url": "https://www.gov.za/HumanRightsDay2019",
+        "title": "South African Government · Human Rights Day, 21 March 2019",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-825ccdcea1daaeb0",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536",
+        "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-79b7b6b6211a4920",
+        "url": "https://www.justice.gov.za/constitution/chp02.html",
+        "title": "Department of Justice · Bill of Rights, sections 11, 12 and 17",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-b0763419602fd9c7",
+        "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+        "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+        "tier": 2,
+        "publication_date": "2021-03-10"
+      },
+      {
+        "id": "tour-source-51f0e7acb5618f9e",
+        "url": "https://groundup.org.za/article/indiscriminate-unjustified-and-excessive-use-rubber-bullets-police-common/",
+        "title": "GroundUp · Ntumba’s death and police use of rubber bullets, 10 March 2022",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:assembly:mthokozisi-ntumba:ntumba-guard:caption",
+    "case_id": "mthokozisi-ntumba",
+    "floor_id": "assembly",
+    "station_id": "ntumba-guard",
+    "station_title": "A guard of honour in Braamfontein",
+    "paired_case_id": "sharpeville",
+    "media_id": "floor:assembly:mthokozisi-ntumba:ntumba-guard",
+    "text": "Students walk alongside the Gauteng Forensic Pathology Service vehicle after the shooting in Braamfontein.",
+    "event_date": "10 March 2021",
+    "citations": [
+      {
+        "id": "tour-source-b0763419602fd9c7",
+        "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+        "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+        "tier": 2,
+        "publication_date": "2021-03-10"
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:assembly:mthokozisi-ntumba:ntumba-guard:reading",
+    "case_id": "mthokozisi-ntumba",
+    "floor_id": "assembly",
+    "station_id": "ntumba-guard",
+    "station_title": "A guard of honour in Braamfontein",
+    "paired_case_id": "sharpeville",
+    "media_id": "floor:assembly:mthokozisi-ntumba:ntumba-guard",
+    "text": "Students lined the street, raised their fists and sang as a forensic services vehicle carried Mthokozisi Ntumba away. On 10 March 2021 he had gone to a medical clinic in Braamfontein. He was leaving the doctor’s rooms when police firing rubber bullets during a student protest shot him. Ntumba was a bystander. Dr Tebogo Sedibe, who had treated him inside, came out to attend to him on the pavement.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-b0763419602fd9c7",
+        "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+        "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+        "tier": 2,
+        "publication_date": "2021-03-10"
+      },
+      {
+        "id": "tour-source-51f0e7acb5618f9e",
+        "url": "https://groundup.org.za/article/indiscriminate-unjustified-and-excessive-use-rubber-bullets-police-common/",
+        "title": "GroundUp · Ntumba’s death and police use of rubber bullets, 10 March 2022",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:assembly:mthokozisi-ntumba:ntumba-registration:caption",
+    "case_id": "mthokozisi-ntumba",
+    "floor_id": "assembly",
+    "station_id": "ntumba-registration",
+    "station_title": "Who could register",
+    "paired_case_id": "sharpeville",
+    "media_id": "floor:assembly:mthokozisi-ntumba:ntumba-registration",
+    "text": "Students demanding access to registration gather in Parktown, Johannesburg, the day before Ntumba was killed.",
+    "event_date": "9 March 2021",
+    "citations": [
+      {
+        "id": "tour-source-c32c967c111573cd",
+        "url": "https://groundup.org.za/article/wits-students-protest-parktown-all-students-be-allowed-register-regardless-historic-debt/",
+        "title": "GroundUp · The demands for registration, 9 March 2021",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:assembly:mthokozisi-ntumba:ntumba-registration:reading",
+    "case_id": "mthokozisi-ntumba",
+    "floor_id": "assembly",
+    "station_id": "ntumba-registration",
+    "station_title": "Who could register",
+    "paired_case_id": "sharpeville",
+    "media_id": "floor:assembly:mthokozisi-ntumba:ntumba-registration",
+    "text": "The day before the shooting, Wits students took their demands to the streets. They wanted students who still owed fees from earlier years to be able to register. Some joined students at Central Johannesburg College in Parktown. This March 2021 campaign had its own timetable and demands. It took place more than four years after the 2016 protests during which Benjamin Phehla died in Soshanguve.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-c32c967c111573cd",
+        "url": "https://groundup.org.za/article/wits-students-protest-parktown-all-students-be-allowed-register-regardless-historic-debt/",
+        "title": "GroundUp · The demands for registration, 9 March 2021",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-451b03ea6c7a1f7a",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/",
+        "title": "Mail & Guardian · The death of Benjamin Phehla in Soshanguve, October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:assembly:mthokozisi-ntumba:ntumba-family:reading",
+    "case_id": "mthokozisi-ntumba",
+    "floor_id": "assembly",
+    "station_id": "ntumba-family",
+    "station_title": "From Bergville to Tshwane",
+    "paired_case_id": "sharpeville",
+    "text": "Ntumba grew up in Bergville in KwaZulu-Natal. A public bursary helped him enrol at the University of Johannesburg in 2007. His cousin Sthembiso Jwara remembered his determination to keep studying. By 35 he had earned a master’s degree and worked as a town planner for the City of Tshwane. His widow Thandi and their four young children lost the main wage earner in their household.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-e8c211012c999c97",
+        "url": "https://www.timeslive.co.za/news/south-africa/2021-03-12-how-do-you-answer-that-asks-cousin-about-explaining-mthokozisi-ntumbas-death-to-his-children/",
+        "title": "TimesLIVE · Ntumba’s cousin remembers his education and family, 12 March 2021",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-1255f3d562c45a53",
+        "url": "https://www.timeslive.co.za/news/south-africa/2025-03-10-mediation-process-with-cops-in-ntumba-case-to-start-in-april/",
+        "title": "TimesLIVE · The appeal decision and the family’s civil claim, 10 March 2025",
+        "tier": 2,
+        "publication_date": "2025-03-10"
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:assembly:mthokozisi-ntumba:ntumba-ruling:reading",
+    "case_id": "mthokozisi-ntumba",
+    "floor_id": "assembly",
+    "station_id": "ntumba-ruling",
+    "station_title": "The acquittals and the civil claim",
+    "paired_case_id": "sharpeville",
+    "text": "On 5 July 2022 the Johannesburg High Court acquitted four officers. Acting Judge Mawabo Malangeni found insufficient evidence linking the accused to the fatal shooting. Prosecutors applied for leave to appeal. The High Court refused leave in March 2024. A separate civil claim followed its own course. In March 2025 the family’s lawyer said mediation with the police had been scheduled for April.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-22afe2fb7f52ba4c",
+        "url": "https://www.citizen.co.za/news/south-africa/courts/police-officers-shooting-mthokozisi-ntumba-not-guilty-july-2022/",
+        "title": "The Citizen · The acquittal in the Johannesburg High Court, 5 July 2022",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-ab14e1dd592b7538",
+        "url": "https://www.news24.com/southafrica/news/mthokozisi-ntumba-killing-state-applies-for-leave-to-appeal-acquittal-of-four-police-officers-20221026",
+        "title": "News24 · Prosecution applies for leave to appeal, 26 October 2022",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-1255f3d562c45a53",
+        "url": "https://www.timeslive.co.za/news/south-africa/2025-03-10-mediation-process-with-cops-in-ntumba-case-to-start-in-april/",
+        "title": "TimesLIVE · The appeal decision and the family’s civil claim, 10 March 2025",
+        "tier": 2,
+        "publication_date": "2025-03-10"
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:assembly:mthokozisi-ntumba:ntumba-assembly:caption",
+    "case_id": "mthokozisi-ntumba",
+    "floor_id": "assembly",
+    "station_id": "ntumba-assembly",
+    "station_title": "Two gatherings, two legal questions",
+    "paired_case_id": "sharpeville",
+    "media_id": "floor:assembly:mthokozisi-ntumba:ntumba-assembly",
+    "text": "Wits student representative council president Mpendulo Mfeka addresses protesters outside Luthuli House in Johannesburg.",
+    "event_date": "11 March 2021",
+    "citations": [
+      {
+        "id": "tour-source-0d683979baf0f489",
+        "url": "https://groundup.org.za/article/npa-says-there-insufficient-evidence-prosecute-students-arrested-during-protests-braamfontein/",
+        "title": "GroundUp · Julia Evans reports on the march to Luthuli House, 11 March 2021",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:assembly:mthokozisi-ntumba:ntumba-assembly:reading",
+    "case_id": "mthokozisi-ntumba",
+    "floor_id": "assembly",
+    "station_id": "ntumba-assembly",
+    "station_title": "Two gatherings, two legal questions",
+    "paired_case_id": "sharpeville",
+    "media_id": "floor:assembly:mthokozisi-ntumba:ntumba-assembly",
+    "text": "On the day after Ntumba died, students marched to Luthuli House to demand an end to financial exclusion and oppose state violence. At Sharpeville in 1960, demonstrators had themselves faced live fire while challenging the pass laws. The Truth and Reconciliation Commission examined state responsibility for the massacre. The criminal court in Ntumba’s case had to decide whether the prosecution could link four particular officers to his death.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-0d683979baf0f489",
+        "url": "https://groundup.org.za/article/npa-says-there-insufficient-evidence-prosecute-students-arrested-during-protests-braamfontein/",
+        "title": "GroundUp · Julia Evans reports on the march to Luthuli House, 11 March 2021",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-5202785ab2e1aa91",
+        "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540",
+        "title": "Truth and Reconciliation Commission · Findings on the Sharpeville massacre, printed page 537",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-22afe2fb7f52ba4c",
+        "url": "https://www.citizen.co.za/news/south-africa/courts/police-officers-shooting-mthokozisi-ntumba-not-guilty-july-2022/",
+        "title": "The Citizen · The acquittal in the Johannesburg High Court, 5 July 2022",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-ab14e1dd592b7538",
+        "url": "https://www.news24.com/southafrica/news/mthokozisi-ntumba-killing-state-applies-for-leave-to-appeal-acquittal-of-four-police-officers-20221026",
+        "title": "News24 · Prosecution applies for leave to appeal, 26 October 2022",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:biko:ginsberg:caption",
+    "case_id": "biko",
+    "floor_id": "custody",
+    "station_id": "ginsberg",
+    "station_title": "A home in Ginsberg",
+    "paired_case_id": "mido-macia",
+    "media_id": "floor:custody:biko:ginsberg",
+    "text": "Steve Biko’s house in Ginsberg, photographed on 1 November 2012.",
+    "event_date": "1 November 2012",
+    "citations": [
+      {
+        "id": "tour-source-31edd3b49f48529f",
+        "url": "https://commons.wikimedia.org/wiki/File:Steve_Biko_House.jpg",
+        "title": "Wikimedia Commons · Thuvack’s photograph of Biko’s house",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:custody:biko:ginsberg:reading",
+    "case_id": "biko",
+    "floor_id": "custody",
+    "station_id": "ginsberg",
+    "station_title": "A home in Ginsberg",
+    "paired_case_id": "mido-macia",
+    "media_id": "floor:custody:biko:ginsberg",
+    "text": "At 698 Ngxata Street in Ginsberg stands a house associated with Steve Biko. The township shaped his childhood. As a medical student, he helped found the South African Students’ Organisation. His writing on Black Consciousness asked Black South Africans to define themselves and to build institutions of their own. In 1973 the apartheid government banned him, restricting his movements and public work. He continued working on community programmes in the Eastern Cape.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "source-biko",
+        "title": "South African History Online · Stephen Bantu Biko",
+        "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+      },
+      {
+        "id": "tour-source-31edd3b49f48529f",
+        "url": "https://commons.wikimedia.org/wiki/File:Steve_Biko_House.jpg",
+        "title": "Wikimedia Commons · Thuvack’s photograph of Biko’s house",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:biko:detention:reading",
+    "case_id": "biko",
+    "floor_id": "custody",
+    "station_id": "detention",
+    "station_title": "From Port Elizabeth to Pretoria",
+    "paired_case_id": "mido-macia",
+    "text": "On 18 August 1977 security police detained Biko and his travelling companion, Peter Jones. Biko suffered a severe head injury during interrogation in Port Elizabeth. His condition deteriorated in custody. Police drove him more than a thousand kilometres to Pretoria, where he died on 12 September. He was thirty. His family had to piece together what had happened from the accounts of the people who had detained, examined and transported him.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "source-biko",
+        "title": "South African History Online · Stephen Bantu Biko",
+        "url": "https://www.sahistory.org.za/people/stephen-bantu-biko"
+      },
+      {
+        "id": "tour-source-d2b4bdd55fd80912",
+        "url": "https://www.dailymaverick.co.za/article/2026-09-09-biko-family-welcomes-indefinite-inquest-postponement-with-heavy-hearts/",
+        "title": "Daily Maverick · The Biko family’s application for a postponement, 9 September 2026",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:biko:inquest:caption",
+    "case_id": "biko",
+    "floor_id": "custody",
+    "station_id": "inquest",
+    "station_title": "The first inquest",
+    "paired_case_id": "mido-macia",
+    "media_id": "biko-grave",
+    "text": "Steve Biko’s grave in the Eastern Cape, photographed on 1 March 2001.",
+    "event_date": "1 March 2001",
+    "citations": [
+      {
+        "id": "tour-source-3a856cf56e908640",
+        "url": "https://commons.wikimedia.org/wiki/File:StevenBantuBiko%27sGrave.jpg",
+        "title": "Wikimedia Commons · Socrammm’s photograph of Biko’s grave",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:custody:biko:inquest:reading",
+    "case_id": "biko",
+    "floor_id": "custody",
+    "station_id": "inquest",
+    "station_title": "The first inquest",
+    "paired_case_id": "mido-macia",
+    "media_id": "biko-grave",
+    "text": "In December 1977 Pretoria magistrate Martinus Prins accepted the police account of a scuffle and attributed criminal responsibility to no one. Two decades later, former security police officers applied to the Truth and Reconciliation Commission for amnesty. One application failed in December 1998. In February 1999 the Commission announced that four more had failed. Its Amnesty Committee rejected their account of the injury and found that they had failed to make full disclosure.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-b2a03096ade0d29d",
+        "url": "https://www.sahistory.org.za/dated-event/due-insufficient-evidence-south-african-police-are-cleared-charges-regards-death-steve",
+        "title": "South African History Online · The December 1977 inquest finding",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-1128248508e7e1c4",
+        "url": "https://www.justice.gov.za/trc/media/pr/1999/p990216a.htm",
+        "title": "Truth and Reconciliation Commission · Amnesty decision on the death of Steve Biko, 16 February 1999",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-3a856cf56e908640",
+        "url": "https://commons.wikimedia.org/wiki/File:StevenBantuBiko%27sGrave.jpg",
+        "title": "Wikimedia Commons · Socrammm’s photograph of Biko’s grave",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:biko:reopened:reading",
+    "case_id": "biko",
+    "floor_id": "custody",
+    "station_id": "reopened",
+    "station_title": "The family returns to court",
+    "paired_case_id": "mido-macia",
+    "text": "In September 2026 the High Court in Gqeberha granted the Biko family an indefinite postponement of the reopened inquest. Their lawyers sought time to examine the historical records, including Afrikaans documents from 1977. Nkosinathi Biko, Steve’s son, spoke of the cost of further delay and of his concern that the family have a meaningful opportunity to participate.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-d2b4bdd55fd80912",
+        "url": "https://www.dailymaverick.co.za/article/2026-09-09-biko-family-welcomes-indefinite-inquest-postponement-with-heavy-hearts/",
+        "title": "Daily Maverick · The Biko family’s application for a postponement, 9 September 2026",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:biko:comparison:reading",
+    "case_id": "biko",
+    "floor_id": "custody",
+    "station_id": "comparison",
+    "station_title": "Two courts asking different questions",
+    "paired_case_id": "mido-macia",
+    "text": "The 1977 inquest recorded a cause of death and considered whether anyone bore responsibility. The later amnesty hearings tested applicants’ disclosure and political purpose. In Mido Macia’s case, the Pretoria High Court heard a criminal prosecution following an independent police investigation. On 25 August 2015 it found eight officers guilty of murder. The different proceedings gave each family a different kind of public answer.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-b2a03096ade0d29d",
+        "url": "https://www.sahistory.org.za/dated-event/due-insufficient-evidence-south-african-police-are-cleared-charges-regards-death-steve",
+        "title": "South African History Online · The December 1977 inquest finding",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-1128248508e7e1c4",
+        "url": "https://www.justice.gov.za/trc/media/pr/1999/p990216a.htm",
+        "title": "Truth and Reconciliation Commission · Amnesty decision on the death of Steve Biko, 16 February 1999",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-6783d351afdc2613",
+        "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia",
+        "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+        "tier": 1,
+        "publication_date": "2015-08-25"
+      },
+      {
+        "id": "tour-source-ed6da336e32eae44",
+        "url": "https://www.sanews.gov.za/south-africa/mido-macia-trial-sentencing-resumes",
+        "title": "SAnews · Judge Bert Bam’s finding, 22 September 2015",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:mido-macia:pretoria:caption",
+    "case_id": "mido-macia",
+    "floor_id": "custody",
+    "station_id": "pretoria",
+    "station_title": "The court in Pretoria",
+    "paired_case_id": "biko",
+    "media_id": "floor:custody:mido-macia:pretoria",
+    "text": "The Palace of Justice, a seat of the Gauteng High Court, on Church Square in Pretoria. This architectural photograph predates Macia’s case.",
+    "event_date": "27 April 2011",
+    "citations": [
+      {
+        "id": "tour-source-0a6dd4d837e7e353",
+        "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+        "title": "Wikimedia Commons · The Palace of Justice in Pretoria",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:custody:mido-macia:pretoria:reading",
+    "case_id": "mido-macia",
+    "floor_id": "custody",
+    "station_id": "pretoria",
+    "station_title": "The court in Pretoria",
+    "paired_case_id": "biko",
+    "media_id": "floor:custody:mido-macia:pretoria",
+    "text": "Mido Macia was a 27-year-old Mozambican taxi driver in Daveyton. On 26 February 2013, South African Police Service officers confronted him over the way he had parked. He died in a holding cell that day. His family had depended on the money he earned. When eight former officers stood trial for his murder, it was the High Court sitting in Pretoria that had to decide what each could be held responsible for.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-6783d351afdc2613",
+        "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia",
+        "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+        "tier": 1,
+        "publication_date": "2015-08-25"
+      },
+      {
+        "id": "tour-source-a834d74c302d7b66",
+        "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial",
+        "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+        "tier": 2,
+        "publication_date": "2015-11-12"
+      },
+      {
+        "id": "tour-source-551692abc9a4c34d",
+        "url": "https://www.sanews.gov.za/south-africa/police-mido-macia-case-reapply-bail",
+        "title": "SAnews · Daveyton witnesses and the recording of the arrest, 30 July 2013",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-9ee276f2d5709ec3",
+        "url": "https://www.timeslive.co.za/news/south-africa/2018-11-21-police-killed-him-five-years-ago--now-mido-macias-family-gets-paid-out/",
+        "title": "TimesLIVE · The Macia family’s civil settlement, 21 November 2018",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-0a6dd4d837e7e353",
+        "url": "https://commons.wikimedia.org/wiki/File:Palace_of_Justice,_Church_Square,_pretoria.JPG",
+        "title": "Wikimedia Commons · The Palace of Justice in Pretoria",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:mido-macia:video:reading",
+    "case_id": "mido-macia",
+    "floor_id": "custody",
+    "station_id": "video",
+    "station_title": "What the street recording showed",
+    "paired_case_id": "biko",
+    "text": "A bystander recorded officers handcuffing Macia to the back of a police vehicle and dragging him along the street. The video reached a wide audience. It followed only part of his last day. The post-mortem examination provided evidence of a severe beating, and the Independent Police Investigative Directorate investigated the death in custody. At trial, the judge found that the arrest itself had been unlawful.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-551692abc9a4c34d",
+        "url": "https://www.sanews.gov.za/south-africa/police-mido-macia-case-reapply-bail",
+        "title": "SAnews · Daveyton witnesses and the recording of the arrest, 30 July 2013",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-a834d74c302d7b66",
+        "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial",
+        "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+        "tier": 2,
+        "publication_date": "2015-11-12"
+      },
+      {
+        "id": "tour-source-6783d351afdc2613",
+        "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia",
+        "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+        "tier": 1,
+        "publication_date": "2015-08-25"
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:mido-macia:discipline:caption",
+    "case_id": "mido-macia",
+    "floor_id": "custody",
+    "station_id": "discipline",
+    "station_title": "What the police did internally",
+    "paired_case_id": "biko",
+    "media_id": "floor:custody:mido-macia:discipline",
+    "text": "National Commissioner Riah Phiyega at a briefing on her first year in office on 1 September 2013. She announced the disciplinary outcome the following year.",
+    "event_date": "1 September 2013",
+    "citations": [
+      {
+        "id": "tour-source-0d4a0b5dd2495e44",
+        "url": "https://www.flickr.com/photos/governmentza/9653381010/",
+        "title": "GovernmentZA · National Commissioner General Riah Phiyega, 1 September 2013",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "floor:custody:mido-macia:discipline:reading",
+    "case_id": "mido-macia",
+    "floor_id": "custody",
+    "station_id": "discipline",
+    "station_title": "What the police did internally",
+    "paired_case_id": "biko",
+    "media_id": "floor:custody:mido-macia:discipline",
+    "text": "In July 2014 the police announced that an internal disciplinary hearing had resulted in eight dismissals. National Commissioner Riah Phiyega publicly addressed the officers’ conduct. A ninth officer was cleared in that process. The criminal case had still to be decided. In August 2015 Judge Bert Bam rejected the eight defendants’ accounts and found that the prosecution had proved murder beyond reasonable doubt. A ninth accused was acquitted.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-8306a24180b626a9",
+        "url": "https://www.sanews.gov.za/south-africa/police-implicated-macias-death-fired",
+        "title": "SAnews · The SAPS disciplinary hearing, 4 July 2014",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-ed6da336e32eae44",
+        "url": "https://www.sanews.gov.za/south-africa/mido-macia-trial-sentencing-resumes",
+        "title": "SAnews · Judge Bert Bam’s finding, 22 September 2015",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-6783d351afdc2613",
+        "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia",
+        "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+        "tier": 1,
+        "publication_date": "2015-08-25"
+      },
+      {
+        "id": "tour-source-0d4a0b5dd2495e44",
+        "url": "https://www.flickr.com/photos/governmentza/9653381010/",
+        "title": "GovernmentZA · National Commissioner General Riah Phiyega, 1 September 2013",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:mido-macia:family:reading",
+    "case_id": "mido-macia",
+    "floor_id": "custody",
+    "station_id": "family",
+    "station_title": "A family’s claim",
+    "paired_case_id": "biko",
+    "text": "On 11 November 2015 the court sentenced each of the eight men to fifteen years in prison. Macia’s parents, partner and son also had to live with the loss of his income. Their lawyer Jose Nascimento reported a civil settlement with the police minister in 2018. He said it would help support them. He said the agreement could never make up for the loss of a son, a partner and a father.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-a834d74c302d7b66",
+        "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial",
+        "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+        "tier": 2,
+        "publication_date": "2015-11-12"
+      },
+      {
+        "id": "tour-source-9ee276f2d5709ec3",
+        "url": "https://www.timeslive.co.za/news/south-africa/2018-11-21-police-killed-him-five-years-ago--now-mido-macias-family-gets-paid-out/",
+        "title": "TimesLIVE · The Macia family’s civil settlement, 21 November 2018",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
+  },
+  {
+    "id": "floor:custody:mido-macia:comparison:reading",
+    "case_id": "mido-macia",
+    "floor_id": "custody",
+    "station_id": "comparison",
+    "station_title": "A verdict and a refusal of amnesty",
+    "paired_case_id": "biko",
+    "text": "After Steve Biko died in 1977, an apartheid-era inquest assigned no criminal responsibility. The Truth and Reconciliation Commission later refused five former security officers amnesty. Macia’s family saw identifiable defendants sentenced by a criminal court in democratic South Africa. Alongside that verdict stand two separate decisions, the police service’s dismissals and the family’s civil settlement. Each answered a different question about what was owed after his death.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-b2a03096ade0d29d",
+        "url": "https://www.sahistory.org.za/dated-event/due-insufficient-evidence-south-african-police-are-cleared-charges-regards-death-steve",
+        "title": "South African History Online · The December 1977 inquest finding",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-1128248508e7e1c4",
+        "url": "https://www.justice.gov.za/trc/media/pr/1999/p990216a.htm",
+        "title": "Truth and Reconciliation Commission · Amnesty decision on the death of Steve Biko, 16 February 1999",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-6783d351afdc2613",
+        "url": "https://www.gov.za/news/media-statements/independent-police-investigative-directorate-secures-conviction-mido-macia",
+        "title": "Independent Police Investigative Directorate · The verdict in the Mido Macia case, 25 August 2015",
+        "tier": 1,
+        "publication_date": "2015-08-25"
+      },
+      {
+        "id": "tour-source-a834d74c302d7b66",
+        "url": "https://www.sanews.gov.za/south-africa/government-welcomes-sentencing-mido-macia-trial",
+        "title": "SAnews · Government welcomes sentencing in Mido Macia trial, 12 November 2015",
+        "tier": 2,
+        "publication_date": "2015-11-12"
+      },
+      {
+        "id": "tour-source-8306a24180b626a9",
+        "url": "https://www.sanews.gov.za/south-africa/police-implicated-macias-death-fired",
+        "title": "SAnews · The SAPS disciplinary hearing, 4 July 2014",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-9ee276f2d5709ec3",
+        "url": "https://www.timeslive.co.za/news/south-africa/2018-11-21-police-killed-him-five-years-ago--now-mido-macias-family-gets-paid-out/",
+        "title": "TimesLIVE · The Macia family’s civil settlement, 21 November 2018",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Floor station"
   }
 ]

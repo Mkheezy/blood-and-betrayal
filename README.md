@@ -15,11 +15,11 @@ npm run dev
 
 Open http://localhost:3000. For a production build, run `npm run build` followed by `npm start`.
 
-The museum has a main hall and eight topic rooms devoted to South Africa after 1994. Scroll or swipe to walk, drag to look around, and select a photograph in the main hall to enter its room. Explore the personal histories, public records and additional documentary photographs on the surrounding walls. Select a work to read its own account in place. W and S walk, A and D sidestep, and the left and right arrows turn. The floor plan, keyboard controls and still viewpoints work throughout the visit.
+The lift connects three floors. Floor 1 holds the eight original rooms on South Africa after 1994. Floor 2 pairs Steve Biko and Mido Macia around deaths in police custody. Floor 3 pairs Sharpeville and Mthokozisi Ntumba around the policing of public gatherings. Each upper floor has two case rooms and a sourced comparison. The room contents lets visitors move directly to the paired room.
 
-The entrance looks toward the Marikana Commission’s 16 August 2012 police recording. Other walls cover Andries Tatane, Benjamin Phehla during the 2016 Fees Must Fall protests, Life Esidimeni, a death in KwaThema, Shonisani Lethole at Tembisa Hospital, Babita Deokaran and the Usindiso building fire. Each photographed subject has its own caption, date, credit and sources. The Marikana and student labels include historical comparisons with Sharpeville and Soweto. Room contents lists the works on the walls. Closing a label restores the room view. Back to main hall returns to the spot where the visitor entered.
+Scroll or swipe to walk. W and S move forward and back. A and D sidestep and the left and right arrows turn. Selecting a hall photograph enters its room. Each wall plaque can be enlarged to read the caption, credit or account. Continue past the last work to walk through the door to the hall. Room contents also offers a direct route to the doorway. The lift and room doors work with keyboard controls and still viewpoints.
 
-The main route is `/`. Fragments such as `/#marikana`, `/#fees-must-fall` and `/#thembisa-hospital` lead to hall photographs. Bookmarks such as `/#room/marikana`, `/#room/esidimeni` and `/#room/usindiso` enter the corresponding room directly. Earlier public routes now lead back to the floor. The optional staff desk is at `/admin`.
+The visitor entrance is `/`. Existing hall and room bookmarks such as `/#marikana` and `/#room/esidimeni` still work. `/#floor/2` and `/#floor/3` open the upper landings. Individual rooms have direct links such as `/#room/biko`, `/#room/mido-macia`, `/#room/sharpeville` and `/#room/mthokozisi-ntumba`. Earlier public routes return visitors to the relevant hall stop. The optional staff desk is at `/admin`.
 
 ## Database and staff access
 

@@ -28,6 +28,7 @@ export type TopicRoom = {
   title: string;
   subtitle: string;
   accent: string;
+  pairedRoom?: string;
   stations: RoomStation[];
 };
 type Selection = [title: string, ...paragraphs: number[]];

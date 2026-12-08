@@ -5,7 +5,7 @@ import "./rooms.css";
 export const metadata: Metadata = {
   title: "Blood & Betrayal · A South African virtual museum",
   description:
-    "Walk through a South African photographic museum of lives lost after 1994. Enter a room through its photograph and explore the images, personal histories and public record on its walls.",
+    "Walk three floors of a South African documentary museum. Explore the lives behind the public record after 1994 and paired exhibitions on police custody and public gatherings across two eras.",
   icons: "/mark.svg",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

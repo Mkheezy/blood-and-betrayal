@@ -74,3 +74,13 @@ The production build, TypeScript checks, nine unit and database tests and 17 Chr
 Applying the generated seed twice preserved the existing 20 cases and 20 events. All 23 additional photographic records retained their credits, rights information and linked evidence.
 
 A browser-history regression reproduced after reloading a direct room bookmark, walking back to the hall and re-entering. The hall now records the visitor’s current stop before opening a room, including when an entrance visitor selects a distant photograph. The bookmark round trip passed 12 consecutive checks in desktop Chromium and three more in the Chrome Headless Shell used by CI.
+
+## Three floors and walk-through exits, 8 December 2026
+
+Floor 1 retains the original eight rooms and bookmarks. Floor 2 pairs Steve Biko and Mido Macia, and floor 3 pairs Sharpeville and the killing of Mthokozisi Ntumba. The four new rooms contain 20 works, including 10 photographic placements. Eight image files are new to the archive. The other two photographs retain their existing asset records. The live exhibition and its HTML reading contain 70 works across 12 rooms.
+
+Each new comparison cites the particular proceeding and its scope. The Biko material distinguishes the 1977 inquest, the later TRC amnesty decisions and the reopened inquest. Macia’s room distinguishes police discipline, criminal convictions and the civil settlement. The Sharpeville room cites the TRC report and Elizabeth Mabona’s account. Ntumba’s room identifies him as a bystander and distinguishes the officers’ acquittal, the application for leave to appeal and the family’s separate civil claim. Both photographs in Macia’s room are contextual images. Their captions identify the dates and subjects.
+
+The three hall entrances, 12 hall photographs, 12 room entrances and 12 exit doorways have desktop and phone views from their actual cameras. The stills preserve the projected interaction regions for visible works, plaques, doors and lifts. Clicking a plaque in the moving scene and in the captured view opens a larger, selectable text version. The hall plaque distinguishes the case date from the photographic record. Reading the label preserves the visitor’s place in the room.
+
+The production build, TypeScript, all 11 unit and database tests, and all 29 Chromium browser tests passed. The browser suite visited every work at phone size and exercised the lift, the two-way case pairings, live raycast selection, still-image plaque and door selection, keyboard-only departure, direct bookmarks and restored hall positions. A separate 390-pixel-wide accessibility check covered the upper landing, lift controls, enlarged hall plaque, paired room contents and exit doorway.

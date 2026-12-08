@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { records, people, photos } from "../lib/catalog.js";
 import { holdings, galleryClaims } from "./exhibition-records.mjs";
 import {
+  floorPhotoUses,
   tourCases,
   tourClaims,
   tourPhotos,
@@ -154,7 +155,7 @@ for (const source of tourSources.values()) {
   add("sources", source);
 }
 const catalogueIds = new Set(records.map((r) => r.id));
-for (const record of tourCases) {
+for (const { sourceId, ...record } of tourCases) {
   if (catalogueIds.has(record.id)) continue;
   add("cases", record);
   add("historical_events", {
@@ -162,7 +163,7 @@ for (const record of tourCases) {
     case_id: record.id,
     event_date: record.date,
     description: record.title,
-    source_id: tourSources.get(record.url).id,
+    source_id: sourceId ?? tourSources.get(record.url).id,
   });
 }
 for (const claim of tourClaims) {
@@ -198,29 +199,40 @@ for (const photo of tourPhotos) {
     licence: photo.license,
     terms_url: photo.terms,
   });
-  if (photo.plateId) {
-    add("evidence_documents", {
-      id: photo.id + ":provenance",
-      title: photo.title,
-      case_id: photo.caseId,
-      source_id: photo.sourceId,
-      annotations: JSON.stringify([
-        {
-          media_asset_id: photo.id,
-          plate_id: photo.plateId,
-          file: photo.file,
-          sha256: photo.sha256,
-          original_credit: photo.originalCredit,
-          original_caption_reference: photo.originalCaptionReference,
-          date_label: photo.dateLabel,
-          capture_date: photo.date,
-          publication_date: photo.publicationDate,
-          licence: photo.license,
-          terms_url: photo.terms,
-        },
-      ]),
-    });
-  }
+  if (photo.plateId)
+    addPhotoProvenance(photo, photo.id, { plate_id: photo.plateId });
+}
+for (const use of floorPhotoUses) {
+  addPhotoProvenance(use, use.mediaId, {
+    floor_id: use.floorId,
+    station_id: use.stationId,
+    paired_case_id: use.pairedCaseId,
+  });
+}
+
+function addPhotoProvenance(photo, assetId, placement) {
+  add("evidence_documents", {
+    id: photo.id + ":provenance",
+    title: photo.title,
+    case_id: photo.caseId,
+    source_id: photo.sourceId,
+    annotations: JSON.stringify([
+      {
+        media_asset_id: assetId,
+        ...placement,
+        file: photo.file,
+        sha256: photo.sha256,
+        original_credit: photo.originalCredit ?? photo.credit,
+        original_caption_reference:
+          photo.originalCaptionReference ?? photo.source,
+        date_label: photo.dateLabel,
+        capture_date: photo.date,
+        publication_date: photo.publicationDate,
+        licence: photo.license,
+        terms_url: photo.terms,
+      },
+    ]),
+  });
 }
 sql.push("commit;");
 await writeFile("supabase/seed.sql", sql.join("\n") + "\n");

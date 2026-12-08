@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Locator } from "@playwright/test";
 test.use({
   reducedMotion: "no-preference",
   viewport: { width: 960, height: 650 },
@@ -14,6 +14,31 @@ test.use({
     ],
   },
 });
+
+async function clickProjectedWork(
+  world: Locator,
+  key: "hotspots" | "plaques",
+  index: number,
+) {
+  const canvas = world.locator("canvas");
+  await canvas.waitFor({ timeout: 45000 });
+  const point = await world.evaluate(
+    (host, { key, index }) => {
+      host.dispatchEvent(new Event("tour-snapshot"));
+      const spots: { index: number; polygon: number[][] }[] = JSON.parse(
+        host.dataset[key]!,
+      );
+      const hit = spots.find((spot) => spot.index === index);
+      if (!hit) throw new Error("No visible " + key + " at exhibit " + index);
+      const { polygon } = hit;
+      const cx = polygon.reduce((sum, [x]) => sum + x, 0) / polygon.length;
+      const cy = polygon.reduce((sum, [, y]) => sum + y, 0) / polygon.length;
+      return { x: cx * host.clientWidth, y: cy * host.clientHeight };
+    },
+    { key, index },
+  );
+  await canvas.click({ position: point });
+}
 
 test("the framed hall photograph leads into the room and back to the same hall stop", async ({
   page,
@@ -69,7 +94,9 @@ test("the framed hall photograph leads into the room and back to the same hall s
   await expect(floor).toHaveAttribute("data-stop", "entrance");
   await floor
     .locator(".static-work:visible")
-    .and(floor.getByRole("button", { name: "Enter Marikana room", exact: true }))
+    .and(
+      floor.getByRole("button", { name: "Enter Marikana room", exact: true }),
+    )
     .click();
   await expect(page.locator(".topic-room")).toBeVisible();
   await page.goBack();
@@ -126,17 +153,7 @@ test("clicking the photograph in the 3D room returns to the same camera after re
     .poll(async () => (await canvas.screenshot(options)).equals(entrance))
     .toBe(false);
   const before = await canvas.screenshot(options);
-  const hit = await stage.locator(".topic-room-world").evaluate((world) => {
-    world.dispatchEvent(new Event("tour-snapshot"));
-    const spots: { index: number; polygon: number[][] }[] = JSON.parse(
-      world.dataset.hotspots!,
-    );
-    const polygon = spots.find((spot) => spot.index === 0)!.polygon;
-    const cx = polygon.reduce((sum, p) => sum + p[0], 0) / polygon.length;
-    const cy = polygon.reduce((sum, p) => sum + p[1], 0) / polygon.length;
-    return { x: cx * world.clientWidth, y: cy * world.clientHeight };
-  });
-  await canvas.click({ position: hit });
+  await clickProjectedWork(stage.locator(".topic-room-world"), "hotspots", 0);
   const label = page.locator("dialog[open]");
   await expect(label.locator('img[src="/tour/marikana.png"]')).toBeVisible();
   await label
@@ -145,4 +162,117 @@ test("clicking the photograph in the 3D room returns to the same camera after re
   await expect(label).toHaveCount(0);
   await expect(stage).toHaveAttribute("data-station", "overview");
   expect((await canvas.screenshot(options)).equals(before)).toBe(true);
+});
+
+test("the actual lift and doorway accept clicks on the 3D geometry", async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await page.goto("/");
+  const hall = page.locator(".main-hall");
+  const hallWorld = hall.locator('.tour-world[data-ready="true"]');
+  await hallWorld.locator("canvas").waitFor({ timeout: 45000 });
+  const panel = await hallWorld.evaluate((host) => {
+    host.dispatchEvent(new Event("tour-snapshot"));
+    const polygons: number[][][] = JSON.parse(host.dataset.lift!);
+    const polygon =
+      polygons.find((p) =>
+        p.every(([x, y]) => x >= 0 && x <= 1 && y >= 0 && y <= 1),
+      ) ?? polygons[0];
+    if (!polygon?.length)
+      throw new Error("No physical lift panel visible at the museum entrance");
+    return {
+      x:
+        (polygon.reduce((sum, [x]) => sum + x, 0) * host.clientWidth) /
+        polygon.length,
+      y:
+        (polygon.reduce((sum, [, y]) => sum + y, 0) * host.clientHeight) /
+        polygon.length,
+    };
+  });
+  await hallWorld.locator("canvas").click({ position: panel });
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /^Floor 2\b/i })
+    .click();
+  await expect(page).toHaveURL(/\/#floor\/2$/);
+  await expect(hall.locator(".tour-stage")).toHaveAttribute(
+    "data-stop",
+    "floor-2",
+  );
+  await hall.getByRole("button", { name: "Floor plan", exact: true }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: /Steve Biko/ })
+    .click();
+  await expect(hall.locator(".tour-stage")).toHaveAttribute(
+    "data-stop",
+    "biko",
+  );
+  await hall
+    .getByRole("button", { name: "Enter Steve Biko room", exact: true })
+    .first()
+    .click();
+  const room = page.locator('.topic-room[data-room="biko"]');
+  await room
+    .getByRole("button", { name: "Room contents", exact: true })
+    .click();
+  await page.locator("dialog[open] [data-room-doorway]").click();
+  const world = room.locator(
+    '.topic-room-stage[data-station="exit"] .topic-room-world[data-ready="true"]',
+  );
+  await world.locator("canvas").waitFor({ timeout: 45000 });
+  const exit = await world.evaluate((host) => {
+    host.dispatchEvent(new Event("tour-snapshot"));
+    const door: { polygon: number[][] } | null = JSON.parse(host.dataset.door!);
+    if (!door)
+      throw new Error("The room doorway did not project onto its exit camera");
+    return {
+      x:
+        (door.polygon.reduce((sum, [x]) => sum + x, 0) * host.clientWidth) /
+        door.polygon.length,
+      y:
+        (door.polygon.reduce((sum, [, y]) => sum + y, 0) * host.clientHeight) /
+        door.polygon.length,
+    };
+  });
+  await world.locator("canvas").click({ position: exit });
+  await expect(hall).toBeVisible();
+  await expect(hall.locator(".tour-stage")).toHaveAttribute(
+    "data-stop",
+    "biko",
+  );
+});
+
+test("selecting an actual wall plaque in each space opens its readable text", async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await page.goto("/#marikana");
+  const hall = page.locator(".main-hall");
+  await clickProjectedWork(
+    hall.locator('.tour-world[data-ready="true"]'),
+    "plaques",
+    0,
+  );
+  const label = page.locator("dialog[open]");
+  await expect(label).toContainText("Full frame at 00:18.240");
+  await page.keyboard.press("Escape");
+  await hall
+    .getByRole("button", { name: "Enter Marikana room", exact: true })
+    .first()
+    .click();
+  const room = page.locator('.topic-room[data-room="marikana"]');
+  await room
+    .getByRole("button", { name: "Room contents", exact: true })
+    .click();
+  await page
+    .locator('dialog[open] [data-station-link="opening-print"]')
+    .click();
+  await clickProjectedWork(
+    room.locator('.topic-room-world[data-ready="true"]'),
+    "plaques",
+    0,
+  );
+  await expect(label).toContainText("Mgcineni Noki");
 });

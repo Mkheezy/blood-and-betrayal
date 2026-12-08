@@ -1,0 +1,260 @@
+[
+  {
+    "id": "sharpeville",
+    "title": "Sharpeville",
+    "location": "Sharpeville, Transvaal (now Gauteng)",
+    "date": "21 March 1960",
+    "year": "1960",
+    "subtitle": "An anti-pass protest at the police station",
+    "accent": "#695647",
+    "pairedRoom": "mthokozisi-ntumba",
+    "stations": [
+      {
+        "id": "sharpeville-graves",
+        "title": "The graves at Phelindaba",
+        "kind": "Photograph",
+        "body": "In 2017 Andrew Hall photographed this row of graves at Phelindaba Cemetery. The headstones commemorate people whom police killed at Sharpeville on 21 March 1960. Jacob Ramokoena was among the dead. His wife, Korisatsana Elizabeth Mabona, had spent part of that morning singing hymns with people at the police station. She was walking home when she heard the shots. Decades later she told the Truth and Reconciliation Commission how she had wondered where her husband was.",
+        "sources": [
+          {
+            "title": "Andrew Hall · Sharpeville Massacre Graves, Phelindaba Cemetery",
+            "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_Massacre_Graves,_Phelindaba_Cemetery,_Sharpeville,_Vereeniging,_South_Africa.jpg"
+          },
+          {
+            "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536"
+          }
+        ],
+        "image": "/media/graves.webp",
+        "caption": "Graves of Sharpeville massacre victims at Phelindaba Cemetery, photographed in 2017.",
+        "credit": "Andrew Hall / Wikimedia Commons · full frame, converted to WebP",
+        "license": "CC BY-SA 4.0",
+        "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:Sharpeville_Massacre_Graves,_Phelindaba_Cemetery,_Sharpeville,_Vereeniging,_South_Africa.jpg",
+        "date": "8 February 2017"
+      },
+      {
+        "id": "sharpeville-passes",
+        "title": "Arriving without a pass",
+        "kind": "Witness testimony",
+        "body": "The Pan Africanist Congress asked Black South Africans to leave their passes at home and present themselves for arrest. The passes enabled the state to control where people could live and work. At Sharpeville, people gathered outside the police station. Mabona told the commission that she opposed the pass system and belonged to no political organisation. The commission also heard from residents whom organisers had prevented from going to work that morning.",
+        "sources": [
+          {
+            "title": "South African History Online · The Sharpeville massacre, 21 March 1960",
+            "url": "https://www.sahistory.org.za/article/sharpeville-massacre-21-march-1960"
+          },
+          {
+            "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536"
+          }
+        ]
+      },
+      {
+        "id": "sharpeville-findings",
+        "title": "What the commission found",
+        "kind": "Public record",
+        "body": "Police witnesses described officers firing spontaneously after stones were thrown. The Truth and Reconciliation Commission weighed that account against testimony from people in the crowd. It found that police deliberately opened fire on an unarmed, peaceful gathering, gave no order to disperse and kept firing as people fled. Sixty-nine people died. Many of the dead and wounded had been shot in the back.",
+        "sources": [
+          {
+            "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536"
+          },
+          {
+            "title": "Truth and Reconciliation Commission · Findings on the Sharpeville massacre, printed page 537",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540"
+          }
+        ]
+      },
+      {
+        "id": "sharpeville-amsterdam",
+        "title": "Florence Gadebeku in Amsterdam",
+        "kind": "Photograph",
+        "body": "One week later Florence Gadebeku, from Liberia, stood at a lectern in Amsterdam to address a Dutch Labour Party meeting against apartheid. The microphones and rows of seats place the photograph in a public hall. It records how people far from the Vaal heard and discussed South African events. The shootings also brought apartheid before the United Nations Security Council.",
+        "sources": [
+          {
+            "title": "Nationaal Archief · Florence Gadebeku addresses an anti-apartheid meeting, archival item 911-1271",
+            "url": "https://hdl.handle.net/10648/a9ab28de-d0b4-102d-bcf8-003048976d84"
+          },
+          {
+            "title": "Wikimedia Commons · Nationaal Archief photograph and CC0 dedication",
+            "url": "https://commons.wikimedia.org/wiki/File:Protestvergadering_van_de_PvdA_in_Koopmansbeurs_te_Amsterdam_tegen_apartheidspol,_Bestanddeelnr_911-1271.jpg"
+          },
+          {
+            "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536"
+          }
+        ],
+        "image": "/rooms/sharpeville/florence-gadebeku.jpg",
+        "caption": "Florence Gadebeku speaking at an anti-apartheid meeting in Amsterdam, the Netherlands.",
+        "credit": "Wim van Rossem / Anefo / Nationaal Archief",
+        "license": "CC0 1.0",
+        "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "photoSource": "https://commons.wikimedia.org/wiki/File:Protestvergadering_van_de_PvdA_in_Koopmansbeurs_te_Amsterdam_tegen_apartheidspol,_Bestanddeelnr_911-1271.jpg",
+        "date": "28 March 1960"
+      },
+      {
+        "id": "sharpeville-assembly",
+        "title": "The right to gather",
+        "kind": "Comparison",
+        "body": "President Cyril Ramaphosa came to Sharpeville for Human Rights Day in 2019. Under the democratic Constitution, everyone has the right to assemble, demonstrate and picket peacefully and unarmed. The students who gathered in Braamfontein in 2021 were protesting over access to university. The man killed there, Mthokozisi Ntumba, had just visited his doctor. Mabona remembered singing at a police station with people who opposed the pass laws. Ntumba encountered the police response to a gathering he had never joined.",
+        "sources": [
+          {
+            "title": "GovernmentZA · President arrives for the Sharpeville commemoration",
+            "url": "https://www.flickr.com/photos/governmentza/33557758098/"
+          },
+          {
+            "title": "South African Government · Human Rights Day, 21 March 2019",
+            "url": "https://www.gov.za/HumanRightsDay2019"
+          },
+          {
+            "title": "Truth and Reconciliation Commission · Volume 3, chapter 6, paragraphs 24–42",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=536"
+          },
+          {
+            "title": "Department of Justice · Bill of Rights, sections 11, 12 and 17",
+            "url": "https://www.justice.gov.za/constitution/chp02.html"
+          },
+          {
+            "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+            "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/"
+          },
+          {
+            "title": "GroundUp · Ntumba’s death and police use of rubber bullets, 10 March 2022",
+            "url": "https://groundup.org.za/article/indiscriminate-unjustified-and-excessive-use-rubber-bullets-police-common/"
+          }
+        ],
+        "image": "/rooms/sharpeville/memorial-ceremony.jpg",
+        "caption": "President Cyril Ramaphosa arrives at Sharpeville for a wreath-laying ceremony honouring the victims.",
+        "credit": "Government Communication and Information System / GovernmentZA",
+        "license": "CC BY-ND 2.0",
+        "terms": "https://creativecommons.org/licenses/by-nd/2.0/",
+        "photoSource": "https://www.flickr.com/photos/governmentza/33557758098/",
+        "date": "21 March 2019"
+      }
+    ]
+  },
+  {
+    "id": "mthokozisi-ntumba",
+    "title": "Mthokozisi Ntumba",
+    "location": "Braamfontein, Johannesburg",
+    "date": "10 March 2021",
+    "year": "2021",
+    "subtitle": "A bystander outside a medical clinic",
+    "accent": "#485d68",
+    "pairedRoom": "sharpeville",
+    "stations": [
+      {
+        "id": "ntumba-guard",
+        "title": "A guard of honour in Braamfontein",
+        "kind": "Photograph",
+        "body": "Students lined the street, raised their fists and sang as a forensic services vehicle carried Mthokozisi Ntumba away. On 10 March 2021 he had gone to a medical clinic in Braamfontein. He was leaving the doctor’s rooms when police firing rubber bullets during a student protest shot him. Ntumba was a bystander. Dr Tebogo Sedibe, who had treated him inside, came out to attend to him on the pavement.",
+        "sources": [
+          {
+            "title": "GroundUp · Masego Mafata reports from Braamfontein, 10 March 2021",
+            "url": "https://groundup.org.za/article/bystander-killed-wits-student-protests/"
+          },
+          {
+            "title": "GroundUp · Ntumba’s death and police use of rubber bullets, 10 March 2022",
+            "url": "https://groundup.org.za/article/indiscriminate-unjustified-and-excessive-use-rubber-bullets-police-common/"
+          }
+        ],
+        "image": "/rooms/mthokozisi-ntumba/guard-of-honour.jpg",
+        "caption": "Students walk alongside the Gauteng Forensic Pathology Service vehicle after the shooting in Braamfontein.",
+        "credit": "Masego Mafata / GroundUp",
+        "license": "CC BY-ND 4.0",
+        "terms": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "photoSource": "https://groundup.org.za/article/bystander-killed-wits-student-protests/",
+        "date": "10 March 2021"
+      },
+      {
+        "id": "ntumba-registration",
+        "title": "Who could register",
+        "kind": "Photograph",
+        "body": "The day before the shooting, Wits students took their demands to the streets. They wanted students who still owed fees from earlier years to be able to register. Some joined students at Central Johannesburg College in Parktown. This March 2021 campaign had its own timetable and demands. It took place more than four years after the 2016 protests during which Benjamin Phehla died in Soshanguve.",
+        "sources": [
+          {
+            "title": "GroundUp · The demands for registration, 9 March 2021",
+            "url": "https://groundup.org.za/article/wits-students-protest-parktown-all-students-be-allowed-register-regardless-historic-debt/"
+          },
+          {
+            "title": "Mail & Guardian · The death of Benjamin Phehla in Soshanguve, October 2016",
+            "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/"
+          }
+        ],
+        "image": "/rooms/mthokozisi-ntumba/registration-march.jpg",
+        "caption": "Students demanding access to registration gather in Parktown, Johannesburg, the day before Ntumba was killed.",
+        "credit": "Masego Mafata / GroundUp",
+        "license": "CC BY-ND 4.0",
+        "terms": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "photoSource": "https://groundup.org.za/article/wits-students-protest-parktown-all-students-be-allowed-register-regardless-historic-debt/",
+        "date": "9 March 2021"
+      },
+      {
+        "id": "ntumba-family",
+        "title": "From Bergville to Tshwane",
+        "kind": "Family account",
+        "body": "Ntumba grew up in Bergville in KwaZulu-Natal. A public bursary helped him enrol at the University of Johannesburg in 2007. His cousin Sthembiso Jwara remembered his determination to keep studying. By 35 he had earned a master’s degree and worked as a town planner for the City of Tshwane. His widow Thandi and their four young children lost the main wage earner in their household.",
+        "sources": [
+          {
+            "title": "TimesLIVE · Ntumba’s cousin remembers his education and family, 12 March 2021",
+            "url": "https://www.timeslive.co.za/news/south-africa/2021-03-12-how-do-you-answer-that-asks-cousin-about-explaining-mthokozisi-ntumbas-death-to-his-children/"
+          },
+          {
+            "title": "TimesLIVE · The appeal decision and the family’s civil claim, 10 March 2025",
+            "url": "https://www.timeslive.co.za/news/south-africa/2025-03-10-mediation-process-with-cops-in-ntumba-case-to-start-in-april/"
+          }
+        ]
+      },
+      {
+        "id": "ntumba-ruling",
+        "title": "The acquittals and the civil claim",
+        "kind": "Court record",
+        "body": "On 5 July 2022 the Johannesburg High Court acquitted four officers. Acting Judge Mawabo Malangeni found insufficient evidence linking the accused to the fatal shooting. Prosecutors applied for leave to appeal. The High Court refused leave in March 2024. A separate civil claim followed its own course. In March 2025 the family’s lawyer said mediation with the police had been scheduled for April.",
+        "sources": [
+          {
+            "title": "The Citizen · The acquittal in the Johannesburg High Court, 5 July 2022",
+            "url": "https://www.citizen.co.za/news/south-africa/courts/police-officers-shooting-mthokozisi-ntumba-not-guilty-july-2022/"
+          },
+          {
+            "title": "News24 · Prosecution applies for leave to appeal, 26 October 2022",
+            "url": "https://www.news24.com/southafrica/news/mthokozisi-ntumba-killing-state-applies-for-leave-to-appeal-acquittal-of-four-police-officers-20221026"
+          },
+          {
+            "title": "TimesLIVE · The appeal decision and the family’s civil claim, 10 March 2025",
+            "url": "https://www.timeslive.co.za/news/south-africa/2025-03-10-mediation-process-with-cops-in-ntumba-case-to-start-in-april/"
+          }
+        ]
+      },
+      {
+        "id": "ntumba-assembly",
+        "title": "Two gatherings, two legal questions",
+        "kind": "Comparison",
+        "body": "On the day after Ntumba died, students marched to Luthuli House to demand an end to financial exclusion and oppose state violence. At Sharpeville in 1960, demonstrators had themselves faced live fire while challenging the pass laws. The Truth and Reconciliation Commission examined state responsibility for the massacre. The criminal court in Ntumba’s case had to decide whether the prosecution could link four particular officers to his death.",
+        "sources": [
+          {
+            "title": "GroundUp · Julia Evans reports on the march to Luthuli House, 11 March 2021",
+            "url": "https://groundup.org.za/article/npa-says-there-insufficient-evidence-prosecute-students-arrested-during-protests-braamfontein/"
+          },
+          {
+            "title": "Truth and Reconciliation Commission · Findings on the Sharpeville massacre, printed page 537",
+            "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%203.pdf#page=540"
+          },
+          {
+            "title": "The Citizen · The acquittal in the Johannesburg High Court, 5 July 2022",
+            "url": "https://www.citizen.co.za/news/south-africa/courts/police-officers-shooting-mthokozisi-ntumba-not-guilty-july-2022/"
+          },
+          {
+            "title": "News24 · Prosecution applies for leave to appeal, 26 October 2022",
+            "url": "https://www.news24.com/southafrica/news/mthokozisi-ntumba-killing-state-applies-for-leave-to-appeal-acquittal-of-four-police-officers-20221026"
+          }
+        ],
+        "image": "/rooms/mthokozisi-ntumba/luthuli-house.jpg",
+        "caption": "Wits student representative council president Mpendulo Mfeka addresses protesters outside Luthuli House in Johannesburg.",
+        "credit": "Julia Evans / GroundUp",
+        "license": "CC BY-ND 4.0",
+        "terms": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "photoSource": "https://groundup.org.za/article/npa-says-there-insufficient-evidence-prosecute-students-arrested-during-protests-braamfontein/",
+        "date": "11 March 2021"
+      }
+    ]
+  }
+]

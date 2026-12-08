@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
-import type { TourWork } from "@/lib/tour";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { TopicRoom } from "@/lib/topic-rooms";
 import { TourViewpoint } from "./TourViewpoint";
 import { RoomLabel } from "./RoomLabel";
@@ -15,61 +8,76 @@ import { RoomViewpoint } from "./RoomViewpoint";
 import { useMuseumWalk } from "./useMuseumWalk";
 import { Glyph } from "./TourGlyph";
 
-type Panel = "map" | "guide" | number | null;
+import type { MuseumFloorData, FloorNumber } from "@/lib/museum-floors";
+import { entranceFragment, readMuseumLocation } from "@/lib/museum-location";
+import { LiftDirectory, HallPlaque } from "./MuseumWayfinding";
+
+type Panel = "map" | "guide" | "lift" | { plaque: number } | number | null;
 const num = (n: number) => String(n).padStart(2, "0");
 
 export function VirtualTour({
-  works,
-  rooms,
+  floors,
   inbox = false,
 }: {
-  works: TourWork[];
-  rooms: TopicRoom[];
+  floors: MuseumFloorData[];
   inbox?: boolean;
 }) {
-  const [room, setRoom] = useState<TopicRoom | null>(null);
+  const [place, setPlace] = useState<{
+    floor: MuseumFloorData;
+    room: TopicRoom | null;
+  }>({ floor: floors[0], room: null });
+  const [arrival, setArrival] = useState(0);
   const lastFocus = useRef<HTMLElement | null>(null);
   const activeRoom = useRef<TopicRoom | null>(null);
-  const changeRoom = useCallback((next: TopicRoom | null) => {
-    activeRoom.current = next;
-    setRoom(next);
-  }, []);
+  const { floor, room } = place;
   useEffect(() => {
     const sync = () => {
-      const parts = location.hash.slice(1).split("/");
-      const next =
-        parts[0] === "room"
-          ? rooms.find((r) => r.id === parts[1]) || null
-          : null;
-      const leaving = activeRoom.current && !next;
-      changeRoom(next);
+      const next = readMuseumLocation(location.hash, floors);
+      const leaving = activeRoom.current && !next.room;
+      activeRoom.current = next.room;
+      setPlace(next);
       if (leaving)
         requestAnimationFrame(() => {
-          const element = lastFocus.current;
-          if (element?.isConnected && element.getClientRects().length)
-            element.focus({ preventScroll: true });
+          const el = lastFocus.current;
+          if (el?.isConnected && el.getClientRects().length)
+            el.focus({ preventScroll: true });
           else
             document
               .querySelector<HTMLElement>(".main-hall .tour-stage")
               ?.focus({ preventScroll: true });
         });
     };
+    function adoptNativeFragment(event: PopStateEvent) {
+      // Address-bar and in-document fragment changes create a native history
+      // entry. Let Next adopt its URL before an earlier lift transition commits.
+      if (event.state === null && location.hash) {
+        history.replaceState(null, "", location.href);
+      }
+    }
     sync();
+    window.addEventListener("popstate", adoptNativeFragment);
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, [rooms, changeRoom]);
+    return () => {
+      window.removeEventListener("popstate", adoptNativeFragment);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, [floors]);
+
+  function syncLocation() {
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }
   function enter(index: number, hallStop: number) {
-    const next = rooms[index];
+    const next = floor.rooms[index];
     if (!next) return;
     lastFocus.current =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-    // A visitor can select a side wall from the entrance or another hall stop.
-    // Record that viewpoint before adding the room to browser history.
-    history.replaceState(null, "", "#" + (works[hallStop - 1]?.id || "entrance"));
+    const origin =
+      floor.works[hallStop - 1]?.id || entranceFragment(floor.number);
+    history.replaceState(null, "", "#" + origin);
     history.pushState({ bbEnteredFromHall: true }, "", "#room/" + next.id);
-    changeRoom(next);
+    syncLocation();
   }
   function exit() {
     if (!room) return;
@@ -78,45 +86,78 @@ export function VirtualTour({
       return;
     }
     history.replaceState(null, "", "#" + room.id);
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    syncLocation();
   }
+  function visitPartner() {
+    if (!room?.pairedRoom) return;
+    history.pushState(null, "", "#room/" + room.pairedRoom);
+    syncLocation();
+  }
+  function ride(number: FloorNumber) {
+    if (number === floor.number && !room) return;
+    history.pushState(null, "", "#" + entranceFragment(number));
+    setArrival((value) => value + 1);
+    syncLocation();
+    requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLElement>(".main-hall .tour-stage")
+        ?.focus({ preventScroll: true }),
+    );
+  }
+  const shared = { floor, floors, ride, inbox };
   return (
     <>
       <MuseumFloor
-        works={works}
+        key={"hall-" + floor.number}
+        {...shared}
         inactive={!!room}
         enter={enter}
-        inbox={inbox}
       />
       {room && (
         <MuseumFloor
           key={room.id}
-          works={works}
+          {...shared}
           room={room}
           inactive={false}
           exit={exit}
-          inbox={inbox}
+          visitPartner={visitPartner}
         />
+      )}
+      {!!arrival && (
+        <div aria-hidden="true" key={arrival} className="lift-arrival">
+          <span />
+          <span />
+        </div>
       )}
     </>
   );
 }
 
 function MuseumFloor({
-  works,
+  floor,
+  floors,
   room,
   inactive,
   enter,
   exit,
+  visitPartner,
+  ride,
   inbox,
 }: {
-  works: TourWork[];
+  floor: MuseumFloorData;
+  floors: MuseumFloorData[];
   room?: TopicRoom;
   inactive: boolean;
   enter?: (index: number, hallStop: number) => void;
   exit?: () => void;
+  visitPartner?: () => void;
+  ride: (number: FloorNumber) => void;
   inbox: boolean;
 }) {
+  const works = floor.works;
+  const partner = room?.pairedRoom
+    ? floor.rooms.find((r) => r.id === room.pairedRoom)
+    : undefined;
   const [panel, setPanel] = useState<Panel>(null);
   const modal = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -136,7 +177,11 @@ function MuseumFloor({
   const walk = useMuseumWalk({
     room,
     works,
+    floor,
     inactive,
+    onDoor: () => exit?.(),
+    onLift: () => show("lift"),
+    onPlaque: (index) => show({ plaque: index }),
     modalOpen: panel !== null,
     onSelect: select,
     onShortcut: (k) => {
@@ -150,10 +195,19 @@ function MuseumFloor({
   const { stop, mode } = walk;
   const stations = room?.stations || works,
     total = stations.length;
-  const index = Math.max(0, stop - 1),
+  const atDoor = !!room && stop > total;
+  const index = Math.max(0, Math.min(stop - 1, total - 1)),
     active = stations[index];
   const station = room?.stations[stop - 1],
-    activeId = stop ? active.id : room ? "overview" : "entrance";
+    activeId = atDoor
+      ? "exit"
+      : stop
+        ? active.id
+        : room
+          ? "overview"
+          : floor.number === 1
+            ? "entrance"
+            : "floor-" + floor.number;
   const roomNumber = room ? works.findIndex((w) => w.id === room.id) + 1 : 0;
   const close = () => modal.current?.close();
   useEffect(() => {
@@ -179,11 +233,17 @@ function MuseumFloor({
       else walk.stage.current?.focus({ preventScroll: true });
     }
   }
-  const inspect = () => select(index);
-  const title = stop ? active.title : room?.title || "Entrance hall";
-  const actionLabel = room
-    ? "Read wall label"
-    : "Enter " + active.title + " room";
+  const inspect = () => (atDoor ? walk.throughDoor() : select(index));
+  const title = atDoor
+    ? "Door to the main hall"
+    : stop
+      ? active.title
+      : room?.title || (floor.number === 1 ? "Entrance hall" : floor.title);
+  const actionLabel = atDoor
+    ? "Walk through the doorway"
+    : room
+      ? "Read wall label"
+      : "Enter " + active.title + " room";
   return (
     <>
       <div
@@ -191,6 +251,7 @@ function MuseumFloor({
         inert={inactive}
         aria-hidden={inactive || undefined}
         className={"virtual-tour " + (room ? "topic-room" : "main-hall")}
+        data-floor={floor.number}
         data-room={room?.id}
         style={
           room ? ({ "--room-ink": room.accent } as CSSProperties) : undefined
@@ -201,7 +262,7 @@ function MuseumFloor({
             <button
               className="room-exit"
               aria-label="Back to main hall"
-              onClick={exit}
+              onClick={walk.leaveViaDoor}
             >
               <Glyph kind="left" />
               <span>Main hall</span>
@@ -209,7 +270,7 @@ function MuseumFloor({
           ) : (
             <button
               className="tour-brand"
-              aria-label="Return to the entrance"
+              aria-label="Blood & Betrayal · Return to the entrance"
               onClick={() => walk.go(0)}
             >
               <img src="/mark.svg" alt="" />
@@ -225,15 +286,23 @@ function MuseumFloor({
           <span className="tour-header-location">
             {room ? (
               <>
-                Exhibition room <i>/</i> {num(roomNumber)}
+                Floor {num(floor.number)} <i>/</i> Room {num(roomNumber)}
               </>
             ) : (
               <>
-                South Africa <i>/</i> After 1994
+                Floor {num(floor.number)} <i>/</i> {floor.title}
               </>
             )}
           </span>
           <nav aria-label="Museum controls">
+            <button
+              className="nav-lift"
+              aria-label="Museum lift"
+              onClick={() => show("lift")}
+            >
+              <Glyph kind="lift" />
+              <span>Lift</span>
+            </button>
             <button onClick={() => show("map")} className="nav-map">
               <Glyph kind={room ? "grid" : "map"} />
               {room ? "Room contents" : "Floor plan"}
@@ -257,7 +326,7 @@ function MuseumFloor({
         <h1 className="tour-sr">
           {room
             ? room.title + " exhibition room"
-            : "Blood & Betrayal. A photographic walk through South Africa after 1994."}
+            : "Blood & Betrayal. A photographic walk through South African history."}
         </h1>
         <section
           className={"tour-stage" + (room ? " topic-room-stage" : "")}
@@ -279,6 +348,8 @@ function MuseumFloor({
           {room ? (
             <RoomViewpoint
               room={room}
+              atDoor={atDoor}
+              throughDoor={walk.throughDoor}
               station={station}
               inspect={inspect}
               select={select}
@@ -287,6 +358,8 @@ function MuseumFloor({
           ) : (
             <TourViewpoint
               id={activeId}
+              onLift={() => show("lift")}
+              onPlaque={(index) => show({ plaque: index })}
               index={index}
               works={works}
               interactive={mode !== "walk"}
@@ -300,12 +373,15 @@ function MuseumFloor({
           />
           <div className={"floor-label" + (room ? " room-hud" : "")}>
             <b />
-            {room ? room.subtitle : stop ? "Exhibition floor" : "Entrance hall"}
+            {room
+              ? room.subtitle
+              : "Floor " + num(floor.number) + " · " + floor.title}
           </div>
           <button
             className={
               "photo-pin live-pin" + (room ? " room-pin" : " hall-portal")
             }
+            hidden={atDoor}
             ref={walk.marker}
             data-visible="true"
             aria-label={room ? "Read " + active.title : actionLabel}
@@ -316,7 +392,26 @@ function MuseumFloor({
               {room ? active.title : "Enter " + active.title}
             </span>
           </button>
-          {!walk.walked && (
+          {stop > 0 && !atDoor && (
+            <button
+              className="nearby-plaque"
+              aria-label={"Read plaque for " + active.title}
+              onClick={() => (room ? show(index) : show({ plaque: index }))}
+            >
+              <Glyph kind="plaque" size={19} />
+              <span>
+                <small>Read plaque for</small>
+                <strong>{active.title}</strong>
+              </span>
+            </button>
+          )}
+          {!room && floor.number > 1 && !stop && (
+            <aside className="comparison-intro">
+              <p>{floor.question}</p>
+              <span>{works.map((w) => w.year).join("   /   ")}</span>
+            </aside>
+          )}
+          {!walk.walked && (room || floor.number === 1) && (
             <div className="initial-orientation room-instruction">
               <span className="direction-line" />
               <span className="desktop-hint">
@@ -336,12 +431,14 @@ function MuseumFloor({
           <div className="tour-position" aria-live="polite" aria-atomic="true">
             <span className="tour-label">
               {room
-                ? stop
-                  ? station!.kind + " · " + num(stop) + " / " + num(total)
-                  : "Room " + num(roomNumber) + " · " + total + " works"
+                ? atDoor
+                  ? "Exit · Floor " + num(floor.number)
+                  : stop
+                    ? station!.kind + " · " + num(stop) + " / " + num(total)
+                    : "Room " + num(roomNumber) + " · " + total + " works"
                 : stop
                   ? "Gallery " + num(stop) + " / " + num(total)
-                  : "Ground floor"}
+                  : "Floor " + num(floor.number) + " of 03"}
             </span>
             <strong>{title}</strong>
           </div>
@@ -365,15 +462,27 @@ function MuseumFloor({
                 <i />
               </button>
             ))}
+            {room && (
+              <button
+                className="door-stop"
+                title="Room doorway"
+                aria-label="Walk to the room doorway"
+                data-current={atDoor}
+                aria-current={atDoor ? "location" : undefined}
+                onClick={walk.approachDoor}
+              >
+                <Glyph kind="door" size={16} />
+              </button>
+            )}
           </nav>
-          {(stop > 0 || room) && (
+          {!atDoor && (stop > 0 || room) && (
             <button
               className="dock-inspect"
               aria-label={actionLabel}
               onClick={inspect}
             >
               <Glyph kind={room ? "inspect" : "right"} />
-              <span>{room ? "Read wall label" : "Enter room"}</span>
+              <span>{room ? "Read wall label" : "Enter"}</span>
             </button>
           )}
           <div className="travel-controls">
@@ -388,21 +497,37 @@ function MuseumFloor({
             <button
               className="tour-forward"
               aria-label={
-                stop === total
-                  ? room
-                    ? "Return to room entrance"
-                    : "Return to entrance"
-                  : room
-                    ? "Next work"
+                room
+                  ? atDoor
+                    ? "Walk through the doorway"
+                    : stop === total
+                      ? "Walk to the doorway"
+                      : "Next work"
+                  : stop === total
+                    ? "Return to entrance"
                     : "Walk forward"
               }
-              onClick={stop === total ? () => walk.go(0) : walk.forward}
+              onClick={
+                room
+                  ? atDoor
+                    ? walk.throughDoor
+                    : stop === total
+                      ? walk.approachDoor
+                      : walk.forward
+                  : stop === total
+                    ? () => walk.go(0)
+                    : walk.forward
+              }
             >
               <span>
-                {stop === total
-                  ? "Entrance"
-                  : room
-                    ? "Next work"
+                {room
+                  ? atDoor
+                    ? "Through the doorway"
+                    : stop === total
+                      ? "Doorway"
+                      : "Next work"
+                  : stop === total
+                    ? "Entrance"
                     : "Walk forward"}
               </span>
               <Glyph kind="right" />
@@ -414,7 +539,9 @@ function MuseumFloor({
         ref={modal}
         className={
           "tour-dialog " +
-          (typeof panel === "number" ? "tour-reader" : "tour-directory")
+          (typeof panel === "number" || (panel && typeof panel === "object")
+            ? "tour-reader"
+            : "tour-directory")
         }
         onCancel={(e) => {
           e.preventDefault();
@@ -432,11 +559,15 @@ function MuseumFloor({
               <span className="tour-label">
                 {typeof panel === "number"
                   ? "Wall label"
-                  : panel === "guide"
-                    ? "Visitor guide"
-                    : room
-                      ? "Room contents"
-                      : "Museum floor"}
+                  : panel === "lift"
+                    ? "Museum lift"
+                    : typeof panel === "object"
+                      ? "Photograph plaque"
+                      : panel === "guide"
+                        ? "Visitor guide"
+                        : room
+                          ? "Room contents"
+                          : "Museum floor"}
               </span>
               <button
                 aria-label={
@@ -453,6 +584,27 @@ function MuseumFloor({
                   room={room}
                   station={room.stations[panel]}
                   inbox={inbox}
+                  partner={partner}
+                  visitPartner={visitPartner}
+                />
+              ) : panel === "lift" ? (
+                <LiftDirectory
+                  floors={floors}
+                  current={floor.number}
+                  inRoom={!!room}
+                  titleId={room ? "room-panel-title" : "hall-panel-title"}
+                  travel={(number) => {
+                    close();
+                    ride(number);
+                  }}
+                />
+              ) : typeof panel === "object" && panel !== null ? (
+                <HallPlaque
+                  work={works[panel.plaque]}
+                  openRoom={() => {
+                    close();
+                    select(panel.plaque);
+                  }}
                 />
               ) : panel === "map" ? (
                 <div className="directory-interior">
@@ -462,7 +614,9 @@ function MuseumFloor({
                   <p>
                     {room
                       ? room.subtitle
-                      : "Choose a photograph to walk to its room entrance."}
+                      : floor.number > 1
+                        ? floor.question
+                        : "Choose a photograph to walk to its room entrance."}
                   </p>
                   {!room && (
                     <div className="floor-diagram" aria-hidden="true">
@@ -520,6 +674,41 @@ function MuseumFloor({
                       </li>
                     ))}
                   </ol>
+                  {room && (
+                    <div className="room-directions">
+                      {partner && (
+                        <button
+                          onClick={() => {
+                            close();
+                            visitPartner?.();
+                          }}
+                          aria-label={"Visit " + partner.title + " room"}
+                        >
+                          <Glyph kind="right" />
+                          Visit {partner.title} room
+                        </button>
+                      )}
+                      <button
+                        data-room-doorway
+                        onClick={() => {
+                          close();
+                          walk.approachDoor();
+                        }}
+                      >
+                        <Glyph kind="door" />
+                        Walk to the doorway
+                      </button>
+                    </div>
+                  )}
+                  {!room && (
+                    <button
+                      className="change-level"
+                      onClick={() => show("lift")}
+                    >
+                      <Glyph kind="lift" />
+                      Choose another floor
+                    </button>
+                  )}
                 </div>
               ) : (
                 <div className="directory-interior">
@@ -528,8 +717,8 @@ function MuseumFloor({
                   </h2>
                   <p>
                     {room
-                      ? "Move between the photographs and texts. Select a work to read its story, then close the label to resume from the same spot."
-                      : "Select any photograph in the main hall to walk into the exhibition devoted to it."}
+                      ? "Move between the photographs and texts. Select a work to read. Walk through the marked doorway after the last work to return to the hall, or find the doorway in Room contents."
+                      : "Select any photograph in the main hall to enter its room. Use the lift to reach the other floors."}
                   </p>
                   <dl className="tour-controls-list">
                     <div>

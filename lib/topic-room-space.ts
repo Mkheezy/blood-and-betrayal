@@ -20,6 +20,7 @@ type Chamber = {
 type Options = {
   initial: number;
   onInspect: (index: number) => void;
+  onExit?: () => void;
   onReady: () => void;
   onPin?: (x: number, y: number, visible: boolean) => void;
 };
@@ -211,7 +212,9 @@ export function mountTopicRoom(
   let raf = 0,
     disposed = false,
     ready = false;
-  let p = T.MathUtils.clamp(options.initial, 0, room.stations.length),
+  const finalStop = room.stations.length + 1;
+  let exited = false;
+  let p = T.MathUtils.clamp(options.initial, 0, finalStop),
     yaw = 0,
     pitch = 0,
     strafe = 0;
@@ -278,11 +281,16 @@ export function mountTopicRoom(
   const after = sideStart + sideBays * sideSpan;
   wall(-sideX, endZ, -sideX, after);
   wall(sideX, after, sideX, endZ);
-  wall(sideX, endZ, -sideX, endZ);
+  const halfDoor = 1.16,
+    doorHeight = 2.82;
+  wall(sideX, endZ, halfDoor, endZ);
+  wall(-halfDoor, endZ, -sideX, endZ);
   if (!lamps.length) {
     lamps.push(v(-1, ceilingY - 0.4, -2));
     targets.push(v(0, 2, backZ));
   }
+  lamps.push(v(0, 4.22, endZ - 1.65), v(-1.48, 4.1, endZ + 3.42));
+  targets.push(v(0, 2.18, endZ), v(-1.4, 1.63, endZ + 5.65));
   function imageTexture(
     url: string,
     onLoad: (map: T.Texture) => void,
@@ -646,13 +654,180 @@ export function mountTopicRoom(
         );
     }
   }
-  // Rear doors complete the enclosure when visitors turn back towards the entrance.
-  const doors = located(0, 0, endZ - 0.028, Math.PI);
-  solid(doors, casing, 0, 1.65, 0, 2.65, 3.3, 0.135);
+  // The opening is cut through the wall. Beyond its jambs lies a short bay of
+  // the concrete hall, with its burgundy partition, roof slot and mounted print.
+  const doors = located(0, 0, endZ, Math.PI);
+  const doorWidth = halfDoor * 2;
+  solid(
+    doors,
+    plaster,
+    0,
+    (ceilingY + doorHeight) / 2,
+    -0.16,
+    doorWidth + 0.04,
+    ceilingY - doorHeight,
+    0.32,
+  );
+  solid(
+    doors,
+    casing,
+    0,
+    doorHeight + 0.055,
+    0.035,
+    doorWidth + 0.19,
+    0.13,
+    0.29,
+  );
+  solid(doors, bronze, 0, doorHeight - 0.02, -0.14, doorWidth, 0.045, 0.45);
   for (const side of [-1, 1]) {
-    solid(doors, reveal, side * 0.638, 1.59, 0.088, 1.24, 3.14, 0.061);
-    solid(doors, bronze, side * 0.105, 1.4, 0.133, 0.031, 0.49, 0.055);
+    solid(
+      doors,
+      casing,
+      side * (halfDoor - 0.035),
+      doorHeight / 2,
+      -0.15,
+      0.085,
+      doorHeight,
+      0.52,
+    );
+    solid(
+      doors,
+      bronze,
+      side * (halfDoor - 0.074),
+      doorHeight / 2,
+      0.08,
+      0.029,
+      doorHeight,
+      0.09,
+    );
+    const leaf = new T.Group();
+    leaf.position.set(side * (halfDoor - 0.076), 0, -0.32);
+    leaf.rotation.y = -side * 1.46;
+    doors.add(leaf);
+    solid(leaf, casing, -side * 0.51, 1.37, 0, 1.02, 2.74, 0.068);
+    solid(leaf, reveal, -side * 0.51, 1.46, 0.039, 0.86, 2.18, 0.024);
+    solid(leaf, bronze, -side * 0.87, 1.21, 0.079, 0.026, 0.41, 0.079);
   }
+  solid(doors, bronze, 0, 0.012, -0.065, doorWidth, 0.024, 0.18);
+  solid(doors, dark, 0, doorHeight + 0.42, 0.1, 2.4, 0.52, 0.11);
+  const signCanvas = canvasTexture(1280, 256);
+  signCanvas.c.fillStyle = "#2b302b";
+  signCanvas.c.fillRect(0, 0, 1280, 256);
+  signCanvas.c.fillStyle = "#fff0d4";
+  signCanvas.c.font = "bold 128px Arial, sans-serif";
+  signCanvas.c.fillText("MAIN HALL", 64, 174, 939);
+  signCanvas.c.strokeStyle = "#f5d6a1";
+  signCanvas.c.lineWidth = 12;
+  signCanvas.c.lineCap = "square";
+  signCanvas.c.beginPath();
+  signCanvas.c.moveTo(1117, 188);
+  signCanvas.c.lineTo(1117, 72);
+  signCanvas.c.moveTo(1067, 121);
+  signCanvas.c.lineTo(1117, 68);
+  signCanvas.c.lineTo(1167, 121);
+  signCanvas.c.stroke();
+  const doorSign = surface(
+    doors,
+    flat("#fff", signCanvas.map),
+    0,
+    doorHeight + 0.42,
+    0.16,
+    2.32,
+    0.464,
+  );
+  const hitMaterial = flat("#fff");
+  hitMaterial.colorWrite = false;
+  hitMaterial.depthWrite = false;
+  const doorFace = surface(
+    doors,
+    hitMaterial,
+    0,
+    doorHeight / 2,
+    0.146,
+    doorWidth - 0.085,
+    doorHeight,
+  );
+  const hallLength = 10.6,
+    hallWidth = 8.24,
+    hallY = 4.68;
+  const hallFloor = finish("#69685f"),
+    hallWall = finish("#66665e"),
+    burgundy = finish("#7b3139");
+  solid(
+    doors,
+    hallFloor,
+    0,
+    -0.056,
+    -hallLength / 2 - 0.2,
+    hallWidth,
+    0.11,
+    hallLength,
+  );
+  solid(doors, hallWall, 0, hallY / 2, -hallLength, hallWidth, hallY, 0.28);
+  for (const side of [-1, 1]) {
+    solid(
+      doors,
+      hallWall,
+      (side * hallWidth) / 2,
+      hallY / 2,
+      -hallLength / 2,
+      0.27,
+      hallY,
+      hallLength,
+    );
+    solid(
+      doors,
+      slate,
+      side * 2.35,
+      hallY + 0.07,
+      -hallLength / 2,
+      3.56,
+      0.18,
+      hallLength,
+    );
+  }
+  solid(
+    doors,
+    skylight,
+    0,
+    hallY + 0.33,
+    -hallLength / 2,
+    1.3,
+    0.055,
+    hallLength,
+  );
+  for (let bay = 2.2; bay < hallLength; bay += 3.2) {
+    solid(doors, hallWall, 0, hallY - 0.18, -bay, hallWidth, 0.31, 0.38);
+    for (const side of [-1, 1])
+      solid(
+        doors,
+        hallWall,
+        side * (hallWidth / 2 - 0.17),
+        hallY / 2,
+        -bay,
+        0.41,
+        hallY,
+        0.38,
+      );
+  }
+  const redWing = located(1.83, 0, endZ + 5.26, Math.PI + 0.3);
+  solid(redWing, burgundy, 0, 1.72, -0.11, 3.28, 3.44, 0.22);
+  const hallMark = canvasTexture(1024, 560);
+  hallMark.c.fillStyle = "#e9dcc7";
+  hallMark.c.font = "bold 127px Arial,sans-serif";
+  hallMark.c.fillText("BLOOD &", 42, 251, 931);
+  hallMark.c.fillText("BETRAYAL", 42, 403, 931);
+  surface(
+    redWing,
+    flat("#fff", hallMark.map, true),
+    0.42,
+    1.89,
+    0.009,
+    2.02,
+    1.1,
+  );
+  const hallPanel = located(-1.64, 0, endZ + 5.62, Math.PI - 0.21);
+  solid(hallPanel, hallWall, 0, 1.79, -0.14, 3.0, 3.58, 0.28);
   const shadow = canvasTexture(512, 220);
   shadow.c.filter = "blur(20px)";
   shadow.c.fillStyle = "rgba(0,0,0,.53)";
@@ -722,36 +897,62 @@ export function mountTopicRoom(
     width: number;
     height: number;
     pin: T.Vector3;
+    railWidth: number;
   }[] = [];
   const cards: T.Mesh[] = [];
   function createLabel(item: Installation) {
-    const { map, c } = canvasTexture(880, 300);
-    c.fillStyle = "#d0c8b4";
-    c.fillRect(0, 0, 880, 300);
-    c.fillStyle = "#423d33";
-    c.font = "22px monospace";
+    const { map, c } = canvasTexture(1920, 510);
+    c.scale(1.5, 1.5);
+    c.fillStyle = "#f1ebdc";
+    c.fillRect(0, 0, 1280, 340);
+    c.fillStyle = "#544937";
+    c.font = "bold 30px Arial,sans-serif";
     c.fillText(
-      [item.kind, item.date].filter(Boolean).join("  ·  ").toLocaleUpperCase(),
-      37,
-      48,
-      806,
+      [item.kind, item.date]
+        .filter(Boolean)
+        .join("   ·   ")
+        .toLocaleUpperCase(),
+      42,
+      53,
+      1196,
     );
-    c.font = "bold 40px Georgia,serif";
-    const title = lines(c, item.title, 810).slice(0, 2);
-    title.forEach((s, i) => c.fillText(s, 35, 106 + i * 43, 810));
-    c.font = "24px Arial,sans-serif";
-    const caption = shortExcerpt(item.caption || item.body, 115);
-    lines(c, caption, 805)
-      .slice(0, 3)
-      .forEach((s, i) => c.fillText(s, 36, 190 + i * 31, 806));
+    const title = fitText(c, item.title, "bold %px Georgia,serif", 77, 1196, 1);
+    c.fillStyle = "#211e19";
+    c.fillText(title.wrapped[0], 40, 138, 1198);
+    c.fillStyle = "#433a2e";
+    c.fillRect(42, 161, 75, 4);
+    const original = (item.caption || item.body).trim();
+    const sentence = original.match(/^.*?[.!?](?=\s|$)/)?.[0];
+    const caption =
+      sentence && sentence.length <= 171
+        ? sentence
+        : shortExcerpt(original, 145);
+    const body = fitText(
+      c,
+      caption,
+      "normal %px Arial,sans-serif",
+      56,
+      1196,
+      3,
+    );
+    c.fillStyle = "#2a2822";
+    body.wrapped.forEach((line, i) =>
+      c.fillText(
+        line,
+        41,
+        (body.wrapped.length === 3 ? 211 : 228) + i * body.size * 1.0,
+        1197,
+      ),
+    );
     return flat("#fff", map);
   }
   function createInscription(item: Installation) {
-    const { map, c } = canvasTexture(1280, 965);
-    c.fillStyle = "#e1d8c6";
+    const { map, c } = canvasTexture(1920, 1448);
+    c.scale(1.5, 1.5);
+    c.fillStyle = "#efe9dc";
     c.fillRect(0, 0, 1280, 965);
     c.fillStyle = "#795335";
-    c.font = "30px monospace";
+    c.font = "bold 34px Arial,sans-serif";
     c.fillText(item.kind.toLocaleUpperCase(), 82, 91, 1110);
     c.fillStyle = "#362d24";
     const title = fitText(
@@ -769,10 +970,10 @@ export function mountTopicRoom(
     const rule = t0 + (title.wrapped.length - 1) * title.size * 1.02 + 46;
     c.fillStyle = "#a68a63";
     c.fillRect(80, rule, 92, 4);
-    c.fillStyle = "#332f27";
-    const excerpt = shortExcerpt(item.body, 355);
+    c.fillStyle = "#24221d";
+    const excerpt = shortExcerpt(item.body, 238);
     const available = 965 - rule - 102;
-    let font = 50,
+    let font = 73,
       paragraph: string[] = [];
     do {
       c.font = font + "px Georgia,serif";
@@ -788,10 +989,10 @@ export function mountTopicRoom(
   room.stations.forEach((item, i) => {
     const anchor = anchors[i];
     const mount = new T.Group();
-    mount.position.set(0, 1.99, 0.017);
+    mount.position.set(0, item.image ? 2.1 : 2.04, 0.18);
     anchor.add(mount);
     const outer = new T.Mesh(cube, frame);
-    outer.position.z = 0.052;
+    outer.position.z = -0.035;
     mount.add(outer);
     const lip = new T.Mesh(cube, frameEdge);
     lip.position.z = 0.103;
@@ -800,23 +1001,42 @@ export function mountTopicRoom(
     const artwork = item.image ? flat("#ffffff") : createInscription(item);
     const face = surface(mount, artwork, 0, 0, 0.121, 1, 1);
     face.userData.index = i;
-    const card = surface(
-      anchor,
-      createLabel(item),
-      0,
-      0.93,
-      0.073,
-      0.62,
-      0.211,
-    );
-    card.userData.index = i;
-    cards.push(card);
+    // A reading rail projects past the timber and pilasters. The slight tilt
+    // keeps its face toward the viewer at standing or seated eye height.
+    const rail = new T.Group();
+    const railWidth = i === 0 ? 2.82 : 2.61,
+      railHeight = (railWidth * 510) / 1920;
+    if (item.image) {
+      anchor.add(rail);
+      const slab = new T.Mesh(cube, bronze);
+      slab.scale.set(railWidth + 0.045, railHeight + 0.035, 0.075);
+      rail.add(slab);
+      const card = surface(
+        rail,
+        createLabel(item),
+        0,
+        0,
+        0.043,
+        railWidth,
+        railHeight,
+      );
+      card.userData.index = i;
+      cards.push(card);
+      for (const side of [-1, 1]) {
+        const cleat = new T.Mesh(cube, dark);
+        cleat.position.set(side * railWidth * 0.33, 0, -0.14);
+        cleat.scale.set(0.09, 0.1, 0.23);
+        rail.add(cleat);
+      }
+      rail.rotation.x = -0.23;
+    }
     const display = {
       group: mount,
       plane: face,
       width: 0,
       height: 0,
       pin: v(),
+      railWidth: item.image ? railWidth : 0,
     };
     displayed.push(display);
     function size(aspect: number) {
@@ -829,22 +1049,15 @@ export function mountTopicRoom(
       display.height = h + margin * 2 + 0.108;
       face.scale.set(w, h, 1);
       mat.scale.set(w + margin * 2, h + margin * 2, 1);
-      outer.scale.set(display.width, display.height, 0.1);
+      outer.scale.set(display.width, display.height, 0.27);
       lip.scale.set(display.width - 0.046, display.height - 0.046, 0.021);
       display.pin.set(w * 0.34, -h * 0.34, 0.14);
-      // Put small cards beside portraits and beneath broad prints.
-      const wallWidth = wallSegments.find(
-        (segment) => segment.station === i,
-      )!.width;
-      if (display.width + 0.88 < wallWidth) {
-        card.position.set(display.width * 0.5 + 0.385, 1.25, 0.055);
-      } else {
-        card.position.set(
-          Math.max(0, display.width * 0.5 - 0.34),
-          mount.position.y - display.height * 0.5 - 0.165,
-          0.075,
+      if (item.image)
+        rail.position.set(
+          0,
+          mount.position.y - display.height * 0.5 - 0.07 - railHeight * 0.5,
+          0.315,
         );
-      }
     }
     size(item.image ? 1.46 : 1280 / 965);
     if (item.image) {
@@ -881,6 +1094,34 @@ export function mountTopicRoom(
       );
     }
   });
+  // The same conservation texture feeds the small print seen through the door.
+  // It only becomes visible after the source in this room has decoded.
+  if (displayed[0]) {
+    const source = displayed[0].plane as T.Mesh<
+      T.BufferGeometry,
+      T.MeshBasicMaterial
+    >;
+    const preview = surface(hallPanel, source.material, 0, 1.86, 0.08, 1, 1);
+    const backing = new T.Mesh(cube, frame);
+    backing.position.set(0, 1.86, 0.04);
+    hallPanel.add(backing);
+    const trim = surface(hallPanel, paper, 0, 1.86, 0.074, 1, 1);
+    function fitPreview() {
+      const aspect = source.scale.x / source.scale.y,
+        height = Math.min(1.8, 2.3 / aspect);
+      preview.visible = source.visible;
+      preview.material = source.material;
+      preview.scale.set(height * aspect, height, 1);
+      trim.scale.set(height * aspect + 0.12, height + 0.12, 1);
+      backing.scale.set(height * aspect + 0.2, height + 0.2, 0.059);
+    }
+    fitPreview();
+    promises.push(
+      Promise.all(promises).then(() => {
+        if (!disposed) fitPreview();
+      }),
+    );
+  }
   const batches = new Map<
     string,
     { geo: T.BufferGeometry; mat: T.Material; matrices: T.Matrix4[] }
@@ -911,7 +1152,25 @@ export function mountTopicRoom(
     normal = v();
   const hitRay = new T.Raycaster(),
     screenPoint = new T.Vector2();
-  const interactive = [...displayed.map((item) => item.plane), ...cards];
+  const interactive = [
+    ...displayed.map((item) => item.plane),
+    ...cards,
+    doorFace,
+    doorSign,
+  ];
+  const approachFraction = 0.65;
+  function approach(eye: T.Vector3, aim: T.Vector3) {
+    const horizontal =
+      Math.tan(T.MathUtils.degToRad(camera.fov) * 0.5) * camera.aspect;
+    const clearance = Math.max(3.85, 1.47 / horizontal);
+    eye.set(0, 1.65, endZ - clearance);
+    aim.set(0, 1.77, endZ + 0.12);
+  }
+  function leave() {
+    if (exited || disposed || !options.onExit) return;
+    exited = true;
+    options.onExit();
+  }
   function stop(index: number, eye: T.Vector3, aim: T.Vector3) {
     const halfTan = Math.tan(T.MathUtils.degToRad(camera.fov) * 0.5);
     if (index === 0) {
@@ -920,13 +1179,22 @@ export function mountTopicRoom(
       aim.set(0, 2.32, backZ + 0.5);
       return;
     }
+    if (index === finalStop) {
+      eye.set(0, 1.65, endZ + 0.002);
+      aim.set(0, 1.82, endZ + 5.78);
+      return;
+    }
     const item = displayed[index - 1];
     const distance = Math.min(
       8.82,
-      Math.max(3.26, (item.width * 0.51 + 0.22) / (camera.aspect * halfTan)),
+      Math.max(
+        item.railWidth ? 3.9 : 3.26,
+        (Math.max(item.width, item.railWidth) * 0.51 + 0.22) /
+          (camera.aspect * halfTan),
+      ),
     );
     eye.set(0, 1.65, distance);
-    aim.set(0, 1.91, 0.05);
+    aim.set(0, item.railWidth ? 1.7 : 1.96, 0.05);
     anchors[index - 1].localToWorld(eye);
     anchors[index - 1].localToWorld(aim);
   }
@@ -959,13 +1227,22 @@ export function mountTopicRoom(
     raf = 0;
     if (disposed || !host.clientWidth || !host.clientHeight) return;
     const from = Math.floor(p),
-      to = Math.min(room.stations.length, from + 1),
-      t = p - from,
-      s = t * t * (3 - 2 * t);
+      to = Math.min(finalStop, from + 1);
+    let t = p - from;
     stop(from, eye0, aim0);
     stop(to, eye1, aim1);
+    if (from === room.stations.length && to === finalStop) {
+      if (t <= approachFraction) {
+        approach(eye1, aim1);
+        t /= approachFraction;
+      } else {
+        approach(eye0, aim0);
+        t = (t - approachFraction) / (1 - approachFraction);
+      }
+    }
+    const s = t * t * (3 - 2 * t);
     camera.position.lerpVectors(eye0, eye1, t);
-    if (!from)
+    if (!from && to !== finalStop)
       camera.position.x +=
         (variant % 2 === 0 ? 0.54 : -0.54) * Math.sin(Math.PI * t);
     const angleA = Math.atan2(eye0.x - aim0.x, eye0.z - aim0.z);
@@ -987,7 +1264,15 @@ export function mountTopicRoom(
       0,
       "YXZ",
     );
-    camera.translateX(strafe);
+    camera.translateX(
+      strafe *
+        (1 -
+          T.MathUtils.smoothstep(
+            p,
+            room.stations.length + 0.22,
+            finalStop - 0.03,
+          )),
+    );
     camera.position.x = T.MathUtils.clamp(
       camera.position.x,
       -sideX + 0.3,
@@ -996,11 +1281,12 @@ export function mountTopicRoom(
     camera.position.z = T.MathUtils.clamp(
       camera.position.z,
       backZ + 0.3,
-      endZ - 0.3,
+      endZ + 0.004,
     );
     camera.updateMatrixWorld();
     renderer.render(scene, camera);
     projectedPin();
+    if (ready && p >= finalStop) leave();
   }
   function redraw() {
     if (!raf && !disposed) raf = requestAnimationFrame(render);
@@ -1055,25 +1341,31 @@ export function mountTopicRoom(
       .find((h) => h.object.visible);
     if (!hit) return;
     hitRay.far = Math.max(0.001, hit.distance - 0.012);
-    if (!hitRay.intersectObjects(blockers, false).length)
-      options.onInspect(hit.object.userData.index as number);
+    const clear = !hitRay.intersectObjects(blockers, false).length;
     hitRay.far = Infinity;
+    if (!clear) return;
+    if (hit.object === doorFace || hit.object === doorSign) leave();
+    else options.onInspect(hit.object.userData.index as number);
   }
   host.addEventListener("pointerdown", down);
   host.addEventListener("pointermove", moved);
   host.addEventListener("pointerup", up);
   host.addEventListener("pointercancel", cancel);
-  function getHotspots(): Hotspot[] {
-    if (disposed) return [];
+  function syncProjection() {
     renderer.getSize(size);
     if (size.x !== host.clientWidth || size.y !== host.clientHeight) resize();
     if (raf) {
       cancelAnimationFrame(raf);
       render();
     }
+  }
+  function projectInstallations(meshes: T.Mesh[]): Hotspot[] {
+    if (disposed) return [];
+    syncProjection();
     const hits: (Hotspot & { distance: number })[] = [];
     const ray = new T.Raycaster();
-    displayed.forEach(({ plane: mesh }, index) => {
+    meshes.forEach((mesh) => {
+      const index = mesh.userData.index as number;
       if (!mesh.visible) return;
       const center = mesh.getWorldPosition(v()),
         toEye = camera.position.clone().sub(center);
@@ -1117,6 +1409,63 @@ export function mountTopicRoom(
       .sort((a, b) => a.distance - b.distance)
       .map(({ index, polygon }) => ({ index, polygon }));
   }
+  function getDoorHotspot(): { polygon: [number, number][] } | null {
+    if (disposed) return null;
+    syncProjection();
+    doorFace.updateWorldMatrix(true, false);
+    const center = doorFace.getWorldPosition(v());
+    if (
+      v(0, 0, 1)
+        .transformDirection(doorFace.matrixWorld)
+        .dot(camera.position.clone().sub(center)) <= 0
+    )
+      return null;
+    const corners = [
+      [-0.5, 0.5],
+      [0.5, 0.5],
+      [0.5, -0.5],
+      [-0.5, -0.5],
+    ].map(([x, y]) => doorFace.localToWorld(v(x, y, 0)));
+    const ray = new T.Raycaster();
+    if (
+      ![center, ...corners].some((c) => {
+        const d = c.clone().sub(camera.position);
+        ray.far = d.length() - 0.015;
+        ray.set(camera.position, d.normalize());
+        return !ray.intersectObjects(blockers, false).length;
+      })
+    )
+      return null;
+    // Clip the physical doorway to the viewing frustum before converting from
+    // homogeneous coordinates. A doorway at the edge of a phone can be part-visible.
+    const worldToClip = new T.Matrix4().multiplyMatrices(
+      camera.projectionMatrix,
+      camera.matrixWorldInverse,
+    );
+    let polygon = corners.map((c) =>
+      new T.Vector4(c.x, c.y, c.z, 1).applyMatrix4(worldToClip),
+    );
+    for (const axis of ["x", "y", "z"] as const) {
+      for (const sign of [-1, 1]) {
+        const next: T.Vector4[] = [];
+        polygon.forEach((a, i) => {
+          const b = polygon[(i + 1) % polygon.length];
+          const da = a.w + sign * a[axis],
+            db = b.w + sign * b[axis];
+          if (da >= 0) next.push(a);
+          if (da < 0 !== db < 0) next.push(a.clone().lerp(b, da / (da - db)));
+        });
+        polygon = next;
+        if (polygon.length < 3) return null;
+      }
+    }
+    return {
+      polygon: polygon.map((c) => [
+        T.MathUtils.clamp((c.x / c.w + 1) * 0.5, 0, 1),
+        T.MathUtils.clamp((1 - c.y / c.w) * 0.5, 0, 1),
+      ]),
+    };
+  }
   resize();
   Promise.all(promises).then(() => {
     if (ready || disposed) return;
@@ -1126,11 +1475,15 @@ export function mountTopicRoom(
     host.dataset.ready = "true";
     renderer.domElement.dataset.ready = "true";
     options.onReady();
+    if (p >= finalStop) leave();
   });
   return {
-    getHotspots,
+    getHotspots: () =>
+      projectInstallations(displayed.map((item) => item.plane)),
+    getPlaqueHotspots: () => projectInstallations(cards),
+    getDoorHotspot,
     move(progress: number, lookYaw: number, lookPitch: number, lateral = 0) {
-      const next = T.MathUtils.clamp(progress, 0, room.stations.length),
+      const next = T.MathUtils.clamp(progress, 0, finalStop),
         vertical = T.MathUtils.clamp(lookPitch, -1.26, 1.26);
       if (
         p === next &&

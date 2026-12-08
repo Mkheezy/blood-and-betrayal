@@ -1,3 +1,4 @@
+import type { MuseumFloorData } from "@/lib/museum-floors";
 import type { RoomStation, TopicRoom } from "@/lib/topic-rooms";
 import { CorrectionForm } from "./CorrectionForm";
 
@@ -5,10 +6,14 @@ export function RoomLabel({
   room,
   station,
   inbox,
+  partner,
+  visitPartner,
 }: {
   room: TopicRoom;
   station: RoomStation;
   inbox: boolean;
+  partner?: TopicRoom;
+  visitPartner?: () => void;
 }) {
   return (
     <article className="reading-interior room-label-reading">
@@ -33,6 +38,17 @@ export function RoomLabel({
           <p key={i}>{p}</p>
         ))}
       </div>
+      {partner &&
+        (station.id === "comparison" ||
+          /compar|paired/i.test(station.kind)) && (
+          <button
+            className="change-level"
+            onClick={visitPartner}
+            aria-label={"Visit " + partner.title + " room"}
+          >
+            Visit {partner.title} room
+          </button>
+        )}
       <details className="tour-references">
         <summary>Sources{station.image ? " and image credit" : ""}</summary>
         <ol>
@@ -64,7 +80,8 @@ export function RoomLabel({
   );
 }
 
-export function RoomTranscript({ rooms }: { rooms: TopicRoom[] }) {
+export function RoomTranscript({ floors }: { floors: MuseumFloorData[] }) {
+  const rooms = floors.flatMap((f) => f.rooms);
   return (
     <noscript>
       <style>
@@ -76,53 +93,76 @@ export function RoomTranscript({ rooms }: { rooms: TopicRoom[] }) {
         <h1>Blood &amp; Betrayal</h1>
         <p>Choose a room to explore its photographs, stories and wall texts.</p>
         <nav aria-label="Museum rooms">
-          {rooms.map((r) => (
-            <a key={r.id} href={"#room/" + r.id}>
-              {r.title}
-            </a>
+          {floors.map((f) => (
+            <div key={f.number} id={"floor/" + f.number}>
+              <h2>
+                Floor {f.number} · {f.title}
+              </h2>
+              <p>{f.question}</p>
+              {f.rooms.map((r) => (
+                <a key={r.id} href={"#room/" + r.id}>
+                  {r.title}
+                </a>
+              ))}
+            </div>
           ))}
         </nav>
-        {rooms.map((room, i) => (
-          <article key={room.id} id={room.id}>
-            <p className="tour-label">Room {String(i + 1).padStart(2, "0")}</p>
-            <h2 id={"room/" + room.id}>{room.title}</h2>
-            <p>{room.subtitle}</p>
-            {room.stations.map((s) => (
-              <section key={s.id} data-station={s.id}>
-                <p className="tour-label">{s.kind}</p>
-                <h3>{s.title}</h3>
-                {s.image && (
-                  <figure>
-                    <img
-                      loading="lazy"
-                      src={s.image}
-                      alt={s.caption || s.title}
-                    />
-                    <figcaption>
-                      {s.caption} · {s.credit}
-                      {s.license && " · " + s.license}
-                    </figcaption>
-                  </figure>
-                )}
-                {s.body.split("\n\n").map((p, j) => (
-                  <p key={j}>{p}</p>
-                ))}
-                <details>
-                  <summary>Sources</summary>
-                  <ol>
-                    {s.sources.map((ref, j) => (
-                      <li key={j}>
-                        {ref.title} · {ref.url}
-                      </li>
-                    ))}
-                    {s.photoSource && <li>{s.photoSource}</li>}
-                    {s.terms && <li>{s.terms}</li>}
-                  </ol>
-                </details>
-              </section>
-            ))}
-          </article>
-        ))}
+        {floors.map((floor) =>
+          floor.rooms.map((room, i) => (
+            <article key={room.id} id={room.id}>
+              <p className="tour-label">
+                Floor {floor.number} · Room {String(i + 1).padStart(2, "0")}
+              </p>
+              <h2 id={"room/" + room.id}>{room.title}</h2>
+              <p>{room.subtitle}</p>
+              {room.stations.map((s) => (
+                <section key={s.id} data-station={s.id}>
+                  <p className="tour-label">{s.kind}</p>
+                  <h3>{s.title}</h3>
+                  {s.image && (
+                    <figure>
+                      <img
+                        loading="lazy"
+                        src={s.image}
+                        alt={s.caption || s.title}
+                      />
+                      <figcaption>
+                        {s.caption} · {s.credit}
+                        {s.license && " · " + s.license}
+                      </figcaption>
+                    </figure>
+                  )}
+                  {s.body.split("\n\n").map((p, j) => (
+                    <p key={j}>{p}</p>
+                  ))}
+                  <details>
+                    <summary>Sources</summary>
+                    <ol>
+                      {s.sources.map((ref, j) => (
+                        <li key={j}>
+                          {ref.title} · {ref.url}
+                        </li>
+                      ))}
+                      {s.photoSource && <li>{s.photoSource}</li>}
+                      {s.terms && <li>{s.terms}</li>}
+                    </ol>
+                  </details>
+                </section>
+              ))}
+              {room.pairedRoom && (
+                <p>
+                  <a href={"#room/" + room.pairedRoom}>
+                    Visit {rooms.find((r) => r.id === room.pairedRoom)?.title}{" "}
+                    room
+                  </a>
+                </p>
+              )}
+              <a href={"#floor/" + floor.number}>
+                Return to the floor {floor.number} hall
+              </a>
+            </article>
+          )),
+        )}
       </section>
     </noscript>
   );

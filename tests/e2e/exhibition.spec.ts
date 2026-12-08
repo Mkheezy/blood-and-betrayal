@@ -9,6 +9,10 @@ test("previous public paths return to their exhibit inside the tour", async ({
     ["/museum/marikana", "marikana"],
     ["/memorial/joseph-gumede", "esidimeni"],
     ["/archive", "entrance"],
+    ["/museum/biko", "biko"],
+    ["/cases/mido-macia", "mido-macia"],
+    ["/museum/sharpeville", "sharpeville"],
+    ["/cases/mthokozisi-ntumba", "mthokozisi-ntumba"],
     ["/museum/photograph/deokaran-vigil", "deokaran"],
   ]) {
     await page.goto(url);
@@ -19,7 +23,7 @@ test("previous public paths return to their exhibit inside the tour", async ({
   }
 });
 
-const rooms = [
+const rooms: [string, string, number?][] = [
   ["Marikana", "marikana"],
   ["Andries Tatane", "andries-tatane"],
   ["Phehla", "fees-must-fall"],
@@ -28,15 +32,19 @@ const rooms = [
   ["Lethole", "thembisa-hospital"],
   ["Deokaran", "deokaran"],
   ["Usindiso", "usindiso"],
+  ["Biko", "biko", 2],
+  ["Macia", "mido-macia", 2],
+  ["Sharpeville", "sharpeville", 3],
+  ["Ntumba", "mthokozisi-ntumba", 3],
 ];
 
-for (const [name, id] of rooms) {
+for (const [name, id, level = 1] of rooms) {
   test(
     "a phone visitor can reach every station in the " + name + " room",
     async ({ page }) => {
       await page.setViewportSize({ width: 360, height: 740 });
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/");
+      await page.goto(level === 1 ? "/" : "/#floor/" + level);
       await page
         .getByRole("button", { name: "Floor plan", exact: true })
         .click();
@@ -68,13 +76,14 @@ for (const [name, id] of rooms) {
       });
       await contents.click();
       const links = page.locator(
-        'button[data-station-link]:not([data-station-link="overview"])',
+        'button[data-station-link]:not([data-station-link="overview"]):not([data-station-link="exit"])',
       );
       const stations = await links.evaluateAll((buttons) =>
         buttons.map((button) => button.getAttribute("data-station-link")!),
       );
       const photos = new Set<string>();
       const labels = new Set<string>();
+      let pairedLabel = false;
       for (const station of stations) {
         await page.locator(`button[data-station-link="${station}"]`).click();
         await expect(stage).toHaveAttribute("data-station", station);
@@ -86,6 +95,10 @@ for (const [name, id] of rooms) {
         const heading = label.getByRole("heading").first();
         await expect(heading).toBeVisible();
         labels.add(await heading.innerText());
+        if (
+          await label.getByRole("button", { name: /^Visit .+ room$/ }).count()
+        )
+          pairedLabel = true;
         await label
           .locator("summary")
           .filter({ hasText: /^Sources/ })
@@ -116,8 +129,13 @@ for (const [name, id] of rooms) {
           page.locator(`button[data-station-link="${station}"]`),
         ).toHaveAttribute("aria-current", "location");
       }
-      expect(photos.size).toBeGreaterThanOrEqual(3);
+      expect(photos.size).toBeGreaterThanOrEqual(level === 1 ? 3 : 2);
       expect(labels.size).toBe(stations.length);
+      if (level > 1)
+        expect(
+          pairedLabel,
+          "The comparative label should lead to its partner room",
+        ).toBe(true);
       await page.locator('button[data-station-link="overview"]').click();
       await expect(stage).toHaveAttribute("data-station", "overview");
       await room
@@ -182,8 +200,12 @@ test.describe("without JavaScript", () => {
     await page.goto("/#thembisa-hospital");
     const exhibition = page.locator(".tour-without-js");
     await expect(exhibition).toBeVisible();
-    for (const [, id] of rooms) {
+    for (const [, id, level = 1] of rooms) {
       const room = exhibition.locator(`article[id="${id}"]`);
+      if (level > 1)
+        await expect(
+          room.getByRole("link", { name: /^Visit .+ room$/ }),
+        ).toHaveAttribute("href", /^#room\//);
       const stations = room.locator("[data-station]");
       const count = await stations.count();
       expect(count, id).toBeGreaterThanOrEqual(3);
@@ -192,7 +214,7 @@ test.describe("without JavaScript", () => {
           .locator("img")
           .evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src"))),
       );
-      expect(sources.size, id).toBeGreaterThanOrEqual(3);
+      expect(sources.size, id).toBeGreaterThanOrEqual(level === 1 ? 3 : 2);
       for (const station of await stations.all()) {
         await expect(station.locator("p").first()).toHaveText(/\S/);
         await expect(station.locator("details").first()).toContainText(

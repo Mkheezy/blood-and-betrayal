@@ -1,7 +1,12 @@
 import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { photos, records, people, memorialSources } from "../lib/catalog.js";
 import { holdings, sources, galleryClaims } from "./exhibition-records.mjs";
-import { tourClaims, tourPhotos, tourSources } from "./tour-records.mjs";
+import {
+  floorPhotoUses,
+  tourClaims,
+  tourPhotos,
+  tourSources,
+} from "./tour-records.mjs";
 await mkdir("docs/registries", { recursive: true });
 const details = JSON.parse(await readFile("lib/media-details.json", "utf8"));
 const museumSources = JSON.parse(
@@ -72,7 +77,14 @@ await writeFile(
           "Fictional empty limestone entrance. Each documentary print is displayed separately with its own credit and licence.",
         peopleDepicted: false,
       },
-    ],
+    ].map((photo) => {
+      const placements = floorPhotoUses.filter(
+        (use) => use.mediaId === photo.id,
+      );
+      return placements.length
+        ? { ...photo, floorExhibitions: placements }
+        : photo;
+    }),
     null,
     2,
   ) + "\n",

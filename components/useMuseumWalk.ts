@@ -1,13 +1,22 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { MuseumFloorData } from "@/lib/museum-floors";
+import { entranceFragment } from "@/lib/museum-location";
 import type { TourWork } from "@/lib/tour";
 import type { TopicRoom } from "@/lib/topic-rooms";
 import type { mountTourSpace } from "@/lib/tour-space";
 type Engine = Pick<ReturnType<typeof mountTourSpace>, "move" | "dispose"> & {
+  getPlaqueHotspots?: () => unknown;
+  getDoorHotspot?: () => unknown;
+  getLiftHotspots?: () => unknown;
   getHotspots?: ReturnType<typeof mountTourSpace>["getHotspots"];
 };
 type FloorArgs = {
   works: TourWork[];
+  floor: MuseumFloorData;
+  onDoor: () => void;
+  onLift: () => void;
+  onPlaque: (index: number) => void;
   room?: TopicRoom;
   inactive: boolean;
   modalOpen: boolean;
@@ -26,17 +35,38 @@ const aliases: Record<string, string> = {
 };
 export function useMuseumWalk({
   works,
+  floor,
+  onDoor,
+  onLift,
+  onPlaque,
   room,
   inactive,
   modalOpen,
   onSelect,
   onShortcut,
 }: FloorArgs) {
-  const count = room?.stations.length ?? works.length;
-  const callbacks = useRef({ onSelect, onShortcut, modalOpen, inactive });
+  const count = room ? room.stations.length + 1 : works.length;
+  const level = floor.number;
+  const callbacks = useRef({
+    onSelect,
+    onShortcut,
+    modalOpen,
+    inactive,
+    onDoor,
+    onLift,
+    onPlaque,
+  });
   useEffect(() => {
-    callbacks.current = { onSelect, onShortcut, modalOpen, inactive };
-  }, [onSelect, onShortcut, modalOpen, inactive]);
+    callbacks.current = {
+      onSelect,
+      onShortcut,
+      modalOpen,
+      inactive,
+      onDoor,
+      onLift,
+      onPlaque,
+    };
+  }, [onSelect, onShortcut, modalOpen, inactive, onDoor, onLift, onPlaque]);
   const [stop, setStop] = useState(0);
   const [mode, setMode] = useState<"pending" | "walk" | "still">("pending");
   const [still, setStill] = useState(false);
@@ -65,10 +95,10 @@ export function useMuseumWalk({
         history.replaceState(
           null,
           "",
-          "#" + (index ? works[index - 1].id : "entrance"),
+          "#" + (index ? works[index - 1].id : entranceFragment(level)),
         );
     },
-    [works, room],
+    [works, room, level],
   );
   const go = useCallback(
     (position: number, instant = false, writeUrl = true) => {
@@ -79,12 +109,16 @@ export function useMuseumWalk({
       l.side = 0;
       if (instant || reduced.current || modeRef.current !== "walk") {
         l.p = l.to;
+        if (room && l.p === count && modeRef.current !== "walk") {
+          callbacks.current.onDoor();
+          return;
+        }
         commitStop(Math.round(l.p), writeUrl);
         scene.current?.move(l.p, 0, 0, 0);
       }
       wake.current();
     },
-    [commitStop, count],
+    [commitStop, count, room],
   );
 
   useEffect(() => {
@@ -136,6 +170,11 @@ export function useMuseumWalk({
     let alive = true;
     const options = {
       initial: lens.current.p,
+      floorNumber: level,
+      floorTitle: floor.title,
+      onExit: () => callbacks.current.onDoor(),
+      onLift: () => callbacks.current.onLift(),
+      onPlaque: (index: number) => callbacks.current.onPlaque(index),
       onReady: () => {
         if (alive) host.dataset.ready = "true";
       },
@@ -155,6 +194,15 @@ export function useMuseumWalk({
       setMode("still");
     }
     function snapshot() {
+      host.dataset.plaques = JSON.stringify(
+        scene.current?.getPlaqueHotspots?.() || [],
+      );
+      host.dataset.door = JSON.stringify(
+        scene.current?.getDoorHotspot?.() ?? null,
+      );
+      host.dataset.lift = JSON.stringify(
+        scene.current?.getLiftHotspots?.() || [],
+      );
       host.dataset.hotspots = JSON.stringify(
         scene.current?.getHotspots?.() || [],
       );
@@ -187,7 +235,7 @@ export function useMuseumWalk({
       scene.current = null;
       delete host.dataset.ready;
     };
-  }, [room, works, mode, inactive]);
+  }, [room, works, mode, inactive, level, floor.title]);
   useEffect(() => {
     if (inactive) return;
     let last = 0;
@@ -256,7 +304,7 @@ export function useMuseumWalk({
       e.preventDefault();
       if (modeRef.current !== "walk") {
         if (!e.repeat && ["w", "arrowup", "s", "arrowdown"].includes(k))
-          go(current.current + (k === "w" || k === "arrowup" ? 1 : -1));
+          step(k === "w" || k === "arrowup" ? 1 : -1);
         return;
       }
       if (!e.repeat && ["w", "arrowup", "s", "arrowdown"].includes(k))
@@ -297,7 +345,7 @@ export function useMuseumWalk({
           Math.abs(discreteWheel) > 48 &&
           performance.now() - previousStep > 340
         ) {
-          go(current.current + Math.sign(discreteWheel));
+          step(Math.sign(discreteWheel));
           discreteWheel = 0;
           previousStep = performance.now();
         }
@@ -370,10 +418,30 @@ export function useMuseumWalk({
       e.pointerType === "touch" &&
       Math.abs(e.clientY - t.y) > 48
     )
-      go(current.current + Math.sign(t.y - e.clientY));
+      step(Math.sign(t.y - e.clientY));
     touch.current = null;
   }
-  const forward = () => go(Math.min(count, Math.round(lens.current.to) + 1));
+  function step(direction: number) {
+    const next = Math.round(lens.current.to) + direction;
+    if (room && direction > 0 && next === count) go(count - 0.35);
+    else go(next);
+  }
+  const forward = () => step(1);
+  const approachDoor = () => {
+    freeze();
+    go(count - 0.35, true);
+  };
+  function throughDoor() {
+    if (modeRef.current !== "walk" || !scene.current) {
+      callbacks.current.onDoor();
+      return;
+    }
+    go(count);
+  }
+  function leaveViaDoor() {
+    if (modeRef.current === "walk" && scene.current) approachDoor();
+    throughDoor();
+  }
   function freeze() {
     held.current.clear();
     lens.current.to = lens.current.p;
@@ -393,6 +461,9 @@ export function useMuseumWalk({
     canFull,
     go,
     forward,
+    approachDoor,
+    throughDoor,
+    leaveViaDoor,
     back: () => go(Math.round(lens.current.to) - 1),
     fullscreen,
     motion,

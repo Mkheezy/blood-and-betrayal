@@ -1,4 +1,4 @@
-// Capture each room's entrance camera for visitors using still viewpoints.
+// Capture each room's entrance and exit cameras for visitors using still viewpoints.
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -12,7 +12,7 @@ const viewports = [
   { width: 450, height: 820, suffix: "-small" },
 ];
 const screenshotStyle = `
-  .room-hud, .room-pin, .room-instruction { visibility: hidden !important; }
+  .topic-room-stage > :not(.topic-room-world) { visibility: hidden !important; }
   .topic-room-stage { z-index: 9999 !important; }
   .topic-room-world { z-index: 9999 !important; }
 `;
@@ -65,65 +65,96 @@ try {
     reducedMotion: "no-preference",
   });
   page.on("pageerror", (error) => console.error(error.message));
-  await page.goto(origin, { waitUntil: "domcontentloaded" });
-  const stops = page.locator(
-    '.tour-track button[data-stop]:not([data-stop="entrance"])',
-  );
-  await stops.first().waitFor({ state: "attached" });
-  const ids = await stops.evaluateAll((buttons) =>
-    buttons.map((button) => button.getAttribute("data-stop")),
-  );
+  const ids = [];
+  for (const level of [1, 2, 3]) {
+    const entrance = level === 1 ? "entrance" : "floor-" + level;
+    const hash = level === 1 ? "entrance" : "floor/" + level;
+    await page.goto(new URL("/#" + hash, origin).href, {
+      waitUntil: "domcontentloaded",
+    });
+    await page
+      .locator(`.main-hall .tour-stage[data-stop="${entrance}"]`)
+      .waitFor();
+    const stops = await page
+      .locator(".main-hall .tour-track button[data-stop]")
+      .evaluateAll((buttons) =>
+        buttons.slice(1).map((button) => button.dataset.stop),
+      );
+    if (!stops.length) throw new Error("No rooms found on floor " + level);
+    ids.push(...stops);
+  }
   for (const { width, height, suffix } of viewports) {
     await page.setViewportSize({ width, height });
     for (const id of ids) {
       await page.goto(new URL("/#room/" + id, origin).href, {
         waitUntil: "domcontentloaded",
       });
-      const stage = page.locator(
-        `.topic-room[data-room="${id}"] .topic-room-stage[data-station="overview"]`,
-      );
-      const world = stage.locator('.topic-room-world[data-ready="true"]');
-      const canvas = world.locator("canvas");
-      await canvas.waitFor({ timeout: 90000 });
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        await new Promise((resolve) =>
-          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      const room = page.locator(`.topic-room[data-room="${id}"]`);
+      for (const station of ["overview", "exit"]) {
+        if (station === "exit") {
+          await room
+            .getByRole("button", { name: "Room contents", exact: true })
+            .click();
+          await page.locator("dialog[open] [data-room-doorway]").click();
+        }
+        const stage = room.locator(
+          `.topic-room-stage[data-station="${station}"]`,
         );
-      });
-      const name = id + suffix;
-      const view = await world.evaluate((host) => {
-        host.dispatchEvent(new Event("tour-snapshot"));
-        return {
-          size: [host.clientWidth, host.clientHeight],
-          hotspots: JSON.parse(host.dataset.hotspots),
-        };
-      });
-      view.hotspots = view.hotspots
-        .map(({ index, polygon }) => ({
-          index,
-          polygon: clipToScreen(polygon),
-        }))
-        .filter(({ polygon }) => polygon.length >= 3);
-      if (!view.hotspots.length)
-        throw new Error("No selectable works visible in " + name);
-      viewpoints[name] = view;
-      const png = path.join(scratch, name + ".png");
-      await canvas.screenshot({ path: png, style: screenshotStyle });
-      execFileSync("convert", [
-        png,
-        "-quality",
-        "86",
-        path.join(destination, name + ".webp"),
-      ]);
-      console.log(
-        "Captured",
-        name,
-        view.size,
-        "with",
-        view.hotspots.length,
-        "visible works",
-      );
+        const world = stage.locator('.topic-room-world[data-ready="true"]');
+        const canvas = world.locator("canvas");
+        await canvas.waitFor({ timeout: 90000 });
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          );
+        });
+        const name = id + (station === "exit" ? "-exit" : "") + suffix;
+        const view = await world.evaluate((host) => {
+          host.dispatchEvent(new Event("tour-snapshot"));
+          return {
+            size: [host.clientWidth, host.clientHeight],
+            hotspots: JSON.parse(host.dataset.hotspots),
+            door: JSON.parse(host.dataset.door),
+            plaques: JSON.parse(host.dataset.plaques),
+          };
+        });
+        for (const key of ["hotspots", "plaques"]) {
+          view[key] = view[key]
+            .map(({ index, polygon }) => ({
+              index,
+              polygon: clipToScreen(polygon),
+            }))
+            .filter(({ polygon }) => polygon.length >= 3);
+        }
+        if (!view.plaques.length) delete view.plaques;
+        if (view.door) {
+          const polygon = clipToScreen(view.door.polygon);
+          view.door = polygon.length >= 3 ? { polygon } : null;
+        }
+        if (station === "overview" && !view.hotspots.length)
+          throw new Error("No selectable works visible in " + name);
+        if (station === "exit" && !view.door)
+          throw new Error("No doorway visible in " + name);
+        viewpoints[name] = view;
+        const png = path.join(scratch, name + ".png");
+        await canvas.screenshot({ path: png, style: screenshotStyle });
+        execFileSync("convert", [
+          png,
+          "-quality",
+          "86",
+          path.join(destination, name + ".webp"),
+        ]);
+        console.log(
+          "Captured",
+          name,
+          view.size,
+          "with",
+          view.hotspots.length,
+          "visible works",
+          view.door ? "and doorway" : "",
+        );
+      }
     }
   }
   await writeFile(

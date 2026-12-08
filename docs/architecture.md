@@ -10,6 +10,10 @@ Small and desktop viewpoints are captured from the same renderer. Each includes 
 
 Hall and room navigation use the same motion controller. Only the visible floor holds a WebGL context, while its parent retains the previous hall camera pose. Visiting a room creates a browser history entry. A direct room bookmark returns to its corresponding hall work. Mobile and desktop room overviews preserve projected artwork hit areas, and each stop also has a photograph or written wall text for visitors who select still viewpoints. Generate these overviews with `CHROMIUM_PATH=/usr/bin/chromium MUSEUM_ORIGIN=http://localhost:3000 node scripts/render-topic-rooms.mjs`, then rebuild.
 
+The three floor collections are assembled in `lib/museum-floors.ts`. The original case and camera identifiers continue to serve floor 1. Each upper floor has a different hall and a pair of rooms from `lib/floors/`. Each pair shares a research question. A station keeps its own sources and a documentary image retains its credit, caption and reuse terms. The visible floor supplies the lift destination, hall photographs and local room numbers. A direct bookmark resolves its floor before the camera starts.
+
+The final room camera position lies beyond the physical doorway. A visitor can approach the opening, turn to it and select it, or follow the walking path through its threshold. Photographs, plaques, lifts and doors have separate interaction targets, with projected regions on the still cameras. Hall plaques open a magnified caption. Room plaques open their sourced wall label. The full HTML reading includes floor directories and links between paired cases.
+
 ## Edition and workflow
 
 The initial edition, profiles, photo metadata and court milestones are versioned separately from interactive components. Each factual case sentence has a stable claim identifier and a primary source association. The document reader distinguishes editorial annotations from original constitutional text. Link retrieval results are separate from historical verification.
