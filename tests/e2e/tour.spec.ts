@@ -64,6 +64,18 @@ test("the framed hall photograph leads into the room and back to the same hall s
   await expect(floor).toBeVisible();
   await expect(floor).toHaveAttribute("data-stop", "marikana");
   await expect(page).toHaveURL(/\/#marikana$/);
+
+  await page.getByRole("button", { name: "Return to the entrance" }).click();
+  await expect(floor).toHaveAttribute("data-stop", "entrance");
+  await floor
+    .locator(".static-work:visible")
+    .and(floor.getByRole("button", { name: "Enter Marikana room", exact: true }))
+    .click();
+  await expect(page.locator(".topic-room")).toBeVisible();
+  await page.goBack();
+  await expect(floor).toBeVisible();
+  await expect(floor).toHaveAttribute("data-stop", "entrance");
+  await expect(page).toHaveURL(/\/#entrance$/);
 });
 
 test("a room can be bookmarked and hall-to-room navigation supports browser history", async ({

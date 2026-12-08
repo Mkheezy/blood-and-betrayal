@@ -58,18 +58,17 @@ export function VirtualTour({
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, [rooms, changeRoom]);
-  function enter(index: number) {
+  function enter(index: number, hallStop: number) {
     const next = rooms[index];
     if (!next) return;
     lastFocus.current =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-    history.pushState(
-      { ...history.state, bbEnteredFromHall: true },
-      "",
-      "#room/" + next.id,
-    );
+    // A visitor can select a side wall from the entrance or another hall stop.
+    // Record that viewpoint before adding the room to browser history.
+    history.replaceState(null, "", "#" + (works[hallStop - 1]?.id || "entrance"));
+    history.pushState({ bbEnteredFromHall: true }, "", "#room/" + next.id);
     changeRoom(next);
   }
   function exit() {
@@ -78,7 +77,7 @@ export function VirtualTour({
       history.back();
       return;
     }
-    history.replaceState(history.state, "", "#" + room.id);
+    history.replaceState(null, "", "#" + room.id);
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   }
   return (
@@ -114,7 +113,7 @@ function MuseumFloor({
   works: TourWork[];
   room?: TopicRoom;
   inactive: boolean;
-  enter?: (index: number) => void;
+  enter?: (index: number, hallStop: number) => void;
   exit?: () => void;
   inbox: boolean;
 }) {
@@ -132,7 +131,7 @@ function MuseumFloor({
   function select(index: number) {
     walk.freeze();
     if (room) show(index);
-    else enter?.(index);
+    else enter?.(index, walk.stop);
   }
   const walk = useMuseumWalk({
     room,

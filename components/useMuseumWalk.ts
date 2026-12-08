@@ -63,7 +63,7 @@ export function useMuseumWalk({
       if (index) setWalked(true);
       if (updateUrl && !room && !callbacks.current.inactive)
         history.replaceState(
-          history.state,
+          null,
           "",
           "#" + (index ? works[index - 1].id : "entrance"),
         );
