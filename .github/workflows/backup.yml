@@ -1,0 +1,36 @@
+name: Encrypted editorial backup
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 1 * * *"
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.ARCHIVE_BACKUP_DATABASE_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.ARCHIVE_BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check backup configuration
+        id: config
+        run: |
+          if [[ -n "$DATABASE_URL" && -n "$BACKUP_PASSPHRASE" ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Backup is disabled until database and encryption secrets are configured." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Dump database and encrypt
+        if: steps.config.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PGDATABASE="$DATABASE_URL"
+          pg_dump --schema=public --no-owner --no-privileges --format=custom |
+            gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase-fd 3 --output archive.dump.gpg 3<<<"$BACKUP_PASSPHRASE"
+      - uses: actions/upload-artifact@v4
+        if: steps.config.outputs.enabled == 'true'
+        with:
+          name: encrypted-archive-${{ github.run_id }}
+          path: archive.dump.gpg
+          retention-days: 14

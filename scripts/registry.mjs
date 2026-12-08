@@ -1,0 +1,57 @@
+import { writeFile, mkdir, readFile } from "node:fs/promises";
+import { photos, records, people } from "../lib/catalog.js";
+await mkdir("docs/registries", { recursive: true });
+const details = JSON.parse(await readFile("lib/media-details.json", "utf8"));
+const sourceRegistry = Array.from(
+  new Set([
+    ...records.map((r) => r.url),
+    ...people.map((p) => p.url),
+    ...Object.values(photos).map((p) => p.source),
+  ]),
+);
+await writeFile(
+  "docs/registries/sources.json",
+  JSON.stringify(sourceRegistry, null, 2) + "\n",
+);
+await writeFile(
+  "docs/registries/media-rights.json",
+  JSON.stringify(
+    Object.values(photos).map((p) => ({
+      ...p,
+      ...details[p.id],
+      originalCaptionReference: p.source,
+      copyrightHolder: details[p.id].holder,
+      originalCredit: p.credit,
+      alt: p.caption,
+      usage: "Non-graphic exhibition view and licensed thumbnail",
+      consent: "Documentary collection; no individual portrait consent claimed",
+      sensitivity: "Non-graphic",
+      rightsReview: "Licence identified in original file record",
+      humanEditorialApproval: "Pending production review",
+    })),
+    null,
+    2,
+  ) + "\n",
+);
+const citedClaims = records.flatMap((r) =>
+  (r.body.match(/[^.!?]+[.!?](?:\s|$)|[^.!?]+$/g) || []).map((text, i) => ({
+    id: r.id + "-" + (i + 1),
+    case_id: r.id,
+    text: text.trim(),
+    event_date: r.date,
+    source: r.url,
+    source_publisher: r.source,
+  })),
+);
+const biographicalClaims = people.flatMap((p) =>
+  (p.bio.match(/[^.!?]+[.!?](?:\s|$)|[^.!?]+$/g) || []).map((text, i) => ({
+    id: p.name.toLowerCase().replaceAll(" ", "-") + "-bio-" + (i + 1),
+    case_id: p.caseId,
+    text: text.trim(),
+    source: p.url,
+  })),
+);
+await writeFile(
+  "docs/registries/claims.json",
+  JSON.stringify([...citedClaims, ...biographicalClaims], null, 2) + "\n",
+);

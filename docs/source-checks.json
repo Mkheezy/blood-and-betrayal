@@ -1,0 +1,308 @@
+[
+  {
+    "id": "npa",
+    "url": "https://www.npa.gov.za/media/outcome-life-esidimeni-tragedy-inquest-and-decision-prosecute",
+    "http": "503",
+    "title": null
+  },
+  {
+    "id": "siu",
+    "url": "https://www.siu.org.za/siu-welcomes-sentencing-of-six-men-linked-to-the-murder-of-babita-deokaran/",
+    "http": "503",
+    "title": null
+  },
+  {
+    "id": "commission",
+    "url": "https://www.justice.gov.za/comm-rk/index.html",
+    "http": "404",
+    "title": "404 - File or directory not found."
+  },
+  {
+    "id": "mandela",
+    "url": "https://www.greenleft.org.au/1993/119/south-african-unions-democracy-more-elections",
+    "http": "200",
+    "title": "South African unions: &#039;democracy is more than elections&#039;"
+  },
+  {
+    "id": "check",
+    "url": "https://africacheck.org/fact-checks/spotchecks/were-these-words-about-apartheid-and-anc-uttered-mandela",
+    "http": "200",
+    "title": "Were these words about apartheid and the ANC uttered by Mandela? - Africa Check"
+  },
+  {
+    "id": "trc",
+    "url": "https://justice.gov.za/trc/",
+    "http": "200",
+    "title": "Truth and Reconciliation Commission"
+  },
+  {
+    "id": "saho",
+    "url": "https://sahistory.org.za/",
+    "http": "200",
+    "title": "Home Page | South African History Online"
+  },
+  {
+    "id": "museum",
+    "url": "https://www.apartheidmuseum.org/",
+    "http": "200",
+    "title": "Apartheid Museum"
+  },
+  {
+    "id": "rights",
+    "url": "https://www.gov.za/documents/constitution/chapter-2-bill-rights",
+    "http": "200",
+    "title": "Constitution of the Republic of South Africa, 1996 - Chapter 2: Bill of Rights | South African Government"
+  },
+  {
+    "id": "presidency",
+    "url": "https://presidency.gov.za/statement-president-cyril-ramaphosa-appointment-members-national-executive",
+    "http": "200",
+    "title": "Statement by President Cyril Ramaphosa on the appointment of Members of the National Executive | The Presidency"
+  },
+  {
+    "id": "ip",
+    "url": "https://www.ipid.gov.za/",
+    "http": "503",
+    "title": null
+  },
+  {
+    "id": "sahrc",
+    "url": "https://www.sahrc.org.za/",
+    "http": "200",
+    "title": "Home"
+  },
+  {
+    "id": "pp",
+    "url": "https://www.pprotect.org/",
+    "http": "200",
+    "title": "Public Protector South Africa"
+  },
+  {
+    "id": "parliament",
+    "url": "https://www.parliament.gov.za/",
+    "http": "200",
+    "title": "Parliament of the Republic of South Africa - Parliament of South Africa"
+  },
+  {
+    "id": "section27",
+    "url": "https://section27.org.za/",
+    "http": "200",
+    "title": "Home - Section27"
+  },
+  {
+    "id": "paia",
+    "url": "https://inforegulator.org.za/",
+    "http": "200",
+    "title": "Home -"
+  },
+  {
+    "id": "catalog-0",
+    "url": "https://www.sahistory.org.za/article/1956-womens-march-pretoria-9-august",
+    "http": "200",
+    "title": "The 1956 Women\u2019s March, Pretoria, 9 August | South African History Online"
+  },
+  {
+    "id": "catalog-1",
+    "url": "https://www.sahistory.org.za/article/sharpeville-massacre-21-march-1960",
+    "http": "200",
+    "title": "Sharpeville Massacre, 21 March 1960 | South African History Online"
+  },
+  {
+    "id": "catalog-2",
+    "url": "https://www.sahistory.org.za/article/june-16-soweto-youth-uprising",
+    "http": "200",
+    "title": "16 June 1976 - Soweto Uprising | South African History Online"
+  },
+  {
+    "id": "catalog-3",
+    "url": "https://www.sahistory.org.za/people/stephen-bantu-biko",
+    "http": "200",
+    "title": "Stephen Bantu Biko | South African History Online"
+  },
+  {
+    "id": "catalog-4",
+    "url": "https://commons.wikimedia.org/wiki/File:Travelling_Light_76_F.jpg",
+    "http": "200",
+    "title": "File:Travelling Light 76 F.jpg - Wikimedia Commons"
+  },
+  {
+    "id": "catalog-5",
+    "url": "https://www.justice.gov.za/trc/report/",
+    "http": "200",
+    "title": "TRC/Report"
+  },
+  {
+    "id": "catalog-6",
+    "url": "https://www.justice.gov.za/trc/report/",
+    "http": "200",
+    "title": "TRC/Report"
+  },
+  {
+    "id": "catalog-7",
+    "url": "https://www.justice.gov.za/trc/report/",
+    "http": "200",
+    "title": "TRC/Report"
+  },
+  {
+    "id": "catalog-8",
+    "url": "https://www.sahistory.org.za/article/south-african-general-elections-1994",
+    "http": "200",
+    "title": "The South African general elections: 1994 | South African History Online"
+  },
+  {
+    "id": "catalog-9",
+    "url": "https://www.justice.gov.za/trc/report/",
+    "http": "200",
+    "title": "TRC/Report"
+  },
+  {
+    "id": "catalog-10",
+    "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf",
+    "http": "200",
+    "title": null
+  },
+  {
+    "id": "catalog-11",
+    "url": "https://www.justice.gov.za/comm-mrk/",
+    "http": "200",
+    "title": "The Marikana Commission of Inquiry"
+  },
+  {
+    "id": "catalog-12",
+    "url": "https://www.saflii.org/za/cases/ZAGPPHC/2024/676.html",
+    "http": "403",
+    "title": "Attention Required! | Cloudflare"
+  },
+  {
+    "id": "catalog-13",
+    "url": "https://iol.co.za/news/crime-and-courts/2023-08-22-babita-deokarans-killers-sentenced-on-eve-of-second-anniversary-of-whistle-blowers-murder/",
+    "http": "200",
+    "title": "Babita Deokaran\u2019s killers sentenced on eve of second anniversary of whistle-blower\u2019s murder"
+  },
+  {
+    "id": "catalog-14",
+    "url": "https://www.gov.za/news/speeches/president-cyril-ramaphosa-appointment-members-national-executive-30-jun-2024",
+    "http": "200",
+    "title": "President Cyril Ramaphosa: Appointment of members of the National Executive | South African Government"
+  },
+  {
+    "id": "catalog-15",
+    "url": "https://www.sahistory.org.za/people/stephen-bantu-biko",
+    "http": "200",
+    "title": "Stephen Bantu Biko | South African History Online"
+  },
+  {
+    "id": "catalog-16",
+    "url": "https://www.sahistory.org.za/article/june-16-soweto-youth-uprising",
+    "http": "200",
+    "title": "16 June 1976 - Soweto Uprising | South African History Online"
+  },
+  {
+    "id": "catalog-17",
+    "url": "https://www.sahistory.org.za/people/matthew-goniwe",
+    "http": "200",
+    "title": "Matthew Goniwe | South African History Online"
+  },
+  {
+    "id": "catalog-18",
+    "url": "https://www.sahistory.org.za/people/fort-calata",
+    "http": "200",
+    "title": "Fort Calata | South African History Online"
+  },
+  {
+    "id": "catalog-19",
+    "url": "https://www.sahistory.org.za/people/sparrow-mkhonto",
+    "http": "200",
+    "title": "Sparrow Mkonto | South African History Online"
+  },
+  {
+    "id": "catalog-20",
+    "url": "https://www.sahistory.org.za/people/sicelo-mhlauli",
+    "http": "200",
+    "title": "Sicelo Mhlauli | South African History Online"
+  },
+  {
+    "id": "catalog-21",
+    "url": "https://en.wikipedia.org/wiki/Babita_Deokaran",
+    "http": "200",
+    "title": "Murder of Babita Deokaran - Wikipedia"
+  },
+  {
+    "id": "catalog-22",
+    "url": "https://commons.wikimedia.org/wiki/File:Maximum_Security_Prison%2C_Robben_Island_(01).jpg",
+    "http": "200",
+    "title": "File:Maximum Security Prison, Robben Island (01).jpg - Wikimedia Commons"
+  },
+  {
+    "id": "catalog-23",
+    "url": "https://commons.wikimedia.org/wiki/File:1962-21-12_tussen_Port_Elizabeth_en_Grahamstad%2C_ananasstalletje.jpg",
+    "http": "200",
+    "title": "File:1962-21-12 tussen Port Elizabeth en Grahamstad, ananasstalletje.jpg - Wikimedia Commons"
+  },
+  {
+    "id": "catalog-24",
+    "url": "https://commons.wikimedia.org/wiki/File:Collectie_Fotocollectiie_Afdrukken_ANEFO_Rousel%2C_fotonummer_157-0188%2C_Bestanddeelnr_157-0188.jpg",
+    "http": "200",
+    "title": "File:Collectie Fotocollectiie Afdrukken ANEFO Rousel, fotonummer 157-0188, Bestanddeelnr 157-0188.jpg - Wikimedia Commons"
+  },
+  {
+    "id": "catalog-25",
+    "url": "https://commons.wikimedia.org/wiki/File:Queenstown_massacre.jpg",
+    "http": "200",
+    "title": "File:Queenstown massacre.jpg - Wikimedia Commons"
+  },
+  {
+    "id": "catalog-26",
+    "url": "https://commons.wikimedia.org/wiki/File:Protestors_discarding_passbooks_in_South_Africa.jpg",
+    "http": "200",
+    "title": "File:Protestors discarding passbooks in South Africa.jpg - Wikimedia Commons"
+  },
+  {
+    "id": "catalog-27",
+    "url": "https://commons.wikimedia.org/wiki/File:Travelling_Light_76_F.jpg",
+    "http": "200",
+    "title": "File:Travelling Light 76 F.jpg - Wikimedia Commons"
+  },
+  {
+    "id": "catalog-28",
+    "url": "https://commons.wikimedia.org/wiki/File:Travelling_Light_59a_F.jpg",
+    "http": "200",
+    "title": "File:Travelling Light 59a F.jpg - Wikimedia Commons"
+  },
+  {
+    "id": "catalog-29",
+    "url": "https://commons.wikimedia.org/wiki/File:Mandela_voting_in_1994.jpg",
+    "http": "200",
+    "title": "File:Mandela voting in 1994.jpg - Wikimedia Commons"
+  },
+  {
+    "id": "catalog-30",
+    "url": "https://commons.wikimedia.org/wiki/File:South_African_1994_election_ballot_paper.jpg",
+    "http": "429",
+    "title": "Wikimedia Error"
+  },
+  {
+    "id": "catalog-31",
+    "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_Massacre_Graves%2C_Phelindaba_Cemetery%2C_Sharpeville%2C_Vereeniging%2C_South_Africa.jpg",
+    "http": "429",
+    "title": "Wikimedia Error"
+  },
+  {
+    "id": "catalog-32",
+    "url": "https://commons.wikimedia.org/wiki/File:Church_on_Green_Market_Square_Marikana_(cropped).JPG",
+    "http": "200",
+    "title": "File:Church on Green Market Square Marikana (cropped).JPG - Wikimedia Commons"
+  },
+  {
+    "id": "tatane-profile",
+    "url": "https://mg.co.za/article/2011-04-21-who-was-andries-tatane/",
+    "http": "200",
+    "title": "Who was Andries Tatane?"
+  },
+  {
+    "id": "tatane-trial",
+    "url": "https://www.dailymaverick.co.za/article/2013-07-22-police-brutality-and-the-mass-amnesia-that-threatens-to-obscure-it/",
+    "http": "200",
+    "title": "Police brutality and the mass amnesia that threatens to obscure it"
+  }
+]
