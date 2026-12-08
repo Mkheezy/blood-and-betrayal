@@ -1,5 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { records, people, photos } from "../lib/catalog.js";
+import { holdings, galleryClaims } from "./exhibition-records.mjs";
 const esc = (s) =>
   s == null ? "NULL" : "'" + String(s).replaceAll("'", "''") + "'";
 const slug = (s) =>
@@ -97,6 +98,51 @@ for (const p of Object.values(photos)) {
     licence: p.license,
     terms_url: p.terms,
   });
+}
+for (const p of holdings) {
+  add("media_assets", {
+    id: p.id,
+    caption: p.caption,
+    photographer: p.credit,
+    source_url: p.source,
+    event_date: p.date,
+    alt: p.caption,
+    sensitive: Boolean(p.warning),
+    warning: p.warning || null,
+    consent:
+      "Public documentary collection. See the original publication and licence.",
+  });
+  add("media_permissions", {
+    id: p.id + "-license",
+    asset_id: p.id,
+    licence: p.license,
+    terms_url: p.terms,
+  });
+}
+const seededSources = new Set(records.map((r) => "source-" + r.id));
+for (const claim of galleryClaims) {
+  add("claims", {
+    id: claim.id,
+    case_id: claim.case_id,
+    statement: claim.text,
+    event_date: claim.event_date,
+  });
+  for (const source of claim.citations) {
+    if (!seededSources.has(source.id)) {
+      add("sources", {
+        id: source.id,
+        title: source.title,
+        url: source.url,
+        tier: source.url.includes("justice.gov.za") ? 1 : 2,
+      });
+      seededSources.add(source.id);
+    }
+    add("claim_sources", {
+      claim_id: claim.id,
+      source_id: source.id,
+      page_reference: source.locator,
+    });
+  }
 }
 sql.push("commit;");
 await writeFile("supabase/seed.sql", sql.join("\n") + "\n");

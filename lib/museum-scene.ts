@@ -10,6 +10,8 @@ const tint = [
   "#554f46",
   "#786e5f",
   "#563732",
+  "#786849",
+  "#493a37",
   "#3b3935",
   "#635b51",
 ];
@@ -340,6 +342,77 @@ export function mountMuseum(
       }),
     );
   }
+  const limestone = hardware("#c6b89c", 0.84),
+    inset = material("#857763"),
+    bronze = hardware("#8b7050", 0.36, 0.54);
+  const sky = material("#f1e6cf"),
+    marble = material("#bfb39d", floorMap);
+  const ringGeometry = new T.TorusGeometry(1, 0.016, 6, 52);
+  const domeGeometry = new T.ConeGeometry(3.75, 2.35, 8, 1, true);
+  const dome = hardware("#c7bca8", 0.85);
+  dome.side = T.DoubleSide;
+  dome.flatShading = true;
+  function atrium(g: T.Group, i: number) {
+    // Deep, splayed limestone piers frame a central aisle under a faceted lantern.
+    for (const side of [-1, 1]) {
+      const x = side * 5.7;
+      box(g, x, 3.85, 0.6, 0.55, 7.7, 0.94, limestone);
+      const haunch = box(
+        g,
+        side * 4.65,
+        6.35,
+        0.6,
+        0.58,
+        3.35,
+        0.94,
+        limestone,
+      );
+      haunch.rotation.z = side * -0.67;
+      box(g, x, 1.1, -2.1, 0.23, 2.23, 4.75, limestone);
+      box(g, x, 4.85, -2.12, 0.24, 4.7, 4.75, sky);
+      for (const z of [-4.1, -3.1, -2.1, -1.1, -0.1])
+        box(g, x - side * 0.14, 4.82, z, 0.05, 4.83, 0.045, bronze);
+      for (const y of [3.45, 5.7])
+        box(g, x - side * 0.15, y, -2.12, 0.055, 0.047, 4.6, bronze);
+    }
+    const canopy = new T.Mesh(domeGeometry, dome);
+    canopy.position.set(-0.85, 8.0, -0.6);
+    canopy.rotation.y = Math.PI / 8;
+    g.add(canopy);
+    const radius = i === 0 ? 1.68 : 1.12;
+    for (const [y, r] of [
+      [4.56, radius],
+      [4.61, radius * 0.96],
+    ]) {
+      const ring = new T.Mesh(ringGeometry, y === 4.56 ? bronze : light);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(-0.88, y, -0.35);
+      ring.scale.setScalar(r);
+      g.add(ring);
+    }
+    for (const dx of [-0.79, 0.79])
+      box(g, -0.88 + dx, 6.33, -0.35, 0.018, 3.48, 0.018, bronze);
+    for (const x of [-2.92, -0.32])
+      box(g, x, 0.012, 0.15, 0.045, 0.009, BAY, bronze);
+    if (i === 0 || i === rooms.length - 1) {
+      // Paired stair flights rise along the walls, clear of the accessible route.
+      for (const side of [-1, 1])
+        for (let n = 0; n < 11; n++) {
+          const h = (n + 1) * 0.17;
+          box(g, side * 4.91, h / 2, -0.8 - n * 0.33, 1.4, h, 0.34, limestone);
+          box(
+            g,
+            side * 4.91,
+            h + 0.008,
+            -0.65 - n * 0.33,
+            1.36,
+            0.016,
+            0.026,
+            bronze,
+          );
+        }
+    }
+  }
   rooms.forEach((room, i) => {
     const g = new T.Group();
     g.position.z = -i * BAY;
@@ -347,17 +420,11 @@ export function mountMuseum(
     scene.add(g);
     // The aisle is continuous on the left of each freestanding display wall.
     box(g, 0, -0.085, 0.15, 12.2, 0.17, BAY + 0.01, flooring);
-    box(g, 0, 4.66, 0.15, 12.2, 0.12, BAY + 0.01, ceiling);
-    box(g, -6, 2.3, 0.15, 0.13, 4.6, BAY + 0.01, side);
-    box(g, 6, 2.3, 0.15, 0.13, 4.6, BAY + 0.01, side);
-    for (const z of [-3.64, -0.15, 3.35]) {
-      box(g, 0, 0.001, z, 12, 0.006, 0.012, plinth);
-      box(g, 0, 4.49, z, 12, 0.23, 0.15, iron);
-    }
-    for (const x of [-4, -2, 0, 2, 4])
-      box(g, x, 0.001, 0.15, 0.009, 0.005, BAY, plinth);
-    for (const x of [-4.75, -3.35, 1.6, 3.85])
-      box(g, x, 4.27, 0, 0.054, 0.065, BAY, black);
+    box(g, 0, 8.72, 0.15, 12.2, 0.15, BAY + 0.01, limestone);
+    for (const z of [-3.64, -0.15, 3.35])
+      box(g, 0, 0.001, z, 12, 0.006, 0.012, inset);
+    box(g, -1.64, 0.004, 0.15, 2.55, 0.006, BAY, marble);
+    atrium(g, i);
     box(g, 2.75, 2.2, -0.11, 6.2, 4.4, 0.27, plinth);
     flat(
       g,
@@ -378,18 +445,6 @@ export function mountMuseum(
       }
     }
     for (const y of [1.48, 2.96]) flat(g, 2.75, y, 0.036, 6.18, 0.008, joint);
-    // A clerestory and recessed uplights guide the eye along the left aisle.
-    for (const z of [-3.9, -2.3, -0.7, 0.9, 2.5, 4.1]) {
-      box(g, -5.91, 3.27, z, 0.065, 1.34, 1.51, iron);
-      box(g, -5.865, 3.3, z, 0.025, 1.17, 1.4, glass);
-      box(g, -5.847, 3.82, z, 0.012, 0.028, 1.37, light);
-    }
-    box(g, -4.73, 4.19, 0.15, 0.055, 0.04, 6.9, light);
-    box(g, -3.35, 4.19, -2.52, 0.04, 0.03, 2.1, light);
-    const bloom = new T.Mesh(plane, glow);
-    bloom.position.set(-3.35, 4.15, -2.52);
-    bloom.scale.set(1.35, 0.55, 1);
-    g.add(bloom);
     box(g, 2.76, 0.105, 0.052, 6.21, 0.14, 0.08, black);
     groundShadow(g, 2.7, 0.39, 7, 2);
     // Luminaires and the steel suspension supporting each print.
@@ -426,6 +481,31 @@ export function mountMuseum(
         0.225,
         lettering([room.name.toUpperCase(), "PHOTOGRAPHIC RECORD"], false, 69),
       );
+    } else if (room.installation) {
+      const lines = room.installation;
+      const inscription = material(
+        "#ffffff",
+        painted(1000, 640, (c) => {
+          c.fillStyle = "#25231f";
+          c.fillRect(0, 0, 1000, 640);
+          c.strokeStyle = "#ab926b";
+          c.strokeRect(28, 28, 944, 584);
+          c.font = "24px monospace";
+          c.fillStyle = "#c9b694";
+          c.fillText("SOUTH AFRICAN PUBLIC RECORD", 58, 119);
+          c.font = "58px Georgia";
+          c.fillStyle = "#f1e7d4";
+          c.fillText(lines[0], 58, 255, 877);
+          c.fillStyle = "#ad9879";
+          c.fillRect(58, 299, 882, 2);
+          c.font = "33px Georgia";
+          c.fillStyle = "#e1d2bb";
+          c.fillText(lines[1], 58, 390, 880);
+          c.fillText(lines[2], 58, 476, 880);
+        }),
+      );
+      box(g, 2.15, 2.32, 0.08, 4.13, 2.72, 0.12, bronze);
+      flat(g, 2.15, 2.32, 0.15, 4.02, 2.62, inscription);
     } else {
       const memorial = material(
         "#ffffff",
@@ -441,7 +521,7 @@ export function mountMuseum(
             c.fillText(
               p.name,
               42 + (n % 2) * 463,
-              160 + Math.floor(n / 2) * 103,
+              160 + Math.floor(n / 2) * 91,
               430,
             ),
           );
@@ -450,14 +530,14 @@ export function mountMuseum(
       box(g, 2.15, 2.3, 0.082, 4.15, 2.66, 0.11, black);
       flat(g, 2.15, 2.3, 0.144, 4.05, 2.55, memorial);
     }
-    if (i === 2) {
+    if (room.id === "sharpeville") {
       // Two bands of quiet side light fall across the cemetery gallery.
       for (const x of [0.46, 4.65]) {
         box(g, x, 2.03, 0.105, 0.08, 3.44, 0.055, black);
         box(g, x, 2.03, 0.142, 0.022, 3.33, 0.012, light);
       }
     }
-    if (i === 5) {
+    if (room.id === "people") {
       for (const x of [-0.19, 4.4]) {
         box(g, x, 2.24, 0.13, 0.11, 3.0, 0.095, black);
         flat(g, x, 2.24, 0.185, 0.022, 2.86, light);
@@ -473,7 +553,7 @@ export function mountMuseum(
       0.17,
       lettering([String(i + 1).padStart(2, "0"), ""], true, 126),
     );
-    if (i === 6) {
+    if (room.id === "public-record") {
       box(g, 2.14, 0.9, 1.55, 3.15, 0.1, 1.05, oak);
       for (const x of [0.8, 3.47])
         for (const z of [1.15, 1.94])
@@ -518,12 +598,12 @@ export function mountMuseum(
   });
   // An entry bay keeps the ceiling and floor above and beneath the entrance camera.
   box(scene, 0, -0.085, 8.1, 12.2, 0.17, 6, flooring);
-  box(scene, 0, 4.66, 8.1, 12.2, 0.12, 6, ceiling);
+  box(scene, 0, 8.72, 8.1, 12.2, 0.15, 6, limestone);
   box(scene, -6, 2.3, 8.1, 0.12, 4.6, 6, side);
   box(scene, 6, 2.3, 8.1, 0.12, 4.6, 6, side);
-  box(scene, 0, 2.25, -67, 12, 4.5, 0.4, side);
+  box(scene, 0, 4.3, -(rooms.length - 0.5) * BAY, 12, 8.6, 0.4, limestone);
   // A low-resolution planar reflection gives the sealed concrete a soft sheen.
-  const reflectionGeometry = new T.PlaneGeometry(12, 83);
+  const reflectionGeometry = new T.PlaneGeometry(12, (rooms.length + 1) * BAY);
   const reflection = new Reflector(reflectionGeometry, {
     textureWidth: 192,
     textureHeight: 96,
@@ -539,7 +619,7 @@ export function mountMuseum(
   reflectionMaterial.transparent = true;
   reflectionMaterial.depthWrite = false;
   reflection.rotation.x = -Math.PI / 2;
-  reflection.position.set(0, 0.009, -30);
+  reflection.position.set(0, 0.009, (-(rooms.length - 2) * BAY) / 2);
   scene.add(reflection);
   const loaded = new Set<string>();
   function render() {
@@ -559,9 +639,9 @@ export function mountMuseum(
     const phase = progress % 1,
       swerve = Math.sin(phase * Math.PI) ** 2;
     camera.aspect = aspect;
-    camera.fov = narrow ? 51 : 45;
+    camera.fov = narrow ? 52 : 46;
     camera.updateProjectionMatrix();
-    const cz = 6.45 - progress * BAY;
+    const cz = 7.2 - progress * BAY;
     camera.position.set(
       narrow ? -0.78 - swerve * 1.35 : -1.83 - swerve * 0.6,
       1.6 + swerve * 0.065,
@@ -569,7 +649,7 @@ export function mountMuseum(
     );
     camera.lookAt(
       narrow ? 1.72 - swerve * 1.8 : 0.05 - swerve * 1.55,
-      2.04,
+      2.56,
       -progress * BAY - 0.15,
     );
     groups.forEach(
@@ -614,6 +694,8 @@ export function mountMuseum(
       observer.disconnect();
       reflection.dispose();
       reflectionGeometry.dispose();
+      ringGeometry.dispose();
+      domeGeometry.dispose();
       geo.dispose();
       plane.dispose();
       host.removeEventListener("click", onClick);

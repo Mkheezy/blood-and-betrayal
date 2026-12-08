@@ -328,5 +328,161 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_massacre.jpg",
     "http": "200",
     "title": "File:Sharpeville massacre.jpg - Wikimedia Commons"
+  },
+  {
+    "id": "reader-service",
+    "url": "https://www.flickr.com/photos/governmentza/8289878207/",
+    "http": "200",
+    "title": "One week afterwards"
+  },
+  {
+    "id": "reader-grief",
+    "url": "https://groundup.org.za/article/grieving-relatives-dead-mental-health-patients-demand-mec-resign/",
+    "http": "200",
+    "title": "Families outside the department"
+  },
+  {
+    "id": "reader-vigil",
+    "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/",
+    "http": "200",
+    "title": "One year after Babita’s death"
+  },
+  {
+    "id": "reader-tatane-photo",
+    "url": "https://www.flickr.com/photos/governmentza/8617741003/",
+    "http": "200",
+    "title": "The public response"
+  },
+  {
+    "id": "reader-families",
+    "url": "https://www.justice.gov.za/comm-mrk/docs/201411-HoA-Families.pdf",
+    "http": "200",
+    "title": "Heads of argument on behalf of the families of the deceased"
+  },
+  {
+    "id": "reader-nick",
+    "url": "https://www.theguardian.com/world/2015/may/19/marikana-massacre-untold-story-strike-leader-died-workers-rights",
+    "http": "200",
+    "title": "Marikana massacre: the untold story of the strike leader who died for workers’ rights"
+  },
+  {
+    "id": "reader-gumede",
+    "url": "https://groundup.org.za/article/life-esidimeni-repeatedly-warned-health-department-disastrous-consequences-inquest-hears/",
+    "http": "200",
+    "title": "Life Esidimeni repeatedly warned health department, inquest hears"
+  },
+  {
+    "id": "reader-omb",
+    "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-ombuds-report",
+    "http": "200",
+    "title": "The Ombuds Report"
+  },
+  {
+    "id": "reader-inquest",
+    "url": "https://www.lifeesidimeni.org.za/what-now/life-esidimeni-inquest",
+    "http": "200",
+    "title": "Life Esidimeni Inquest"
+  },
+  {
+    "id": "reader-award",
+    "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-arbitration",
+    "http": "200",
+    "title": "The Arbitration"
+  },
+  {
+    "id": "reader-npa",
+    "url": "https://www.sanews.gov.za/south-africa/implicated-individuals-life-esidimeni-tragedy-be-prosecuted",
+    "http": "200",
+    "title": "Implicated individuals in Life Esidimeni tragedy to be prosecuted"
+  },
+  {
+    "id": "reader-tatane-law",
+    "url": "https://www.dailymaverick.co.za/article/2013-07-22-police-brutality-and-the-mass-amnesia-that-threatens-to-obscure-it/",
+    "http": "200",
+    "title": "Police brutality and the mass amnesia that threatens to obscure it"
+  },
+  {
+    "id": "reader-removals",
+    "url": "https://www.sahistory.org.za/article/forced-removals-south-africa",
+    "http": "200",
+    "title": "Forced removals in South Africa"
+  },
+  {
+    "id": "reader-goniwe",
+    "url": "https://www.sahistory.org.za/people/matthew-goniwe",
+    "http": "200",
+    "title": "Matthew Goniwe"
+  },
+  {
+    "id": "reader-calata",
+    "url": "https://www.sahistory.org.za/people/fort-calata",
+    "http": "200",
+    "title": "Fort Calata"
+  },
+  {
+    "id": "reader-mkhonto",
+    "url": "https://www.sahistory.org.za/people/sparrow-mkonto",
+    "http": "200",
+    "title": "Sparrow Mkonto"
+  },
+  {
+    "id": "reader-mhlauli",
+    "url": "https://www.sahistory.org.za/people/sicelo-mhlauli",
+    "http": "200",
+    "title": "Sicelo Mhlauli"
+  },
+  {
+    "id": "reader-biko-bio",
+    "url": "https://www.sahistory.org.za/people/stephen-bantu-biko",
+    "http": "200",
+    "title": "Stephen Bantu Biko"
+  },
+  {
+    "id": "reader-emergency-history",
+    "url": "https://www.sahistory.org.za/article/state-emergency-1985",
+    "http": "200",
+    "title": "State of Emergency – 1985"
+  },
+  {
+    "id": "reader-trcact",
+    "url": "https://www.justice.gov.za/legislation/acts/1995-034.pdf",
+    "http": "200",
+    "title": "Promotion of National Unity and Reconciliation Act, 1995"
+  },
+  {
+    "id": "reader-report1",
+    "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%201.pdf",
+    "http": "200",
+    "title": "Truth and Reconciliation Commission of South Africa Report, volume 1"
+  },
+  {
+    "id": "reader-report2",
+    "url": "https://www.justice.gov.za/trc/report/finalreport/Volume%202.pdf",
+    "http": "200",
+    "title": "Truth and Reconciliation Commission of South Africa Report, volume 2"
+  },
+  {
+    "id": "reader-sharp-original",
+    "url": "https://commons.wikimedia.org/wiki/File:Sharpeville_massacre.jpg",
+    "http": "200",
+    "title": "Sharpeville massacre"
+  },
+  {
+    "id": "reader-const",
+    "url": "https://www.justice.gov.za/constitution/SAConstitution-web-eng.pdf",
+    "http": "200",
+    "title": "Constitution of the Republic of South Africa, 1996"
+  },
+  {
+    "id": "reader-first-vote",
+    "url": "https://www.sahistory.org.za/article/south-african-general-elections-1994",
+    "http": "200",
+    "title": "The South African general elections: 1994"
+  },
+  {
+    "id": "reader-farlam",
+    "url": "https://www.justice.gov.za/comm-mrk/",
+    "http": "200",
+    "title": "Marikana Commission of Inquiry"
   }
 ]

@@ -138,13 +138,12 @@ export const proceedings: Entry[] = [
   })),
   {
     caseId: "esidimeni",
-    date: "21 April 2026",
-    iso: "2026-04-21",
+    date: "13 April 2026",
+    iso: "2026-04-13",
     kind: "Decision to prosecute",
-    text: "The supplied source record identifies an NPA decision to institute prosecutions on this date. A decision to prosecute starts a distinct stage of proceedings. A conviction requires a court finding.",
-    url: originals.npa,
-    source: "National Prosecuting Authority · original statement",
-    hold: true,
+    text: "SAnews reported the National Prosecuting Authority’s confirmation of the decision to institute prosecutions. The date records public confirmation.",
+    url: "https://www.sanews.gov.za/south-africa/implicated-individuals-life-esidimeni-tragedy-be-prosecuted",
+    source: "SAnews · NPA spokesperson Lumka Mahanjana",
   },
 ];
 export const stages = [

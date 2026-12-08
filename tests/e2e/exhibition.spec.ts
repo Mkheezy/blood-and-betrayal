@@ -46,6 +46,8 @@ test("core pages meet automated WCAG checks", async ({ page }) => {
   for (const route of [
     "/",
     "/archive",
+    "/museum",
+    "/museum/marikana",
     "/memorial",
     "/then-and-now",
     "/accountability",

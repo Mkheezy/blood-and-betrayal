@@ -1,13 +1,20 @@
 import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { photos, records, people } from "../lib/catalog.js";
+import { holdings, sources, galleryClaims } from "./exhibition-records.mjs";
 await mkdir("docs/registries", { recursive: true });
 const details = JSON.parse(await readFile("lib/media-details.json", "utf8"));
-const museumSources = JSON.parse(await readFile("lib/museum-sources.json", "utf8"));
+const museumSources = JSON.parse(
+  await readFile("lib/museum-sources.json", "utf8"),
+);
 const sourceRegistry = Array.from(
   new Set([
     ...records.map((r) => r.url),
+    ...Object.values(sources).map((s) => s.url),
+    ...holdings.map((p) => p.source),
     ...people.map((p) => p.url),
-    ...Object.values(museumSources).flat().map((s) => s.url),
+    ...Object.values(museumSources)
+      .flat()
+      .map((s) => s.url),
     ...Object.values(photos).map((p) => p.source),
   ]),
 );
@@ -18,19 +25,34 @@ await writeFile(
 await writeFile(
   "docs/registries/media-rights.json",
   JSON.stringify(
-    Object.values(photos).map((p) => ({
-      ...p,
-      ...details[p.id],
-      originalCaptionReference: p.source,
-      copyrightHolder: details[p.id].holder,
-      originalCredit: p.credit,
-      alt: p.caption,
-      usage: "Non-graphic exhibition view and licensed thumbnail",
-      consent: "Documentary collection; no individual portrait consent claimed",
-      sensitivity: "Non-graphic",
-      rightsReview: "Licence identified in original file record",
-      humanEditorialApproval: "Pending production review",
-    })),
+    [
+      ...Object.values(photos).map((p) => ({
+        ...p,
+        ...details[p.id],
+        originalCaptionReference: p.source,
+        copyrightHolder: details[p.id].holder,
+        originalCredit: p.credit,
+        alt: p.caption,
+        usage: "Non-graphic exhibition view and licensed thumbnail",
+        consent:
+          "Documentary collection; no individual portrait consent claimed",
+        sensitivity: "Non-graphic",
+        rightsReview: "Licence identified in original file record",
+        humanEditorialApproval: "Pending production review",
+      })),
+      ...holdings.map((p) => ({
+        ...p,
+        originalCaptionReference: p.source,
+        originalCredit: p.credit,
+        alt: p.caption,
+        usage: p.presentation,
+        consent:
+          "Public documentary collection. Individual consent is not asserted.",
+        rightsReview:
+          "Reuse licence documented in the original publisher or collection record",
+        humanEditorialApproval: "Pending production review",
+      })),
+    ],
     null,
     2,
   ) + "\n",
@@ -55,5 +77,9 @@ const biographicalClaims = people.flatMap((p) =>
 );
 await writeFile(
   "docs/registries/claims.json",
-  JSON.stringify([...citedClaims, ...biographicalClaims], null, 2) + "\n",
+  JSON.stringify(
+    [...citedClaims, ...biographicalClaims, ...galleryClaims],
+    null,
+    2,
+  ) + "\n",
 );

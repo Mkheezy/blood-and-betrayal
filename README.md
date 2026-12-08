@@ -15,10 +15,11 @@ npm run dev
 
 Open http://localhost:3000. For a production build, run `npm run build` followed by `npm start`.
 
-The entrance opens a seven-room virtual museum. Scroll to walk, use the arrows to change rooms, or open the room guide to jump directly to an exhibit. Select a print to read its wall label. The Marikana room at `/#marikana` links to contemporary photographs and footage behind a content warning. The header menu includes reduced-motion and low-data preferences. Both modes use still views with the same room controls.
+The entrance opens a nine-room virtual museum. Scroll to walk, use the arrows to change rooms, or choose a destination in the room guide. Enter Marikana at `/#marikana`, Life Esidimeni at `/#life-esidimeni` and Babita Deokaran at `/#babita-deokaran`. Each story and its source notes can be read in the gallery. Photographs of grief are revealed individually. Reduced-motion and low-data visitors can use room stills and the same controls.
 
 ## Explore
 
+- `/museum` indexes sixteen case readings. Each entry includes local source notes and its photographic record where available.
 - `/archive`, `/cases/[slug]`, `/history` and `/timeline` present historical and institutional context.
 - `/memorial` and `/memorial/[slug]` hold individually sourced biographies.
 - `/then-and-now` compares historical and democratic-era records across nine subjects.

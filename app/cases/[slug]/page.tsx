@@ -1,3 +1,4 @@
+import { CaseReading } from "@/components/CaseReading";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import {
@@ -168,17 +169,15 @@ export default async function Page({ params }: CasePageProps) {
         <a className="jump" href="/archive">
           ← Archive index
         </a>
-        {(r.id === "marikana" || r.id === "sharpeville") && (
-          <a
-            className="jump case-museum"
-            href={r.id === "marikana" ? "/#marikana" : "/#sharpeville"}
-          >
-            Visit the {r.title} gallery →
-          </a>
-        )}
+        <a className="jump case-museum" href={"/museum/" + r.id}>
+          Open the museum reading →
+        </a>
         <Heading kicker={r.era + " archive · " + r.date} title={r.title}>
           {r.category} · {r.institution}
         </Heading>
+      </div>
+      <div className="case-catalogue">
+        <CaseReading id={r.id} contextPlate={false} />
       </div>
       {r.photo && (
         <figure className="case-banner">

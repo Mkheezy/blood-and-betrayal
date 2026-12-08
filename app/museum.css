@@ -14,7 +14,7 @@ html:has(.walk-track) {
 .walk-track {
   --walk-stride: max(470px, 88svh);
   position: relative;
-  height: calc(100svh - var(--museum-header) + 6 * var(--walk-stride));
+  height: calc(100svh - var(--museum-header) + var(--room-intervals,8) * var(--walk-stride));
   background: #141411;
 }
 .walk-anchor,
@@ -861,3 +861,38 @@ html[data-motion="off"] .walk-copy h2 > span {
 .walk-copy h2 > span {
   animation: none;
 }
+
+/* Stone, bronze and quietly lit reading bays continue the material palette of the atrium. */
+.walk-view{background:#28271f}
+.walk-top .museum-kicker i{transform:rotate(45deg);border-color:#d7c59e;background:#ab8a59;box-shadow:inset 0 0 0 2px #28241e}
+.walk-dock{background:#1b1b17;border-top-color:#76674e}
+.walk-guide-list li button[aria-current="step"]{border-left:2px solid #ceab73;padding-left:11px}
+.museum-dialog:has(.case-reading){width:min(745px,calc(100vw - 24px));background:#1b1c18}
+.reading-gallery,.case-catalogue{padding:clamp(30px,6vw,90px) var(--gutter);background:#181916;color:#ece7db}
+.reading-gallery{min-height:77vh}
+.reading-gallery>h1{max-width:860px;margin:25px auto;font:400 clamp(44px,6vw,90px)/1 var(--display)}
+.reading-gallery>.jump,.reading-gallery>.inline-route{display:block;max-width:860px;margin:0 auto}
+.case-reading{width:100%;max-width:780px;margin:0 auto 32px}
+.case-reading .museum-kicker{color:#d7bc8f;margin:12px 0}
+.case-reading .reader-title{font:400 clamp(31px,4vw,54px)/1.06 Georgia,serif;margin:8px 0 28px;color:#f1e8d6;letter-spacing:-.028em}
+.reading-passage{padding:8px 0 15px}
+.reading-passage h3,.collection-plate h3{font:600 24px/1.15 var(--cond);color:#ede6d8;margin:8px 0 12px}
+.reading-passage p,.museum-panel .reading-passage>p,.reading-gallery .reading-passage>p{font:400 clamp(16px,1.5vw,20px)/1.7 Georgia,serif;color:#e2ddd1}
+.local-citation{font:12px/1.5 var(--mono);color:#d0c4b3;margin:12px 0}
+.local-citation summary{width:fit-content;cursor:pointer;color:#d6c09d;text-decoration:underline;text-underline-offset:4px}
+.local-citation p,.museum-panel .local-citation p{font:13px/1.6 Inter,Arial,sans-serif;color:#d9d3c5;margin:9px 0}
+.source-address{font:11px/1.65 var(--mono);overflow-wrap:anywhere}
+.collection-plate{margin:26px 0 12px;padding:clamp(12px,2.6vw,26px);border:1px solid #645746;background:#25241f}
+.collection-plate p{margin:8px 0 13px;color:#ddd5c7}
+.collection-plate .walk-cta{margin-top:4px}
+.collection-plate .plate-context{font:italic 15px/1.5 Georgia,serif;margin-top:15px}
+.collection-original,.reading-cemetery{margin:21px 0 8px;background:#141511}
+.collection-original img,.reading-cemetery img{display:block;max-width:100%;max-height:65svh;width:auto;height:auto;object-fit:contain;margin:auto;filter:none}
+.collection-original figcaption,.reading-cemetery figcaption{padding:12px 14px;color:#e8dfd0;font:16px/1.45 Georgia,serif}
+.collection-original small{display:block;margin-top:6px;color:#c3b599;font:10px/1.65 var(--mono)}
+.reading-index{margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));column-gap:28px}
+.reading-index a{font-size:16px;padding:13px 0;border-top:1px solid #685d4b;display:grid;grid-template-columns:1fr auto;gap:4px}
+.reading-index small{grid-column:1/-1;color:#c8b79d;font:10px/1.5 var(--mono)}
+.reading-index strong{font:600 23px/1.14 var(--cond)}
+.case-catalogue{border-block:1px solid #39382e}
+@media(max-width:700px){.walk-actions{gap:12px}.walk-skip{font-size:11px}.reading-passage p{line-height:1.57}.museum-panel:has(.case-reading){padding:18px}}

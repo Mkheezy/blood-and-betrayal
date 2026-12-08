@@ -1,83 +1,131 @@
 import { test, expect } from "@playwright/test";
 
-test("walk directly to a room, inspect its evidence and continue on foot", async ({
+test("read the miner’s story and reveal the original memorial photograph inside the room", async ({
   page,
 }) => {
-  // Still mode also tests that the semantic room controls work without a 3D canvas.
   await page.emulateMedia({ reducedMotion: "reduce" });
+  const photographs: string[] = [];
   const external: string[] = [];
-  page.on("request", (r) => {
-    if (/gettyimages|dailymaverick|theguardian/.test(r.url()))
-      external.push(r.url());
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname.startsWith("/collection/")) photographs.push(url.pathname);
+    if (
+      ["http:", "https:"].includes(url.protocol) &&
+      url.origin !== new URL(page.url()).origin
+    )
+      external.push(url.origin);
   });
   await page.goto("/");
+  external.length = 0;
   await page.getByRole("button", { name: "Room guide", exact: true }).click();
   await page.getByRole("button", { name: /05 Marikana/ }).click();
-  await expect(page.locator(".walk-track")).toHaveAttribute(
-    "data-room",
-    "after",
-  );
-  await expect(page.locator(".walk-world canvas")).toHaveCount(0);
-  await page
-    .getByRole("button", { name: "View aftermath photographs" })
-    .click();
-  await expect(page.getByText("Graphic historical material")).toBeVisible();
+  const track = page.locator(".walk-track");
+  await expect(track).toHaveAttribute("data-room", "after");
+  await page.getByRole("button", { name: "Meet Mgcineni Noki" }).click();
+  const panel = page.getByRole("dialog");
   await expect(
-    page.getByRole("link", {
-      name: /View the photograph of the fallen miners/,
-    }),
-  ).toHaveAttribute("href", /150412055$/);
+    panel.getByRole("heading", { name: "The man in the green blanket" }),
+  ).toBeVisible();
+  await panel.getByText("Source note 1", { exact: true }).click();
+  await expect(panel.getByText(/Paragraphs 10.2–10.2.4/).first()).toBeVisible();
+  await expect(
+    panel.getByText(/This photograph shows two women grieving/),
+  ).toBeVisible();
+  expect(photographs).toEqual([]);
+  await panel.getByRole("button", { name: "Reveal photograph" }).click();
+  const photograph = panel.locator(".collection-original img");
+  await expect(photograph).toHaveAttribute(
+    "src",
+    "/collection/marikana-memorial.jpg",
+  );
+  await expect
+    .poll(() =>
+      photograph.evaluate((el) => (el as HTMLImageElement).naturalWidth),
+    )
+    .toBeGreaterThan(0);
+  expect(photographs).toEqual(["/collection/marikana-memorial.jpg"]);
+  await panel.getByRole("button", { name: "Hide photograph" }).click();
+  await expect(photograph).toHaveCount(0);
   expect(external).toEqual([]);
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Next room" }).click();
-  await expect(page.locator(".walk-track")).toHaveAttribute(
-    "data-room",
-    "people",
-  );
-  await page.getByRole("button", { name: "Read their stories" }).click();
-  await expect(page.getByRole("link", { name: "Steve Biko" })).toBeVisible();
+  await page.getByRole("button", { name: "View photograph" }).click();
+  await expect(
+    panel.getByRole("button", { name: "Reveal photograph" }),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Previous room" }).click();
-  await expect(page.locator(".walk-track")).toHaveAttribute(
-    "data-room",
-    "after",
-  );
+  for (const [room, id] of [
+    ["life-esidimeni", "esidimeni-protest"],
+    ["babita-deokaran", "deokaran-vigil"],
+  ]) {
+    await page.getByRole("button", { name: "Next room" }).click();
+    await expect(track).toHaveAttribute("data-room", room);
+    await page.getByRole("button", { name: "View photograph" }).click();
+    await expect(
+      panel.getByRole("button", { name: "Reveal photograph" }),
+    ).toBeVisible();
+    expect(photographs).not.toContain("/collection/" + id + ".jpg");
+    await panel.getByRole("button", { name: "Reveal photograph" }).click();
+    await expect(panel.locator(".collection-original img")).toHaveAttribute(
+      "src",
+      "/collection/" + id + ".jpg",
+    );
+    await page.keyboard.press("Escape");
+  }
+  await page.getByRole("button", { name: "Next room" }).click();
+  await expect(track).toHaveAttribute("data-room", "people");
+  await page.getByRole("button", { name: "Read their stories" }).click();
+  await expect(
+    panel.getByRole("link", { name: "Mgcineni Noki" }),
+  ).toBeVisible();
 });
-test("native scroll and direct room URLs work on a narrow screen", async ({
+test("visit the Sharpeville and election rooms on a phone", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#sharpeville");
   await expect(page.locator(".walk-position")).toContainText("Sharpeville");
-  await page
-    .getByRole("button", { name: "View aftermath photographs" })
-    .click();
+  await page.getByRole("button", { name: "Read the story" }).click();
   await expect(
-    page.getByRole("link", { name: /See the Sharpeville photograph/ }),
-  ).toBeVisible();
+    page.getByRole("dialog").locator(".reading-cemetery img"),
+  ).toHaveAttribute("src", "/media/graves.webp");
   await page.getByRole("button", { name: "Close panel" }).click();
   await page.evaluate(() => window.scrollBy(0, innerHeight * 0.88));
   await expect(page.locator(".walk-position")).toContainText("The first vote");
   await expect(
-    page.getByRole("button", { name: "Inspect this exhibit" }),
+    page.getByRole("button", { name: "Read the story" }),
   ).toBeInViewport();
 });
-test("the text-only museum includes room captions and public sources", async ({
+test("read and opt in to the photograph with JavaScript disabled", async ({
   browser,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto((process.env.TEST_BASE_URL || "http://127.0.0.1:3000") + "/");
-  await expect(
-    page.getByRole("heading", { name: "Marikana", exact: true }),
-  ).toBeVisible();
-  const room = page.locator("#read-after");
-  await room.locator("summary").click();
-  await expect(room.getByRole("link", { name: /fallen miners/ })).toBeVisible();
-  await context.close();
+  try {
+    const page = await context.newPage();
+    const seen: string[] = [];
+    page.on("request", (r) => {
+      if (r.url().includes("/collection/")) seen.push(r.url());
+    });
+    await page.goto(
+      (process.env.TEST_BASE_URL || "http://127.0.0.1:3000") + "/",
+    );
+    await page
+      .locator("#read-after")
+      .getByRole("link", { name: /Read the story and inspect/ })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "The man in the green blanket" }),
+    ).toBeVisible();
+    expect(seen).toEqual([]);
+    await page.getByRole("button", { name: "Reveal photograph" }).click();
+    await expect(page.locator(".collection-original img")).toBeVisible();
+    await expect(page.getByText(/GovernmentZA/).first()).toBeVisible();
+    await page.getByRole("link", { name: "Hide photograph" }).click();
+    await expect(page.locator(".collection-original img")).toHaveCount(0);
+  } finally {
+    await context.close();
+  }
 });
-
 test("a browser without WebGL can walk using the silent film", async ({
   page,
 }) => {

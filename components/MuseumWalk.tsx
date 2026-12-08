@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { rooms } from "@/lib/museum";
-import { photos, people, sluggify } from "@/lib/model";
+import { photos, people, records, sluggify } from "@/lib/model";
 import { Icon } from "./Shared";
+import { CaseReading } from "./CaseReading";
+import { exhibits } from "@/lib/interpretation";
 import { Gallery } from "./Gallery";
 import { Rights, Mandela } from "./Exhibits";
 import type { mountMuseum } from "@/lib/museum-scene";
@@ -15,7 +17,7 @@ function syncFilm(video: HTMLVideoElement | null, position: number) {
     video.currentTime = time;
 }
 
-type Panel = "guide" | "work" | "sources" | null;
+type Panel = "guide" | "work" | "story" | "photographs" | null;
 
 export function MuseumWalk() {
   const track = useRef<HTMLDivElement>(null),
@@ -33,6 +35,7 @@ export function MuseumWalk() {
   const [selectedPlate, setSelectedPlate] = useState<string | null>(null);
   const room = rooms[index],
     photo = room.photo ? photos[room.photo] : null;
+  const hasPlate = exhibits.some((p) => p.caseId === room.caseId);
   const inspected = selectedPlate ? photos[selectedPlate] : photo;
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -178,6 +181,7 @@ export function MuseumWalk() {
       ref={track}
       data-room={room.id}
       data-mode={mode}
+      style={{ "--room-intervals": rooms.length - 1 } as React.CSSProperties}
     >
       <span
         className="walk-alias"
@@ -291,15 +295,15 @@ export function MuseumWalk() {
               ) : (
                 <button
                   className="walk-cta"
-                  onClick={() => open(room.sources ? "sources" : "work")}
+                  onClick={() => open(room.caseId ? "story" : "work")}
                 >
-                  {room.sources
-                    ? "View aftermath photographs"
-                    : index === 5
+                  {room.caseId
+                    ? room.caseId === "marikana"
+                      ? "Meet Mgcineni Noki"
+                      : "Read the story"
+                    : room.id === "people"
                       ? "Read their stories"
-                      : index === 6
-                        ? "Open the records"
-                        : "Inspect this exhibit"}{" "}
+                      : "Open the records"}{" "}
                   <Icon name="arrow" />
                 </button>
               )}
@@ -308,9 +312,12 @@ export function MuseumWalk() {
                   Skip introduction
                 </a>
               ) : (
-                room.sources && (
-                  <button className="walk-skip" onClick={() => open("work")}>
-                    Wall label
+                hasPlate && (
+                  <button
+                    className="walk-skip"
+                    onClick={() => open("photographs")}
+                  >
+                    View photograph
                   </button>
                 )
               )}
@@ -336,7 +343,8 @@ export function MuseumWalk() {
         <div className="walk-dock">
           <div className="walk-position" aria-live="polite" aria-atomic="true">
             <span>
-              Room <b>{String(index + 1).padStart(2, "0")}</b> / 07{" "}
+              Room <b>{String(index + 1).padStart(2, "0")}</b> /{" "}
+              {String(rooms.length).padStart(2, "0")}{" "}
               <span className="walk-swipe">· Swipe up</span>
             </span>
             <strong>{room.name}</strong>
@@ -378,7 +386,9 @@ export function MuseumWalk() {
             </button>
             <button
               onClick={() => go(index + 1)}
-              aria-label={index === 6 ? "Leave the gallery" : "Next room"}
+              aria-label={
+                index === rooms.length - 1 ? "Leave the gallery" : "Next room"
+              }
             >
               →
             </button>
@@ -433,58 +443,16 @@ export function MuseumWalk() {
                   ))}
                 </ol>
               </>
-            ) : panel === "sources" ? (
+            ) : (panel === "story" || panel === "photographs") &&
+              room.caseId ? (
               <>
-                <div className="walk-room-label">{room.date}</div>
-                <h2 id="walk-panel-title">{room.name} evidence.</h2>
-                <div className="walk-warning">
-                  <b>Graphic historical material</b>
-                  <p>
-                    {room.id === "after"
-                      ? "The original reporting shows the bodies of mineworkers, blood and footage of the shootings."
-                      : "The original photograph shows people who were killed or wounded at Sharpeville."}{" "}
-                    You can read the case without opening these images.
-                  </p>
-                  {room.sources?.[0] && (
-                    <a
-                      className="walk-cta"
-                      href={room.sources[0].url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {room.sources[0].label} ↗
-                      <span className="sr-only">
-                        {" "}
-                        (opens at the publisher in a new tab)
-                      </span>
-                    </a>
-                  )}
-                </div>
-                {room.sources?.[0] && (
-                  <div className="walk-source-credit">
-                    <strong>{room.sources[0].publisher}</strong>
-                    <p>{room.sources[0].detail}</p>
-                  </div>
-                )}
-                <div className="walk-source-list">
-                  {room.sources?.slice(1).map((s) => (
-                    <article key={s.url}>
-                      <span className="museum-kicker">{s.publisher}</span>
-                      <p>{s.detail}</p>
-                      <a href={s.url} target="_blank" rel="noreferrer">
-                        {s.label} ↗
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </article>
-                  ))}
-                </div>
-                <div className="walk-related">
-                  {room.links.map(([n, url]) => (
-                    <a key={url} href={url}>
-                      {n} <Icon name="arrow" />
-                    </a>
-                  ))}
-                </div>
+                <h2 id="walk-panel-title">{room.name}</h2>
+                <CaseReading
+                  key={room.caseId}
+                  id={room.caseId}
+                  heading="h3"
+                  photosFirst={panel === "photographs"}
+                />
               </>
             ) : (
               <>
@@ -499,9 +467,10 @@ export function MuseumWalk() {
                     <figcaption>
                       {inspected.caption}
                       <small>
-                        {inspected.credit} ·{" "}
-                        <a href={inspected.terms}>{inspected.license}</a> ·{" "}
-                        <a href={inspected.source}>Original photograph ↗</a>
+                        {inspected.credit} · <span>{inspected.license}</span> ·{" "}
+                        <a href={"/evidence/photo-" + inspected.id}>
+                          Catalogue record →
+                        </a>
                       </small>
                     </figcaption>
                   </figure>
@@ -516,7 +485,7 @@ export function MuseumWalk() {
                     {photos[room.companion].credit} ↗
                   </a>
                 )}
-                {index === 5 && (
+                {room.id === "people" && (
                   <div className="walk-related">
                     {people.map((p) => (
                       <a key={p.name} href={"/memorial/" + sluggify(p.name)}>
@@ -534,6 +503,28 @@ export function MuseumWalk() {
                     </a>
                   ))}
                 </div>
+                {room.id === "public-record" && (
+                  <div className="reading-index">
+                    {records.map((r) => (
+                      <a key={r.id} href={"/museum/" + r.id}>
+                        <small>{r.date}</small>
+                        <strong>{r.title}</strong>
+                        <Icon name="arrow" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+                {room.caseId && (
+                  <button
+                    className="walk-cta"
+                    onClick={() => {
+                      setPanel("story");
+                      dialog.current?.scrollTo(0, 0);
+                    }}
+                  >
+                    Read this story <Icon name="arrow" />
+                  </button>
+                )}
                 {index === 1 && (
                   <details className="walk-extra">
                     <summary>

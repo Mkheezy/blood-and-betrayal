@@ -1,5 +1,3 @@
-import sources from "./museum-sources.json";
-
 export type Room = {
   id: string;
   name: string;
@@ -10,7 +8,8 @@ export type Room = {
   companion?: string;
   plate: string;
   links: [string, string][];
-  sources?: typeof sources.after;
+  caseId?: string;
+  installation?: [string, string, string];
 };
 export const rooms: Room[] = [
   {
@@ -25,6 +24,7 @@ export const rooms: Room[] = [
   },
   {
     id: "before",
+    caseId: "passes",
     name: "The pass laws",
     title: ["A LIFE", "ON PAPER."],
     date: "South Africa · 1956",
@@ -47,11 +47,12 @@ export const rooms: Room[] = [
       "Police opened fire on people protesting against pass laws. Sixty-nine people were killed. A row of graves at Phelindaba Cemetery marks their deaths.",
     photo: "graves",
     plate: "Phelindaba Cemetery, 2017",
-    sources: sources.sharpeville,
+    caseId: "sharpeville",
     links: [["Read the Sharpeville record", "/cases/sharpeville"]],
   },
   {
     id: "transition",
+    caseId: "election",
     name: "The first vote",
     title: ["THE FIRST", "VOTE."],
     date: "Inanda · April 1994",
@@ -71,16 +72,48 @@ export const rooms: Room[] = [
     title: ["MARIKANA.", ""],
     date: "North West · 16 August 2012",
     intro:
-      "Police shot and killed 34 striking mineworkers at Marikana. Follow the photographic record from the mine landscape to the ground where people died.",
+      "Mgcineni Noki played football, worked a rock drill and supported eight people. He was 30 when police killed him at Marikana. His family brought his story to the commission.",
     photo: "lonmin",
     companion: "koppie",
     plate: "Lonmin mine landscape, December 2014",
-    sources: sources.after,
+    caseId: "marikana",
     links: [
       ["Inspect Jeannette Unite’s memorial artwork", "/evidence/photo-koppie"],
       ["Read the Marikana case", "/cases/marikana"],
       ["Examine the commission record", "/evidence/marikana"],
     ],
+  },
+  {
+    id: "life-esidimeni",
+    caseId: "esidimeni",
+    name: "Life Esidimeni",
+    title: ["LIFE", "ESIDIMENI."],
+    date: "Gauteng · 2015 onwards",
+    intro:
+      "Ntombifuthi Dhladhla last saw her brother Joseph Gumede in December 2015. He died in July 2016. His family only learned of his death the following February.",
+    plate: "Transfers, testimony and the inquest",
+    installation: [
+      "LIFE ESIDIMENI",
+      "2016   ·   Transfers from care",
+      "2024   ·   The inquest findings",
+    ],
+    links: [["Read the Life Esidimeni record", "/cases/esidimeni"]],
+  },
+  {
+    id: "babita-deokaran",
+    caseId: "deokaran",
+    name: "Babita Deokaran",
+    title: ["BABITA", "DEOKARAN."],
+    date: "Gauteng · 23 August 2021",
+    intro:
+      "At a memorial for Babita Deokaran, her sister remembered a mother with a quirky sense of humour. A candlelight vigil marked the spot where she had been killed.",
+    plate: "Babita Deokaran, remembered",
+    installation: [
+      "BABITA DEOKARAN",
+      "23 August 2021   ·   Johannesburg",
+      "23 August 2022   ·   The vigil",
+    ],
+    links: [["Read the case record", "/cases/deokaran"]],
   },
   {
     id: "people",

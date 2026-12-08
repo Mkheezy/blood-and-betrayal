@@ -36,17 +36,12 @@ export default function Home() {
                   <a href={url}>{label} →</a>
                 </p>
               ))}
-              {room.sources && (
-                <details>
-                  <summary>Content warning · death and injury</summary>
-                  {room.sources.map((s) => (
-                    <p key={s.url}>
-                      <a href={s.url}>
-                        {s.label} · {s.publisher}
-                      </a>
-                    </p>
-                  ))}
-                </details>
+              {room.caseId && (
+                <p>
+                  <a href={"/museum/" + room.caseId}>
+                    Read the story and inspect the exhibition record →
+                  </a>
+                </p>
               )}
             </article>
           ))}
@@ -59,6 +54,7 @@ export default function Home() {
         </div>
         <div>
           {[
+            ["Museum readings", "/museum"],
             ["Case archive", "/archive"],
             ["Wall of names", "/memorial"],
             ["Evidence room", "/evidence"],
