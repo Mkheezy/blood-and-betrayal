@@ -2,11 +2,13 @@
 
 ## Exhibition
 
-The public entrance is the sole visitor page. Three.js renders a connected hall with a physical camera path, lateral movement and free looking. Wheel, touch, keyboard and floor controls share one continuous position. A raycast identifies the photograph under the pointer. Its account opens in a native dialog over the room. Exiting the label restores focus and leaves the camera in place. Legacy URLs redirect to gallery fragments.
+The public entrance is the sole visitor page. Three.js renders a connected hall with a physical camera path, lateral movement and free looking. Wheel, touch, keyboard and floor controls share one continuous position. A raycast identifies the photograph under the pointer. In the main hall it opens a dedicated exhibition chamber, with its own camera and walkable stations. In the chamber it opens an individual reading in a native dialog. Exiting the label restores focus and leaves the camera in place. Legacy URLs redirect to gallery fragments.
 
-`lib/tour.ts` supplies the works, photographic records and sources. The building is a virtual set. The wall images are full-frame documentary photographs and a frame from an official commission exhibit. The concrete material comes from [Poly Haven](https://polyhaven.com/a/concrete_floor_02).
+`lib/tour.ts` supplies the works, photographic records and sources. The layouts and station readings for the eight rooms are assembled in `lib/topic-rooms.ts` from the case records and `lib/room-plates/`. The building is a virtual set. The wall images are full-frame documentary photographs and a frame from an official commission exhibit. The concrete material comes from [Poly Haven](https://polyhaven.com/a/concrete_floor_02).
 
 Small and desktop viewpoints are captured from the same renderer. Each includes projected photo polygons so the pictures remain selectable without WebGL. The reduced-motion and low-data modes use these stills. Without JavaScript, the server presents the open photographs and expandable summaries on the same page. Regenerate the stills against a production build with Chromium and ImageMagick using `CHROMIUM_PATH=/usr/bin/chromium MUSEUM_ORIGIN=http://localhost:3000 node scripts/render-tour.mjs`. Rebuild after capturing to include the generated geometry.
+
+Hall and room navigation use the same motion controller. Only the visible floor holds a WebGL context, while its parent retains the previous hall camera pose. Visiting a room creates a browser history entry. A direct room bookmark returns to its corresponding hall work. Mobile and desktop room overviews preserve projected artwork hit areas, and each stop also has a photograph or written wall text for visitors who select still viewpoints. Generate these overviews with `CHROMIUM_PATH=/usr/bin/chromium MUSEUM_ORIGIN=http://localhost:3000 node scripts/render-topic-rooms.mjs`, then rebuild.
 
 ## Edition and workflow
 

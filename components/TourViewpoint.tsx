@@ -1,3 +1,4 @@
+import { PhotoPlanes, type ProjectedWork } from "./PhotoPlanes";
 import type { CSSProperties } from "react";
 import captured from "@/lib/tour-viewpoints.json";
 import type { TourWork } from "@/lib/tour";
@@ -59,48 +60,12 @@ export function TourViewpoint({
               key={device as string}
               className={"static-geometry static-" + device}
             >
-              {shapes
-                .slice()
-                .reverse()
-                .map((s) => {
-                  const w = works[s.index];
-                  if (!w) return null;
-                  const xs = s.polygon.map(([x]) => x),
-                    ys = s.polygon.map(([, y]) => y);
-                  const left = Math.min(...xs),
-                    top = Math.min(...ys),
-                    width = Math.max(...xs) - left,
-                    height = Math.max(...ys) - top;
-                  if (width <= 0 || height <= 0) return null;
-                  const clipPath =
-                    "polygon(" +
-                    s.polygon
-                      .map(
-                        ([x, y]) =>
-                          ((x - left) * 100) / width +
-                          "% " +
-                          ((y - top) * 100) / height +
-                          "%",
-                      )
-                      .join(",") +
-                    ")";
-                  return (
-                    <button
-                      key={s.index}
-                      type="button"
-                      className="static-work"
-                      aria-label={"Open wall photograph of " + w.title}
-                      onClick={() => inspect(s.index)}
-                      style={{
-                        left: left * 100 + "%",
-                        top: top * 100 + "%",
-                        width: width * 100 + "%",
-                        height: height * 100 + "%",
-                        clipPath,
-                      }}
-                    />
-                  );
-                })}
+              <PhotoPlanes
+                hotspots={shapes as ProjectedWork[]}
+                items={works}
+                onSelect={inspect}
+                verb="Enter"
+              />
               <button
                 className="photo-pin static-pin"
                 style={{
@@ -108,10 +73,10 @@ export function TourViewpoint({
                   top: (v?.pin[1] || 52) + "%",
                 }}
                 onClick={() => inspect(index)}
-                aria-label={"Inspect " + works[index].title + " photograph"}
+                aria-label={"Enter " + works[index].title + " room"}
               >
-                <span className="pin-disc">+</span>
-                <span className="pin-hint">Inspect {works[index].title}</span>
+                <span className="pin-disc">↗</span>
+                <span className="pin-hint">Enter {works[index].title}</span>
               </button>
             </div>
           );

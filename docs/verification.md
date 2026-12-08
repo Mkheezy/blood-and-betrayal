@@ -62,3 +62,13 @@ The dates in the claims register identify the events discussed in each passage. 
 The four additional reading records and the Commission frame add 18 source-linked passages and caption claims and five media records to the archive. The registry and seed generators produced identical files on consecutive runs. Applying the seed twice to an empty local PostgreSQL database preserved row counts. The integration test confirmed draft privacy and revision-specific review.
 
 The single-floor edition passed the production build, TypeScript, seven unit/integration tests and seven browser tests. The browser checks cover mobile, keyboard controls, open photographic display, reading without JavaScript, reduced-motion viewpoints, redirects and automated accessibility checks on the floor, plan and label. A Chromium WebGL walkthrough selected the actual Marikana frame by its projected position, turned the camera, walked forward, jumped to the hospital photograph and opened its label in place. Each of the eighteen fallback views includes the corresponding selectable print geometry.
+
+## Eight-room exhibition, 8 December 2026
+
+The main hall opens into eight topic rooms with 34 photographic works and 16 personal-history and public-record texts. The 23 additional photographs each have their own reading, credit, source, reuse terms and file hash. The Health Ombud’s account of Shonisani Lethole’s care accompanies photographs of the institution and the investigator. The captions identify the date and setting of each photograph where known. Two SAnews images measure 270 pixels wide in the published originals.
+
+The room and hall use the same walking controls. The 16 desktop and phone stills come from the room renderer. Their measured frame outlines make the corresponding wall installations selectable in still mode. All 50 readings, captions and references are also present in the HTML for readers without JavaScript.
+
+The production build, TypeScript checks, nine unit and database tests and 17 Chromium browser tests passed. At a 360-pixel phone viewport the suite visited every station, opened each label, checked every displayed image and returned to the original hall stop. The live WebGL test turned toward the Marikana commission frame, selected the physical print and compared the rendered camera view before and after reading. Accessibility checks covered the hall, room, guide, contents list and wall label. The room tests also exercised reduced motion, unavailable WebGL, data saver, keyboard travel, browser history and direct room bookmarks.
+
+Applying the generated seed twice preserved the existing 20 cases and 20 events. All 23 additional photographic records retained their credits, rights information and linked evidence.

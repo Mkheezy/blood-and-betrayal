@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pedestrian-entrance",
+    "title": "The pedestrian entrance",
+    "image": "/rooms/thembisa-hospital/pedestrian-entrance.jpg",
+    "caption": "The sign at Tembisa Provincial Tertiary Hospital directs pedestrians to the main gate. SAnews published this view in August 2023. The date of the photograph is unknown.",
+    "credit": "Department of Communications (DOC) / SAnews.gov.za",
+    "license": "SAnews media reuse with attribution",
+    "photoSource": "https://www.sanews.gov.za/south-africa/siu-welcomes-action-taken-against-tembisa-hospital-officials",
+    "terms": "https://www.sanews.gov.za/content/user-policy",
+    "date": "Published 10 August 2023",
+    "body": "Shonisani Lethole’s father, Albert, accompanied him to hospital after a clinic in Kempton Park referred him. The Ombud later drew on his family’s account of the following day. Shonisani told his parents that he was hungry, and each went out to buy food for him. The photograph identifies the hospital where they sought help for their son.",
+    "sources": [
+      {
+        "title": "Office of the Health Ombud · Account of Lethole’s admission and family evidence",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/"
+      },
+      {
+        "title": "SAnews · Source of the location photograph",
+        "url": "https://www.sanews.gov.za/south-africa/siu-welcomes-action-taken-against-tembisa-hospital-officials"
+      }
+    ]
+  },
+  {
+    "id": "makgoba",
+    "title": "Before the Health Ombud’s office",
+    "image": "/rooms/thembisa-hospital/makgoba.jpg",
+    "caption": "Malegapuru Makgoba speaks from the audience at the Science Advice to Governments conference in Auckland, New Zealand. He was then a vice-president of the International Council for Science.",
+    "credit": "International Science Council / Flickr",
+    "license": "CC BY-SA 2.0",
+    "photoSource": "https://www.flickr.com/photos/council-science/14872150397/",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "date": "28 August 2014",
+    "body": "Two years after this photograph, Malegapuru Makgoba became South Africa’s first Health Ombud. In the investigation into Lethole’s care, an admission register provided a starting point for testing the patient’s account. Makgoba’s report set the registered time of admission against the first recorded offer of a meal. It put the interval at 43 hours and 24 minutes.",
+    "sources": [
+      {
+        "title": "International Science Council · Makgoba at the Auckland conference",
+        "url": "https://www.flickr.com/photos/council-science/14872150397/"
+      },
+      {
+        "title": "Office of the Health Ombud · Timing of meals following admission",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/"
+      },
+      {
+        "title": "SAnews · Appointment and term of office",
+        "url": "https://www.sanews.gov.za/south-africa/health-ombud-completes-10-861-complaints-during-tenure"
+      }
+    ]
+  },
+  {
+    "id": "ombud-lectern",
+    "title": "The Ombud’s findings",
+    "image": "/rooms/thembisa-hospital/ombud-lectern.jpg",
+    "caption": "Malegapuru Makgoba at a lectern bearing the South African coat of arms. SAnews used this photograph in its account of his last day as Health Ombud. Its capture date is unknown.",
+    "credit": "Department of Communications (DOC) / SAnews.gov.za",
+    "license": "SAnews media reuse with attribution",
+    "photoSource": "https://www.sanews.gov.za/south-africa/health-ombud-completes-10-861-complaints-during-tenure",
+    "terms": "https://www.sanews.gov.za/content/user-policy",
+    "date": "Published 31 May 2023",
+    "body": "The investigation turned up gaps that a meal count alone could not explain. On admission, Lethole’s blood tests showed serious kidney dysfunction. The Ombud found that senior doctors failed to review and act on those results in time. In January 2021 he recommended disciplinary inquiries and an independent assessment of the hospital’s leadership and admissions procedures.",
+    "sources": [
+      {
+        "title": "Office of the Health Ombud · Clinical findings and recommendations",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/"
+      },
+      {
+        "title": "SAnews · The outgoing Ombud reflects on his tenure",
+        "url": "https://www.sanews.gov.za/south-africa/health-ombud-completes-10-861-complaints-during-tenure"
+      }
+    ]
+  }
+]

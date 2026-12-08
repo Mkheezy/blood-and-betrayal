@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 test("previous public paths return to their exhibit inside the tour", async ({
   page,
@@ -18,78 +18,193 @@ test("previous public paths return to their exhibit inside the tour", async ({
     ).toHaveAttribute("data-stop", id);
   }
 });
-test("phone visitors can reach each new exhibit with the floor plan and read on site", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  for (const [name, id] of [
-    [/Phehla/, "fees-must-fall"],
-    [/Lethole/, "thembisa-hospital"],
-    [/KwaThema/, "kwathema-2019"],
-  ]) {
-    await page.getByRole("button", { name: "Floor plan", exact: true }).click();
-    await page
-      .getByRole("dialog")
-      .getByRole("button", { name: name as RegExp })
-      .click();
-    await expect(page.locator(".tour-stage")).toHaveAttribute(
-      "data-stop",
-      id as string,
-    );
-    await page
-      .getByRole("button", { name: "Inspect print", exact: true })
-      .click();
-    await expect(
-      page.getByRole("dialog").locator(".tour-prose p").first(),
-    ).toBeVisible();
-    expect(new URL(page.url()).pathname).toBe("/");
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-    await page
-      .getByRole("button", { name: "Close and return to tour" })
-      .click();
-  }
-});
-test("museum floor, plan and photograph label pass automated accessibility checks", async ({
-  page,
-}) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#marikana");
-  for (const destination of ["floor", "plan", "reading"]) {
-    if (destination === "plan")
+
+const rooms = [
+  ["Marikana", "marikana"],
+  ["Andries Tatane", "andries-tatane"],
+  ["Phehla", "fees-must-fall"],
+  ["Life Esidimeni", "esidimeni"],
+  ["KwaThema", "kwathema-2019"],
+  ["Lethole", "thembisa-hospital"],
+  ["Deokaran", "deokaran"],
+  ["Usindiso", "usindiso"],
+];
+
+for (const [name, id] of rooms) {
+  test(
+    "a phone visitor can reach every station in the " + name + " room",
+    async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto("/");
       await page
         .getByRole("button", { name: "Floor plan", exact: true })
         .click();
-    if (destination === "reading")
       await page
-        .getByRole("button", { name: "Inspect print", exact: true })
+        .getByRole("dialog")
+        .getByRole("button", { name: new RegExp(name) })
         .click();
+      await expect(
+        page.getByRole("region", { name: "Museum floor" }),
+      ).toHaveAttribute("data-stop", id);
+      await page
+        .getByRole("button", {
+          name: new RegExp("^Enter .*" + name + ".* room$"),
+        })
+        .first()
+        .click();
+
+      const room = page.locator(`.topic-room[data-room="${id}"]`);
+      const stage = room.locator(".topic-room-stage");
+      await expect(stage).toHaveAttribute("data-station", "overview");
+      const overview = stage.locator(`img[src="/rooms/views/${id}.webp"]`);
+      await expect(overview).toBeVisible();
+      await expect
+        .poll(() => overview.evaluate((el: HTMLImageElement) => el.currentSrc))
+        .toMatch(new RegExp("/" + id + "-small.webp$"));
+      const contents = room.getByRole("button", {
+        name: "Room contents",
+        exact: true,
+      });
+      await contents.click();
+      const links = page.locator(
+        'button[data-station-link]:not([data-station-link="overview"])',
+      );
+      const stations = await links.evaluateAll((buttons) =>
+        buttons.map((button) => button.getAttribute("data-station-link")!),
+      );
+      const photos = new Set<string>();
+      const labels = new Set<string>();
+      for (const station of stations) {
+        await page.locator(`button[data-station-link="${station}"]`).click();
+        await expect(stage).toHaveAttribute("data-station", station);
+        await room
+          .getByRole("button", { name: "Read wall label", exact: true })
+          .click();
+        const label = page.locator("dialog[open]");
+        await expect(label).toBeVisible();
+        const heading = label.getByRole("heading").first();
+        await expect(heading).toBeVisible();
+        labels.add(await heading.innerText());
+        await label
+          .locator("summary")
+          .filter({ hasText: /^Sources/ })
+          .click();
+        await expect(label.locator("details[open]").first()).toContainText(
+          "https://",
+        );
+        const image = label.locator("figure img").first();
+        if (await image.count()) {
+          await expect(image).toBeVisible();
+          await expect
+            .poll(() => image.evaluate((i: HTMLImageElement) => i.naturalWidth))
+            .toBeGreaterThan(100);
+          photos.add((await image.getAttribute("src"))!);
+          await expect(label.locator("figcaption").first()).toHaveText(/\S/);
+        }
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBe(true);
+        await label
+          .getByRole("button", { name: "Close wall label", exact: true })
+          .click();
+        await expect(stage).toHaveAttribute("data-station", station);
+        await contents.click();
+        await expect(
+          page.locator(`button[data-station-link="${station}"]`),
+        ).toHaveAttribute("aria-current", "location");
+      }
+      expect(photos.size).toBeGreaterThanOrEqual(3);
+      expect(labels.size).toBe(stations.length);
+      await page.locator('button[data-station-link="overview"]').click();
+      await expect(stage).toHaveAttribute("data-station", "overview");
+      await room
+        .getByRole("button", { name: "Back to main hall", exact: true })
+        .click();
+      await expect(
+        page.getByRole("region", { name: "Museum floor" }),
+      ).toHaveAttribute("data-stop", id);
+    },
+  );
+}
+
+test("the floor, floor plan, room, room contents and wall label pass accessibility checks", async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#marikana");
+  const check = async () => {
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
     expect(
       results.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
     ).toEqual([]);
-    if (destination !== "floor") await page.keyboard.press("Escape");
-  }
+  };
+  await expect(
+    page.getByRole("region", { name: "Museum floor" }),
+  ).toHaveAttribute("data-mode", "still");
+  await check();
+  await page.getByRole("button", { name: "Floor plan", exact: true }).click();
+  await check();
+  await page.keyboard.press("Escape");
+  await page
+    .getByRole("button", { name: "Enter Marikana room", exact: true })
+    .first()
+    .click();
+  const room = page.locator('.topic-room[data-room="marikana"]');
+  await expect(room).toBeVisible();
+  await check();
+  await room
+    .getByRole("button", { name: "Room contents", exact: true })
+    .click();
+  await expect(
+    page.locator('button[data-station-link="overview"]'),
+  ).toBeVisible();
+  await check();
+  await page.keyboard.press("Escape");
+  await room.getByRole("button", { name: "Next work", exact: true }).click();
+  await room
+    .getByRole("button", { name: "Read wall label", exact: true })
+    .click();
+  await expect(page.locator("dialog[open]")).toBeVisible();
+  await check();
 });
-test("the same wall prints and stories remain on one page without JavaScript", async ({
-  browser,
-}) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const p = await context.newPage();
-  await p.goto(
-    (process.env.TEST_BASE_URL || "http://127.0.0.1:3000") +
-      "/#thembisa-hospital",
-  );
-  const work = p.locator(".tour-without-js #thembisa-hospital");
-  await expect(work.locator("img")).toBeVisible();
-  await work.locator("summary").click();
-  await expect(work.getByText(/Albert Lethole accompanied/)).toBeVisible();
-  await context.close();
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("each room contains its photographs, individual labels and sources in server-rendered HTML", async ({
+    page,
+  }) => {
+    await page.goto("/#thembisa-hospital");
+    const exhibition = page.locator(".tour-without-js");
+    await expect(exhibition).toBeVisible();
+    for (const [, id] of rooms) {
+      const room = exhibition.locator(`article[id="${id}"]`);
+      const stations = room.locator("[data-station]");
+      const count = await stations.count();
+      expect(count, id).toBeGreaterThanOrEqual(3);
+      const sources = new Set(
+        await stations
+          .locator("img")
+          .evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src"))),
+      );
+      expect(sources.size, id).toBeGreaterThanOrEqual(3);
+      for (const station of await stations.all()) {
+        await expect(station.locator("p").first()).toHaveText(/\S/);
+        await expect(station.locator("details").first()).toContainText(
+          "https://",
+        );
+      }
+    }
+    const hospital = exhibition.locator('article[id="thembisa-hospital"]');
+    await expect(hospital).toContainText(/Albert Lethole accompanied/);
+    const source = hospital.locator("[data-station] details").first();
+    await source.locator("summary").click();
+    await expect(source.locator("ol")).toBeVisible();
+    await expect(hospital.locator("[data-station] img").first()).toBeVisible();
+  });
 });

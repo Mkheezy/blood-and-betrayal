@@ -15,11 +15,11 @@ npm run dev
 
 Open http://localhost:3000. For a production build, run `npm run build` followed by `npm start`.
 
-The public museum is a single walkable gallery devoted to South Africa after 1994. Scroll or swipe to move along the floor, drag to look around, and click a photograph to read its account in place. W and S walk, A and D sidestep, and the left and right arrows turn. The floor plan, keyboard controls and still viewpoints work throughout the visit.
+The museum has a main hall and eight topic rooms devoted to South Africa after 1994. Scroll or swipe to walk, drag to look around, and select a photograph in the main hall to enter its room. Explore the personal histories, public records and additional documentary photographs on the surrounding walls. Select a work to read its own account in place. W and S walk, A and D sidestep, and the left and right arrows turn. The floor plan, keyboard controls and still viewpoints work throughout the visit.
 
-The entrance looks toward the Marikana Commission’s 16 August 2012 police recording. Other walls cover Andries Tatane, Benjamin Phehla during the 2016 Fees Must Fall protests, Life Esidimeni, a death in KwaThema, Shonisani Lethole at Tembisa Hospital, Babita Deokaran and the Usindiso building fire. Each photographed subject has its own caption, date, credit and sources. The Marikana and student labels include historical comparisons with Sharpeville and Soweto. Visitors can open any label and return to exactly where they stood.
+The entrance looks toward the Marikana Commission’s 16 August 2012 police recording. Other walls cover Andries Tatane, Benjamin Phehla during the 2016 Fees Must Fall protests, Life Esidimeni, a death in KwaThema, Shonisani Lethole at Tembisa Hospital, Babita Deokaran and the Usindiso building fire. Each photographed subject has its own caption, date, credit and sources. The Marikana and student labels include historical comparisons with Sharpeville and Soweto. Room contents lists the works on the walls. Closing a label restores the room view. Back to main hall returns to the spot where the visitor entered.
 
-The main route is `/`. Fragments such as `/#marikana`, `/#fees-must-fall` and `/#thembisa-hospital` take the visitor directly to a work. Earlier public routes now lead back to the floor. The optional staff desk is at `/admin`.
+The main route is `/`. Fragments such as `/#marikana`, `/#fees-must-fall` and `/#thembisa-hospital` lead to hall photographs. Bookmarks such as `/#room/marikana`, `/#room/esidimeni` and `/#room/usindiso` enter the corresponding room directly. Earlier public routes now lead back to the floor. The optional staff desk is at `/admin`.
 
 ## Database and staff access
 

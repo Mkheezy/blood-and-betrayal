@@ -198,6 +198,29 @@ for (const photo of tourPhotos) {
     licence: photo.license,
     terms_url: photo.terms,
   });
+  if (photo.plateId) {
+    add("evidence_documents", {
+      id: photo.id + ":provenance",
+      title: photo.title,
+      case_id: photo.caseId,
+      source_id: photo.sourceId,
+      annotations: JSON.stringify([
+        {
+          media_asset_id: photo.id,
+          plate_id: photo.plateId,
+          file: photo.file,
+          sha256: photo.sha256,
+          original_credit: photo.originalCredit,
+          original_caption_reference: photo.originalCaptionReference,
+          date_label: photo.dateLabel,
+          capture_date: photo.date,
+          publication_date: photo.publicationDate,
+          licence: photo.license,
+          terms_url: photo.terms,
+        },
+      ]),
+    });
+  }
 }
 sql.push("commit;");
 await writeFile("supabase/seed.sql", sql.join("\n") + "\n");

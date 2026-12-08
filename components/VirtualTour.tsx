@@ -1,485 +1,254 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import type { TourWork } from "@/lib/tour";
-import type { mountTourSpace } from "@/lib/tour-space";
+import type { TopicRoom } from "@/lib/topic-rooms";
 import { TourViewpoint } from "./TourViewpoint";
-import { TourReading } from "./TourReading";
+import { RoomLabel } from "./RoomLabel";
+import { RoomViewpoint } from "./RoomViewpoint";
+import { useMuseumWalk } from "./useMuseumWalk";
+import { Glyph } from "./TourGlyph";
 
 type Panel = "map" | "guide" | number | null;
-type Engine = ReturnType<typeof mountTourSpace>;
-const limit = (value: number, lo: number, hi: number) =>
-  Math.max(lo, Math.min(value, hi));
 const num = (n: number) => String(n).padStart(2, "0");
-const aliases: Record<string, string> = {
-  after: "marikana",
-  "life-esidimeni": "esidimeni",
-  "babita-deokaran": "deokaran",
-  feesmustfall: "fees-must-fall",
-  opening: "entrance",
-  before: "entrance",
-};
-const shape = {
-  map: (
-    <>
-      <path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15" />
-    </>
-  ),
-  expand: <path d="M3 9V3h6m6 0h6v6M3 15v6h6m12-6v6h-6" />,
-  close: <path d="m5 5 14 14M19 5 5 19" />,
-  left: <path d="m13 6-6 6 6 6M7 12h13" />,
-  right: <path d="m12 6 6 6-6 6M18 12H5" />,
-  inspect: (
-    <>
-      <path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M8 12h8m-4-4v8" />
-    </>
-  ),
-  help: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M9.5 9a2.6 2.6 0 1 1 3.7 2.4c-1 .5-1.2 1.2-1.2 2.3m0 2.4v.2" />
-    </>
-  ),
-  grid: (
-    <>
-      <path d="M3 4h7v6H3zm11 0h7v6h-7zM3 14h7v6H3zm11 0h7v6h-7z" />
-    </>
-  ),
-  look: (
-    <>
-      <path d="m1.5 12 2.6-2.6c4.4-4.4 11.4-4.4 15.8 0l2.6 2.6-2.6 2.6c-4.4 4.4-11.4 4.4-15.8 0z" />
-      <circle cx="12" cy="12" r="2.9" />
-    </>
-  ),
-};
-function Glyph({
-  kind,
-  size = 18,
-}: {
-  kind: keyof typeof shape;
-  size?: number;
-}) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      fill="none"
-      strokeWidth="1.45"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {shape[kind]}
-    </svg>
-  );
-}
-function getStop(works: TourWork[]) {
-  let hash = location.hash.slice(1);
-  hash = aliases[hash] || hash;
-  return works.findIndex((w) => w.id === hash) + 1;
-}
+
 export function VirtualTour({
   works,
+  rooms,
   inbox = false,
 }: {
   works: TourWork[];
+  rooms: TopicRoom[];
   inbox?: boolean;
 }) {
-  const [stop, setStop] = useState(0);
+  const [room, setRoom] = useState<TopicRoom | null>(null);
+  const lastFocus = useRef<HTMLElement | null>(null);
+  const activeRoom = useRef<TopicRoom | null>(null);
+  const changeRoom = useCallback((next: TopicRoom | null) => {
+    activeRoom.current = next;
+    setRoom(next);
+  }, []);
+  useEffect(() => {
+    const sync = () => {
+      const parts = location.hash.slice(1).split("/");
+      const next =
+        parts[0] === "room"
+          ? rooms.find((r) => r.id === parts[1]) || null
+          : null;
+      const leaving = activeRoom.current && !next;
+      changeRoom(next);
+      if (leaving)
+        requestAnimationFrame(() => {
+          const element = lastFocus.current;
+          if (element?.isConnected && element.getClientRects().length)
+            element.focus({ preventScroll: true });
+          else
+            document
+              .querySelector<HTMLElement>(".main-hall .tour-stage")
+              ?.focus({ preventScroll: true });
+        });
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [rooms, changeRoom]);
+  function enter(index: number) {
+    const next = rooms[index];
+    if (!next) return;
+    lastFocus.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    history.pushState(
+      { ...history.state, bbEnteredFromHall: true },
+      "",
+      "#room/" + next.id,
+    );
+    changeRoom(next);
+  }
+  function exit() {
+    if (!room) return;
+    if (history.state?.bbEnteredFromHall) {
+      history.back();
+      return;
+    }
+    history.replaceState(history.state, "", "#" + room.id);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }
+  return (
+    <>
+      <MuseumFloor
+        works={works}
+        inactive={!!room}
+        enter={enter}
+        inbox={inbox}
+      />
+      {room && (
+        <MuseumFloor
+          key={room.id}
+          works={works}
+          room={room}
+          inactive={false}
+          exit={exit}
+          inbox={inbox}
+        />
+      )}
+    </>
+  );
+}
+
+function MuseumFloor({
+  works,
+  room,
+  inactive,
+  enter,
+  exit,
+  inbox,
+}: {
+  works: TourWork[];
+  room?: TopicRoom;
+  inactive: boolean;
+  enter?: (index: number) => void;
+  exit?: () => void;
+  inbox: boolean;
+}) {
   const [panel, setPanel] = useState<Panel>(null);
-  const [mode, setMode] = useState<"pending" | "walk" | "still">("pending");
-  const [still, setStill] = useState(false);
-  const [full, setFull] = useState(false);
-  const [canFull, setCanFull] = useState(false);
-  const [walked, setWalked] = useState(false);
-  const frame = useRef(0),
-    lens = useRef({ p: 0, to: 0, yaw: 0, pitch: 0, side: 0 });
-  const current = useRef(0),
-    modeRef = useRef(mode),
-    pane = useRef<Panel>(null);
-  const world = useRef<HTMLDivElement>(null),
-    stage = useRef<HTMLDivElement>(null),
-    marker = useRef<HTMLButtonElement>(null),
-    scene = useRef<Engine | null>(null);
-  const modal = useRef<HTMLDialogElement>(null),
-    returnFocus = useRef<HTMLElement | null>(null);
-  const reduced = useRef(false);
-  const held = useRef(new Set<string>());
-  const touch = useRef<{ x: number; y: number; id: number } | null>(null);
-  const wake = useRef<() => void>(() => {});
-  const active = works[Math.max(0, stop - 1)];
-  const activeId = stop ? active.id : "entrance";
-
-  const commitStop = useCallback(
-    (index: number, updateUrl = true) => {
-      if (current.current === index) return;
-      current.current = index;
-      setStop(index);
-      if (index) setWalked(true);
-      if (updateUrl)
-        history.replaceState(
-          history.state,
-          "",
-          "#" + (index ? works[index - 1].id : "entrance"),
-        );
-    },
-    [works],
-  );
-  const go = useCallback(
-    (position: number, instant = false) => {
-      const l = lens.current;
-      l.to = limit(position, 0, works.length);
-      l.yaw = 0;
-      l.pitch = 0;
-      l.side = 0;
-      if (instant || reduced.current || modeRef.current !== "walk") {
-        l.p = l.to;
-        commitStop(Math.round(l.p));
-        scene.current?.move(l.p, 0, 0, 0);
-      }
-      wake.current();
-    },
-    [commitStop, works.length],
-  );
-
-  const open = useCallback((value: Exclude<Panel, null>) => {
-    if (pane.current === null)
-      returnFocus.current =
+  const modal = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  function show(value: Exclude<Panel, null>) {
+    if (!modal.current?.open)
+      opener.current =
         document.activeElement instanceof HTMLElement
           ? document.activeElement
           : null;
-    held.current.clear();
-    lens.current.to = lens.current.p;
-    pane.current = value;
     setPanel(value);
-  }, []);
-  const close = useCallback(() => {
-    pane.current = null;
-    modal.current?.close();
-  }, []);
-  function resume() {
-    pane.current = null;
-    setPanel(null);
-    const el = returnFocus.current;
-    if (el && el.isConnected && el.getClientRects().length)
-      el.focus({ preventScroll: true });
-    else stage.current?.focus({ preventScroll: true });
   }
-
+  function select(index: number) {
+    walk.freeze();
+    if (room) show(index);
+    else enter?.(index);
+  }
+  const walk = useMuseumWalk({
+    room,
+    works,
+    inactive,
+    modalOpen: panel !== null,
+    onSelect: select,
+    onShortcut: (k) => {
+      if (k === "escape") {
+        exit?.();
+        return;
+      }
+      show(k === "m" ? "map" : "guide");
+    },
+  });
+  const { stop, mode } = walk;
+  const stations = room?.stations || works,
+    total = stations.length;
+  const index = Math.max(0, stop - 1),
+    active = stations[index];
+  const station = room?.stations[stop - 1],
+    activeId = stop ? active.id : room ? "overview" : "entrance";
+  const roomNumber = room ? works.findIndex((w) => w.id === room.id) + 1 : 0;
+  const close = () => modal.current?.close();
   useEffect(() => {
     if (panel !== null && !modal.current?.open) modal.current?.showModal();
-    if (panel !== null)
-      modal.current?.querySelector(".tour-modal-body")?.scrollTo(0, 0);
+    modal.current?.querySelector(".tour-modal-body")?.scrollTo(0, 0);
   }, [panel]);
-
   useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      const pref = localStorage.getItem("bb-tour-motion");
-      reduced.current =
-        pref === "still" ||
-        (pref !== "walk" &&
-          (media.matches ||
-            !!(navigator as Navigator & { connection?: { saveData?: boolean } })
-              .connection?.saveData));
-      setStill(reduced.current);
-      setMode(reduced.current ? "still" : "walk");
-    };
-    sync();
-    function hash() {
-      const n = getStop(works);
-      go(n, true);
-      if (modal.current?.open) modal.current.close();
-    }
-    hash();
-    const fullscreen = () => setFull(!!document.fullscreenElement);
-    setCanFull(!!document.fullscreenEnabled);
-    fullscreen();
-    window.addEventListener("hashchange", hash);
-    window.addEventListener("tour-motion", sync);
-    document.addEventListener("fullscreenchange", fullscreen);
-    media.addEventListener("change", sync);
-    return () => {
-      window.removeEventListener("hashchange", hash);
-      window.removeEventListener("tour-motion", sync);
-      media.removeEventListener("change", sync);
-      document.removeEventListener("fullscreenchange", fullscreen);
-    };
-  }, [works, go]);
-
-  useEffect(() => {
-    modeRef.current = mode;
-    if (mode !== "walk" || !world.current) return;
-    let alive = true;
-    const host = world.current;
-    function lost(e: Event) {
-      e.preventDefault();
-      setMode("still");
-    }
-    function snapshot() {
-      host.dataset.hotspots = JSON.stringify(
-        scene.current?.getHotspots() || [],
-      );
-    }
-    host.addEventListener("tour-snapshot", snapshot);
-    host.addEventListener("webglcontextlost", lost, true);
-    import("@/lib/tour-space")
-      .then(({ mountTourSpace }) => {
-        if (!alive) return;
-        try {
-          const l = lens.current;
-          scene.current = mountTourSpace(host, works, {
-            initial: l.p,
-            onInspect: open,
-            onReady: () => (host.dataset.ready = "true"),
-            onPin: (x, y, visible) => {
-              if (!marker.current) return;
-              marker.current.style.setProperty("--pin-x", x * 100 + "%");
-              marker.current.style.setProperty("--pin-y", y * 100 + "%");
-              marker.current.dataset.visible = String(
-                visible && x > 0.04 && x < 0.96 && y > 0.05 && y < 0.9,
-              );
-            },
-          });
-          scene.current.move(l.p, l.yaw, l.pitch, l.side);
-        } catch {
-          if (alive) setMode("still");
-        }
-      })
-      .catch(() => {
-        if (alive) setMode("still");
-      });
-    return () => {
-      alive = false;
-      host.removeEventListener("tour-snapshot", snapshot);
-      host.removeEventListener("webglcontextlost", lost, true);
-      scene.current?.dispose();
-      scene.current = null;
-      delete host.dataset.ready;
-    };
-  }, [mode, open, works]);
-
-  useEffect(() => {
-    let last = 0;
-    const tick = (time: number) => {
-      frame.current = 0;
-      const dt = Math.min(0.05, (time - last) / 1000 || 0.016);
-      last = time;
-      const l = lens.current,
-        keys = held.current;
-      if (pane.current === null) {
-        if (keys.has("w") || keys.has("arrowup")) l.to += dt * 0.83;
-        if (keys.has("s") || keys.has("arrowdown")) l.to -= dt * 0.83;
-        if (keys.has("a")) l.side -= dt * 1.8;
-        if (keys.has("d")) l.side += dt * 1.8;
-        if (keys.has("arrowleft")) l.yaw += dt * 1.24;
-        if (keys.has("arrowright")) l.yaw -= dt * 1.24;
-        l.side = limit(l.side, -1.8, 1.8);
-        l.to = limit(l.to, 0, works.length);
-        const diff = l.to - l.p;
-        l.p =
-          reduced.current || Math.abs(diff) < 0.0006
-            ? l.to
-            : l.p + diff * (1 - Math.exp(-dt * 8.2));
-        commitStop(Math.round(l.p));
-        scene.current?.move(l.p, l.yaw, l.pitch, l.side);
-        if (keys.size || Math.abs(l.p - l.to) > 0.0003)
-          frame.current = requestAnimationFrame(tick);
-      }
-    };
-    const schedule = () => {
-      if (!frame.current) {
-        last = performance.now() - 16;
-        frame.current = requestAnimationFrame(tick);
-      }
-    };
-    wake.current = schedule;
-    function keyboard(e: KeyboardEvent) {
-      if (
-        (pane.current !== null && modal.current?.open) ||
-        e.altKey ||
-        e.ctrlKey ||
-        e.metaKey ||
-        e.target instanceof HTMLInputElement
-      )
-        return;
-      const k = e.key.toLowerCase();
-      if (k === "?" || k === "m") {
-        e.preventDefault();
-        open(k === "m" ? "map" : "guide");
-        return;
-      }
-      if (
-        ![
-          "w",
-          "a",
-          "s",
-          "d",
-          "arrowup",
-          "arrowdown",
-          "arrowleft",
-          "arrowright",
-        ].includes(k)
-      )
-        return;
-      if ((e.target as HTMLElement)?.closest("dialog[open]")) return;
-      e.preventDefault();
-      if (modeRef.current !== "walk") {
-        if (!e.repeat && ["w", "arrowup", "s", "arrowdown"].includes(k))
-          go(current.current + (k === "w" || k === "arrowup" ? 1 : -1));
-        return;
-      }
-      if (!e.repeat && ["w", "arrowup", "s", "arrowdown"].includes(k))
-        lens.current.to = limit(
-          lens.current.to + (k === "w" || k === "arrowup" ? 0.14 : -0.14),
-          0,
-          works.length,
-        );
-      if (!e.repeat && (k === "arrowleft" || k === "arrowright"))
-        lens.current.yaw += k === "arrowleft" ? 0.085 : -0.085;
-      if (!e.repeat && (k === "a" || k === "d"))
-        lens.current.side = limit(
-          lens.current.side + (k === "a" ? -0.16 : 0.16),
-          -1.8,
-          1.8,
-        );
-      held.current.add(k);
-      schedule();
-    }
-    function release(e: KeyboardEvent) {
-      held.current.delete(e.key.toLowerCase());
-    }
-    function blur() {
-      held.current.clear();
-      touch.current = null;
-    }
-    let discreteWheel = 0,
-      previousStep = 0;
-    function wheel(e: WheelEvent) {
-      if (pane.current !== null || e.ctrlKey) return;
-      e.preventDefault();
-      const dy =
-        e.deltaY *
-        (e.deltaMode === 1 ? 17 : e.deltaMode === 2 ? innerHeight : 1);
-      if (modeRef.current !== "walk") {
-        discreteWheel += dy;
-        if (
-          Math.abs(discreteWheel) > 48 &&
-          performance.now() - previousStep > 340
-        ) {
-          go(current.current + Math.sign(discreteWheel));
-          discreteWheel = 0;
-          previousStep = performance.now();
-        }
-      } else {
-        lens.current.to = limit(
-          lens.current.to + limit(dy, -600, 600) * 0.00165,
-          0,
-          works.length,
-        );
-        schedule();
-      }
-    }
-    const el = stage.current;
-    el?.addEventListener("wheel", wheel, { passive: false });
-    window.addEventListener("keydown", keyboard);
-    window.addEventListener("keyup", release);
-    window.addEventListener("blur", blur);
-    return () => {
-      el?.removeEventListener("wheel", wheel);
-      window.removeEventListener("keydown", keyboard);
-      window.removeEventListener("keyup", release);
-      window.removeEventListener("blur", blur);
-      held.current.clear();
-      cancelAnimationFrame(frame.current);
-      frame.current = 0;
-      wake.current = () => {};
-    };
-  }, [commitStop, go, open, works.length]);
-
-  function fullscreen() {
-    if (document.fullscreenElement)
-      void document.exitFullscreen().catch(() => {});
-    else void document.documentElement.requestFullscreen().catch(() => {});
-  }
-  function motion() {
-    localStorage.setItem(
-      "bb-tour-motion",
-      still || mode === "still" ? "walk" : "still",
+    if (!room) return;
+    const id = requestAnimationFrame(() =>
+      walk.stage.current?.focus({ preventScroll: true }),
     );
-    window.dispatchEvent(new Event("tour-motion"));
-  }
-  function pointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    if ((e.target as Element).closest("button") || e.button !== 0) return;
-    touch.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
-  }
-  function pointerMove(e: React.PointerEvent<HTMLDivElement>) {
-    const t = touch.current;
-    if (!t || e.pointerId !== t.id) return;
-    if (!e.buttons && e.pointerType === "mouse") {
-      touch.current = null;
-      return;
+    return () => cancelAnimationFrame(id);
+  }, [room, walk.stage]);
+  useEffect(() => {
+    if (inactive && modal.current?.open) modal.current.close();
+  }, [inactive]);
+  function resume() {
+    setPanel(null);
+    if (!inactive) {
+      const target = opener.current;
+      if (target?.isConnected && target.getClientRects().length)
+        target.focus({ preventScroll: true });
+      else walk.stage.current?.focus({ preventScroll: true });
     }
-    const dx = e.clientX - t.x,
-      dy = e.clientY - t.y;
-    if (modeRef.current !== "walk") return;
-    const l = lens.current;
-    l.yaw += dx * 0.0044;
-    if (e.pointerType === "touch")
-      l.to = limit(l.to - dy * 0.0032, 0, works.length);
-    else l.pitch = limit(l.pitch + dy * 0.003, -0.63, 0.63);
-    t.x = e.clientX;
-    t.y = e.clientY;
-    wake.current();
   }
-  function pointerEnd(e: React.PointerEvent<HTMLDivElement>) {
-    const t = touch.current;
-    if (
-      t &&
-      t.id === e.pointerId &&
-      modeRef.current !== "walk" &&
-      e.pointerType === "touch" &&
-      Math.abs(e.clientY - t.y) > 48
-    )
-      go(current.current + Math.sign(t.y - e.clientY));
-    touch.current = null;
-  }
-  const forward = () =>
-    go(Math.min(works.length, Math.round(lens.current.to) + 1));
-  const inspect = () => open(Math.max(0, current.current - 1));
+  const inspect = () => select(index);
+  const title = stop ? active.title : room?.title || "Entrance hall";
+  const actionLabel = room
+    ? "Read wall label"
+    : "Enter " + active.title + " room";
   return (
     <>
-      <div className="virtual-tour">
+      <div
+        hidden={inactive}
+        inert={inactive}
+        aria-hidden={inactive || undefined}
+        className={"virtual-tour " + (room ? "topic-room" : "main-hall")}
+        data-room={room?.id}
+        style={
+          room ? ({ "--room-ink": room.accent } as CSSProperties) : undefined
+        }
+      >
         <header className="tour-header">
-          <button
-            className="tour-brand"
-            aria-label="Return to the entrance"
-            onClick={() => go(0)}
-          >
-            <img src="/mark.svg" alt="" />
-            <span>
-              BLOOD <i>&amp;</i> BETRAYAL
-            </span>
-          </button>
+          {room ? (
+            <button
+              className="room-exit"
+              aria-label="Back to main hall"
+              onClick={exit}
+            >
+              <Glyph kind="left" />
+              <span>Main hall</span>
+            </button>
+          ) : (
+            <button
+              className="tour-brand"
+              aria-label="Return to the entrance"
+              onClick={() => walk.go(0)}
+            >
+              <img src="/mark.svg" alt="" />
+              <span>
+                BLOOD <i>&amp;</i> BETRAYAL
+              </span>
+            </button>
+          )}
           <span className="header-rule" />
-          <span className="tour-subbrand">Virtual museum</span>
+          <span className="tour-subbrand">
+            {room ? room.title : "Virtual museum"}
+          </span>
           <span className="tour-header-location">
-            South Africa <i>/</i> After 1994
+            {room ? (
+              <>
+                Exhibition room <i>/</i> {num(roomNumber)}
+              </>
+            ) : (
+              <>
+                South Africa <i>/</i> After 1994
+              </>
+            )}
           </span>
           <nav aria-label="Museum controls">
-            <button onClick={() => open("map")} className="nav-map">
-              <Glyph kind="map" /> Floor plan
+            <button onClick={() => show("map")} className="nav-map">
+              <Glyph kind={room ? "grid" : "map"} />
+              {room ? "Room contents" : "Floor plan"}
             </button>
-            <button onClick={() => open("guide")} aria-label="Visitor controls">
+            <button onClick={() => show("guide")} aria-label="Visitor controls">
               <Glyph kind="help" />
             </button>
-            {canFull && (
+            {walk.canFull && (
               <button
                 className="tour-fullscreen"
-                onClick={fullscreen}
-                aria-label={full ? "Exit full screen" : "Enter full screen"}
+                onClick={walk.fullscreen}
+                aria-label={
+                  walk.full ? "Exit full screen" : "Enter full screen"
+                }
               >
                 <Glyph kind="expand" />
               </button>
@@ -487,54 +256,79 @@ export function VirtualTour({
           </nav>
         </header>
         <h1 className="tour-sr">
-          Blood &amp; Betrayal. A photographic walk through South Africa after
-          1994.
+          {room
+            ? room.title + " exhibition room"
+            : "Blood & Betrayal. A photographic walk through South Africa after 1994."}
         </h1>
         <section
-          ref={stage}
-          className="tour-stage"
+          className={"tour-stage" + (room ? " topic-room-stage" : "")}
+          ref={walk.stage}
           role="region"
-          aria-label="Museum floor"
+          aria-label={room ? room.title + " exhibition room" : "Museum floor"}
           tabIndex={0}
           data-mode={mode}
           data-stop={activeId}
-          onPointerDown={pointerDown}
-          onPointerMove={pointerMove}
-          onPointerUp={pointerEnd}
-          onPointerCancel={() => (touch.current = null)}
+          data-station={room ? activeId : undefined}
+          onPointerDown={walk.pointerDown}
+          onPointerMove={walk.pointerMove}
+          onPointerUp={walk.pointerEnd}
+          onPointerCancel={walk.cancelPointer}
           onPointerLeave={(e) => {
-            if (e.pointerType === "mouse") touch.current = null;
+            if (e.pointerType === "mouse") walk.cancelPointer();
           }}
         >
-          <TourViewpoint
-            id={activeId}
-            index={Math.max(0, stop - 1)}
-            works={works}
-            interactive={mode !== "walk"}
-            inspect={open}
+          {room ? (
+            <RoomViewpoint
+              room={room}
+              station={station}
+              inspect={inspect}
+              select={select}
+              interactive={mode !== "walk"}
+            />
+          ) : (
+            <TourViewpoint
+              id={activeId}
+              index={index}
+              works={works}
+              interactive={mode !== "walk"}
+              inspect={select}
+            />
+          )}
+          <div
+            className={"tour-world" + (room ? " topic-room-world" : "")}
+            ref={walk.world}
+            aria-hidden="true"
           />
-          <div className="tour-world" ref={world} aria-hidden="true" />
-          <div className="floor-label">
-            <b /> {stop ? "Exhibition floor" : "Entrance hall"}
+          <div className={"floor-label" + (room ? " room-hud" : "")}>
+            <b />
+            {room ? room.subtitle : stop ? "Exhibition floor" : "Entrance hall"}
           </div>
           <button
-            className="photo-pin live-pin"
-            ref={marker}
+            className={
+              "photo-pin live-pin" + (room ? " room-pin" : " hall-portal")
+            }
+            ref={walk.marker}
             data-visible="true"
-            aria-label={"Inspect " + active.title + " photograph"}
+            aria-label={room ? "Read " + active.title : actionLabel}
             onClick={inspect}
           >
-            <span className="pin-disc">+</span>
-            <span className="pin-hint">Inspect {active.title}</span>
+            <span className="pin-disc">{room ? "+" : "↗"}</span>
+            <span className="pin-hint">
+              {room ? active.title : "Enter " + active.title}
+            </span>
           </button>
-          {!walked && (
-            <div className="initial-orientation">
+          {!walk.walked && (
+            <div className="initial-orientation room-instruction">
               <span className="direction-line" />
               <span className="desktop-hint">
-                Scroll to walk <i>·</i> Drag to look
+                {room
+                  ? "Walk to a work · Click to read"
+                  : "Scroll to walk · Select a picture to enter"}
               </span>
               <span className="phone-hint">
-                Swipe up to walk <i>·</i> Drag to look
+                {room
+                  ? "Swipe to walk · Tap a work to read"
+                  : "Swipe to walk · Tap a picture to enter"}
               </span>
             </div>
           )}
@@ -542,65 +336,87 @@ export function VirtualTour({
         <footer className="tour-transport">
           <div className="tour-position" aria-live="polite" aria-atomic="true">
             <span className="tour-label">
-              {stop
-                ? "Exhibit " + num(stop) + " / " + num(works.length)
-                : "Ground floor"}
+              {room
+                ? stop
+                  ? station!.kind + " · " + num(stop) + " / " + num(total)
+                  : "Room " + num(roomNumber) + " · " + total + " works"
+                : stop
+                  ? "Gallery " + num(stop) + " / " + num(total)
+                  : "Ground floor"}
             </span>
-            <strong>{stop ? active.title : "Entrance hall"}</strong>
+            <strong>{title}</strong>
           </div>
-          <nav className="tour-track" aria-label="Exhibit positions">
-            {[null, ...works].map((w, i) => (
+          <nav
+            className="tour-track"
+            aria-label={room ? "Works in this room" : "Exhibit positions"}
+          >
+            {[null, ...stations].map((w, i) => (
               <button
-                key={w?.id || "entrance"}
-                title={w?.title || "Entrance hall"}
+                key={w?.id || "start"}
+                title={w?.title || "Entrance"}
                 data-stop={w?.id || "entrance"}
                 data-current={i === stop}
                 aria-current={i === stop ? "location" : undefined}
-                aria-label={"Walk to " + (w?.title || "the entrance")}
-                onClick={() => go(i)}
+                aria-label={
+                  "Walk to " +
+                  (w?.title || (room ? "the room entrance" : "the entrance"))
+                }
+                onClick={() => walk.go(i)}
               >
                 <i />
               </button>
             ))}
           </nav>
-          {stop > 0 && (
+          {(stop > 0 || room) && (
             <button
               className="dock-inspect"
-              aria-label="Inspect print"
+              aria-label={actionLabel}
               onClick={inspect}
             >
-              <Glyph kind="inspect" />
-              <span>Inspect print</span>
+              <Glyph kind={room ? "inspect" : "right"} />
+              <span>{room ? "Read wall label" : "Enter room"}</span>
             </button>
           )}
           <div className="travel-controls">
             <button
               className="tour-back"
-              onClick={() => go(Math.round(lens.current.to) - 1)}
               disabled={!stop}
-              aria-label="Walk back"
+              aria-label={room ? "Previous work" : "Walk back"}
+              onClick={walk.back}
             >
               <Glyph kind="left" />
             </button>
             <button
               className="tour-forward"
               aria-label={
-                stop === works.length ? "Return to entrance" : "Walk forward"
+                stop === total
+                  ? room
+                    ? "Return to room entrance"
+                    : "Return to entrance"
+                  : room
+                    ? "Next work"
+                    : "Walk forward"
               }
-              onClick={stop === works.length ? () => go(0) : forward}
+              onClick={stop === total ? () => walk.go(0) : walk.forward}
             >
-              <span>{stop === works.length ? "Entrance" : "Walk forward"}</span>
+              <span>
+                {stop === total
+                  ? "Entrance"
+                  : room
+                    ? "Next work"
+                    : "Walk forward"}
+              </span>
               <Glyph kind="right" />
             </button>
           </div>
         </footer>
       </div>
       <dialog
+        ref={modal}
         className={
           "tour-dialog " +
           (typeof panel === "number" ? "tour-reader" : "tour-directory")
         }
-        ref={modal}
         onCancel={(e) => {
           e.preventDefault();
           close();
@@ -609,68 +425,97 @@ export function VirtualTour({
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
-        aria-labelledby="tour-dialog-title"
+        aria-labelledby={room ? "room-panel-title" : "hall-panel-title"}
       >
         {panel !== null && (
           <div className="tour-panel">
             <header>
               <span className="tour-label">
                 {typeof panel === "number"
-                  ? "Photograph label"
-                  : panel === "map"
-                    ? "Museum floor"
-                    : "Visitor guide"}
+                  ? "Wall label"
+                  : panel === "guide"
+                    ? "Visitor guide"
+                    : room
+                      ? "Room contents"
+                      : "Museum floor"}
               </span>
-              <button aria-label="Close and return to tour" onClick={close}>
+              <button
+                aria-label={
+                  typeof panel === "number" ? "Close wall label" : "Close panel"
+                }
+                onClick={close}
+              >
                 <Glyph kind="close" />
               </button>
             </header>
             <div className="tour-modal-body">
-              {typeof panel === "number" ? (
-                <TourReading
-                  work={works[panel]}
-                  sequence={panel + 1}
-                  total={works.length}
+              {typeof panel === "number" && room ? (
+                <RoomLabel
+                  room={room}
+                  station={room.stations[panel]}
                   inbox={inbox}
                 />
               ) : panel === "map" ? (
                 <div className="directory-interior">
-                  <h2 id="tour-dialog-title">Floor plan</h2>
-                  <p>Select an exhibit to walk to its photograph.</p>
-                  <div className="floor-diagram" aria-hidden="true">
-                    <div className="diagram-aisle">
-                      <span className="diagram-door" />
+                  <h2 id={room ? "room-panel-title" : "hall-panel-title"}>
+                    {room ? "Room contents" : "Floor plan"}
+                  </h2>
+                  <p>
+                    {room
+                      ? room.subtitle
+                      : "Choose a photograph to walk to its room entrance."}
+                  </p>
+                  {!room && (
+                    <div className="floor-diagram" aria-hidden="true">
+                      <div className="diagram-aisle">
+                        <span className="diagram-door" />
+                      </div>
+                      {works.map((w, i) => (
+                        <span
+                          key={w.id}
+                          className={
+                            "diagram-work " + (i % 2 === 0 ? "near" : "far")
+                          }
+                          data-current={stop === i + 1}
+                          style={{
+                            left: 12 + i * (80 / (works.length - 1)) + "%",
+                          }}
+                        >
+                          {num(i + 1)}
+                        </span>
+                      ))}
+                      {!stop && <span className="diagram-start">◆</span>}
                     </div>
-                    {works.map((w, i) => (
-                      <span
-                        key={w.id}
-                        className={
-                          "diagram-work " + (i % 2 === 0 ? "near" : "far")
-                        }
-                        data-current={stop === i + 1}
-                        style={{
-                          left:
-                            12 + i * (80 / Math.max(1, works.length - 1)) + "%",
-                        }}
-                      >
-                        {num(i + 1)}
-                      </span>
-                    ))}
-                    {stop === 0 && <span className="diagram-start">◆</span>}
-                  </div>
-                  <ol className="tour-plan-list">
-                    {[null, ...works].map((w, i) => (
+                  )}
+                  <ol
+                    className={
+                      "tour-plan-list" + (room ? " room-contents-list" : "")
+                    }
+                  >
+                    {[null, ...stations].map((w, i) => (
                       <li key={i}>
                         <button
+                          data-station-link={
+                            room ? w?.id || "overview" : undefined
+                          }
                           aria-current={i === stop ? "location" : undefined}
                           onClick={() => {
                             close();
-                            go(i, true);
+                            walk.go(i, true);
                           }}
                         >
-                          <span>{num(i)}</span>
-                          <strong>{w?.title || "Entrance hall"}</strong>
-                          <small>{w?.year || "Start"}</small>
+                          {room && w && "image" in w && w.image ? (
+                            <img src={w.image} alt="" loading="lazy" />
+                          ) : (
+                            <span>{num(i)}</span>
+                          )}
+                          <strong>
+                            {w?.title ||
+                              (room ? "Room entrance" : "Entrance hall")}
+                          </strong>
+                          <small>
+                            {w && "year" in w ? w.year : w ? num(i) : "Start"}
+                          </small>
                           <Glyph kind="right" size={15} />
                         </button>
                       </li>
@@ -679,11 +524,13 @@ export function VirtualTour({
                 </div>
               ) : (
                 <div className="directory-interior">
-                  <h2 id="tour-dialog-title">Walking the floor</h2>
+                  <h2 id={room ? "room-panel-title" : "hall-panel-title"}>
+                    Walking the {room ? "room" : "floor"}
+                  </h2>
                   <p>
-                    The photographs are on open display. Select a print to read
-                    who is pictured, what happened, and what the public record
-                    establishes.
+                    {room
+                      ? "Move between the photographs and texts. Select a work to read its story, then close the label to resume from the same spot."
+                      : "Select any photograph in the main hall to walk into the exhibition devoted to it."}
                   </p>
                   <dl className="tour-controls-list">
                     <div>
@@ -693,23 +540,20 @@ export function VirtualTour({
                     <div>
                       <dt>Look around</dt>
                       <dd>
-                        Drag across the floor or use the left and right arrow
-                        keys. A and D move sideways.
+                        Drag across the floor or use the left and right arrows.
+                        A and D move sideways.
                       </dd>
                     </div>
                     <div>
-                      <dt>Inspect</dt>
+                      <dt>Find a work</dt>
                       <dd>
-                        Click a photograph or its + marker. Press Escape to
-                        return.
+                        Press M for{" "}
+                        {room ? "the room contents" : "the floor plan"}. Escape
+                        closes a label or takes you out of the room.
                       </dd>
-                    </div>
-                    <div>
-                      <dt>Jump to an exhibit</dt>
-                      <dd>Open the floor plan or press M.</dd>
                     </div>
                   </dl>
-                  <button className="tour-motion-control" onClick={motion}>
+                  <button className="tour-motion-control" onClick={walk.motion}>
                     {mode === "still"
                       ? "Use moving walkthrough"
                       : "Use still viewpoints"}
@@ -718,80 +562,12 @@ export function VirtualTour({
               )}
             </div>
             <button className="tour-return" onClick={close}>
-              <Glyph kind="left" /> Return to the floor
+              <Glyph kind="left" />
+              {room ? "Return to the room" : "Return to the floor"}
             </button>
           </div>
         )}
       </dialog>
-      <noscript>
-        <style>
-          {
-            ".virtual-tour,.tour-dialog{display:none!important}html,body{overflow:auto!important}"
-          }
-        </style>
-        <section className="tour-without-js">
-          <h1>Blood &amp; Betrayal</h1>
-          <p>
-            South Africa after 1994. Walk through the photographs in order.
-            Select a title to read the account.
-          </p>
-          {works.map((w, i) => (
-            <article key={w.id} id={w.id}>
-              <figure>
-                {w.image && <img src={w.image} alt={w.caption} />}
-                <figcaption>
-                  {w.caption} · {w.credit} · {w.license}
-                </figcaption>
-              </figure>
-              <details>
-                <summary>
-                  {num(i + 1)}　{w.title}
-                </summary>
-                {w.paragraphs.map((p, j) => (
-                  <p key={j}>{p}</p>
-                ))}
-                {w.relatedPrint && (
-                  <figure>
-                    <img
-                      loading="lazy"
-                      src={w.relatedPrint.image}
-                      alt={w.relatedPrint.caption}
-                    />
-                    <figcaption>
-                      {w.relatedPrint.caption} · {w.relatedPrint.credit} ·{" "}
-                      {w.relatedPrint.license}
-                    </figcaption>
-                  </figure>
-                )}
-                {w.comparison && (
-                  <aside>
-                    <h3>{w.comparison.title}</h3>
-                    <figure>
-                      <img
-                        src={w.comparison.image}
-                        alt={w.comparison.caption}
-                        loading="lazy"
-                      />
-                      <figcaption>
-                        {w.comparison.caption} · {w.comparison.credit}
-                      </figcaption>
-                    </figure>
-                    <p>{w.comparison.text}</p>
-                  </aside>
-                )}
-                <h3>Sources</h3>
-                <ol>
-                  {w.sources.map((s, j) => (
-                    <li key={j}>
-                      {s.title} · {s.url}
-                    </li>
-                  ))}
-                </ol>
-              </details>
-            </article>
-          ))}
-        </section>
-      </noscript>
     </>
   );
 }

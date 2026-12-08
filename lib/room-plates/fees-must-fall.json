@@ -1,0 +1,50 @@
+[
+  {
+    "id": "fees-burgers-park",
+    "title": "Meeting at Burgers Park",
+    "image": "/rooms/fees-must-fall/burgers-park.jpg",
+    "caption": "People gather in Burgers Park in Pretoria at about ten in the morning before marching to the Union Buildings.",
+    "credit": "Juliette Garms / GroundUp",
+    "license": "CC BY-ND 3.0",
+    "photoSource": "https://groundup.org.za/media/features/unionbuildings/unionbuildings_0025.html",
+    "terms": "https://creativecommons.org/licenses/by-nd/3.0/",
+    "date": "23 October 2015",
+    "body": "Juliette Garms followed this march from the park to the Union Buildings. People came to Pretoria to demand lower university fees. They waited outside while President Jacob Zuma met student leaders and university representatives. His announcement later that day froze fee increases for 2016. A year later Benjamin Phehla was serving on his faculty’s student council in Soshanguve and students were still campaigning for free higher education.",
+    "sources": [
+      { "title": "GroundUp · Juliette Garms’s photographic timeline of the Pretoria march", "url": "https://groundup.org.za/media/features/unionbuildings/unionbuildings_0025.html" },
+      { "title": "GroundUp · Reporting on the 2015 fee announcement", "url": "https://groundup.org.za/article/zuma-agrees-no-fee-increase-police-and-students-clash-pretoria-and-cape-town_3432/" },
+      { "title": "Mail & Guardian · Benjamin Phehla’s student council role at TUT, 21 October 2016", "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/" }
+    ]
+  },
+  {
+    "id": "fees-uct-security",
+    "title": "Security on the UCT campus",
+    "image": "/rooms/fees-must-fall/uct-security.jpg",
+    "caption": "Private security guards at the University of Cape Town during a #FeesMustFall gathering.",
+    "credit": "Ashraf Hendricks / GroundUp",
+    "license": "CC BY-ND 4.0",
+    "photoSource": "https://groundup.org.za/imagegallery/photo/169/",
+    "terms": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "date": "4 October 2016",
+    "body": "As students and workers gathered outside the Bremner Building, private guards watched the entrances. Student leader Athabile Nonxuba addressed a crowd of at least a hundred and asked them to continue the shutdown. Elsewhere on the same campus, students at the medical school said they would end their occupation of the dean’s office after securing an agreement on their demands, including the removal of private security there.",
+    "sources": [
+      { "title": "GroundUp Images · Private security at the UCT protest", "url": "https://groundup.org.za/imagegallery/photo/169/" },
+      { "title": "GroundUp · Reporting from UCT and other campuses, 4 October 2016", "url": "https://groundup.org.za/article/no-lectures-cput-slow-return-class-uwc-and-uct/" }
+    ]
+  },
+  {
+    "id": "fees-sharon-mkhwanazi",
+    "title": "Sharon Mkhwanazi at the Great Hall",
+    "image": "/rooms/fees-must-fall/sharon-mkhwanazi.jpg",
+    "caption": "Sharon Mkhwanazi speaks outside the Great Hall at the University of the Witwatersrand in Johannesburg during a protest by students with disabilities.",
+    "credit": "Ihsaan Haffejee / GroundUp",
+    "license": "CC BY-ND 4.0",
+    "photoSource": "https://groundup.org.za/article/disabled-students-protest-against-police-wits/",
+    "terms": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "date": "24 October 2016",
+    "body": "Mkhwanazi, a third-year student studying social work, made her way between two police vehicles in her wheelchair to reach the hall. She told GroundUp that she could not quickly escape if police fired rubber bullets or tear gas. Students marched from their residence, joined workers outside the hall and handed university management a memorandum. They called for better access and facilities as well as changes to policing on campus.",
+    "sources": [
+      { "title": "GroundUp · Sharon Mkhwanazi and the protest by students with disabilities, 24 October 2016", "url": "https://groundup.org.za/article/disabled-students-protest-against-police-wits/" }
+    ]
+  }
+]

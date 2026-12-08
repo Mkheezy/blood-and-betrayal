@@ -1,0 +1,84 @@
+[
+  {
+    "id": "usindiso-albert-street",
+    "title": "Outside 80 Albert Street",
+    "image": "/rooms/usindiso/albert-street.jpg",
+    "caption": "Emergency coverings lie over victims of the Usindiso building fire on the street in Marshalltown.",
+    "credit": "Ihsaan Haffejee / GroundUp, © 2023 GroundUp",
+    "license": "CC BY-ND 4.0",
+    "photoSource": "https://groundup.org.za/article/in-photos-johannesburg-fire/",
+    "terms": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "date": "31 August 2023",
+    "body": "From above the street, Ihsaan Haffejee photographed the covered bodies beside the emergency vehicles. His report appeared while recovery work was still under way. GroundUp reported 73 deaths that day. Later reporting put the number at 76. On that first morning, families were still trying to learn who had made it out of the building.",
+    "sources": [
+      {
+        "title": "Ihsaan Haffejee, GroundUp · Johannesburg fire · Photographs and eyewitness reporting",
+        "url": "https://groundup.org.za/article/in-photos-johannesburg-fire/"
+      },
+      {
+        "title": "GroundUp · Families’ searches after the fire",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/"
+      },
+      {
+        "title": "Associated Press · Survivors describe the fire",
+        "url": "https://apnews.com/article/fire-johannesburg-south-africa-dead-a365fc66541584e61ec5cd3e7b375e67"
+      },
+      {
+        "title": "GroundUp · Photograph and republication terms",
+        "url": "https://groundup.org.za/copy_article/in-photos-johannesburg-fire/"
+      }
+    ]
+  },
+  {
+    "id": "usindiso-firefighters",
+    "title": "The ladder at Usindiso",
+    "image": "/rooms/usindiso/firefighters.jpg",
+    "caption": "Firefighters on an extended ladder at the brick exterior of the Usindiso building.",
+    "credit": "Ihsaan Haffejee / GroundUp, © 2023 GroundUp",
+    "license": "CC BY-ND 4.0",
+    "photoSource": "https://groundup.org.za/article/in-photos-johannesburg-fire/",
+    "terms": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "date": "31 August 2023",
+    "body": "The ladder reaches an upper floor of a building owned by the City of Johannesburg. Nine years earlier, the same address had housed people made homeless elsewhere in the city. The Socio-Economic Rights Institute recalled on the day of the fire that the City had placed two of its clients here after another fire displaced them in 2014. The building had also served as a shelter for women and children escaping abuse.",
+    "sources": [
+      {
+        "title": "Ihsaan Haffejee, GroundUp · Johannesburg fire · Photographs and eyewitness reporting",
+        "url": "https://groundup.org.za/article/in-photos-johannesburg-fire/"
+      },
+      {
+        "title": "Socio-Economic Rights Institute · The history of the Usindiso shelter",
+        "url": "https://www.seri-sa.org/index.php/latest-news/1315-press-statement-city-of-johannesburgs-wake-up-call-fire-at-usindiso-shelter-for-women-and-children-31-august-2023"
+      },
+      {
+        "title": "GroundUp · Photograph and republication terms",
+        "url": "https://groundup.org.za/copy_article/in-photos-johannesburg-fire/"
+      }
+    ]
+  },
+  {
+    "id": "usindiso-candle",
+    "title": "Mike Ngulube lights a candle",
+    "image": "/rooms/usindiso/candle.jpg",
+    "caption": "Mike Ngulube lights a candle outside the Usindiso building on the first anniversary of the fire.",
+    "credit": "Ihsaan Haffejee / GroundUp, © 2024 GroundUp",
+    "license": "CC BY-ND 4.0",
+    "photoSource": "https://groundup.org.za/article/survivors-mark-anniversary-of-tragic-marshalltown-fire/",
+    "terms": "https://creativecommons.org/licenses/by-nd/4.0/",
+    "date": "31 August 2024",
+    "body": "About a hundred people returned to the building a year later. They prayed, sang hymns and lit candles. Mike Ngulube had lost his wife, Joyce Banda, and their daughter, Memory. He had taken Joyce home to Malawi for burial. When he stood here on the anniversary, he was still trying to establish where his daughter had been buried after the mortuary released her body to another family.",
+    "sources": [
+      {
+        "title": "Ihsaan Haffejee, GroundUp · Survivors mark anniversary of tragic Marshalltown fire",
+        "url": "https://groundup.org.za/article/survivors-mark-anniversary-of-tragic-marshalltown-fire/"
+      },
+      {
+        "title": "GroundUp · Mike Ngulube’s search for Memory",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/"
+      },
+      {
+        "title": "GroundUp · Photograph and republication terms",
+        "url": "https://groundup.org.za/copy_article/survivors-mark-anniversary-of-tragic-marshalltown-fire/"
+      }
+    ]
+  }
+]

@@ -1,4 +1,6 @@
 import { tourWorks } from "../lib/tour";
+import { topicRooms } from "../lib/topic-rooms";
+import roomViewpoints from "../lib/room-viewpoints.json";
 import viewpoints from "../lib/tour-viewpoints.json";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -47,6 +49,75 @@ describe("edition integrity", () => {
     }
     expect(tourWorks[0].image).toBe("/tour/marikana.png");
     expect(tourWorks[0].comparison?.title).toContain("Sharpeville");
+  });
+  it("gives every room distinct photographic works and an individually sourced story for each station", () => {
+    expect(topicRooms.map((room) => room.id)).toEqual(
+      tourWorks.map((work) => work.id),
+    );
+    const stories = new Set<string>();
+    for (const room of topicRooms) {
+      const ids = room.stations.map((station) => station.id);
+      expect(new Set(ids).size, room.id).toBe(ids.length);
+      expect(ids).not.toContain("overview");
+      const photos = new Set<string>();
+      for (const station of room.stations) {
+        expect(station.title.trim()).toBeTruthy();
+        const body = station.body.trim();
+        expect(body, station.id).toMatch(/\S/);
+        expect(stories.has(body), room.id + "/" + station.id).toBe(false);
+        stories.add(body);
+        expect(station.sources.length, station.id).toBeGreaterThan(0);
+        for (const source of station.sources) {
+          expect(source.title.trim()).toBeTruthy();
+          expect(source.url).toMatch(/^https:\/\//);
+        }
+        if (!station.image) continue;
+        expect(station.caption?.trim()).toBeTruthy();
+        expect(station.credit?.trim()).toBeTruthy();
+        expect(station.license?.trim()).toBeTruthy();
+        expect(station.photoSource).toMatch(/^https:\/\//);
+        const file = readFileSync("public" + station.image);
+        expect(file.byteLength).toBeGreaterThan(1000);
+        photos.add(createHash("sha256").update(file).digest("hex"));
+      }
+      expect(photos.size, room.id).toBeGreaterThanOrEqual(3);
+    }
+  });
+  it("ships separate desktop and phone overview cameras for every room", () => {
+    const images = new Set<string>();
+    for (const room of topicRooms) {
+      for (const suffix of ["", "-small"]) {
+        const view = (
+          roomViewpoints as Record<
+            string,
+            {
+              size: number[];
+              hotspots: { index: number; polygon: number[][] }[];
+            }
+          >
+        )[room.id + suffix];
+        expect(view?.size.length).toBe(2);
+        expect(view.hotspots.some((spot) => spot.index === 0)).toBe(true);
+        for (const spot of view.hotspots) {
+          expect(room.stations[spot.index]).toBeDefined();
+          expect(spot.polygon.length).toBeGreaterThanOrEqual(3);
+          for (const [x, y] of spot.polygon) {
+            expect(x).toBeGreaterThanOrEqual(0);
+            expect(x).toBeLessThanOrEqual(1);
+            expect(y).toBeGreaterThanOrEqual(0);
+            expect(y).toBeLessThanOrEqual(1);
+          }
+        }
+        const file = readFileSync(
+          "public/rooms/views/" + room.id + suffix + ".webp",
+        );
+        expect(file.toString("ascii", 0, 4)).toBe("RIFF");
+        expect(file.toString("ascii", 8, 12)).toBe("WEBP");
+        expect(file.byteLength).toBeGreaterThan(1000);
+        images.add(createHash("sha256").update(file).digest("hex"));
+      }
+    }
+    expect(images.size).toBe(topicRooms.length * 2);
   });
   it("links every person and attributed case claim", () => {
     for (const p of people) expect(caseById(p.caseId)).toBeDefined();

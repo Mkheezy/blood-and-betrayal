@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
+import { records } from "../lib/catalog.js";
+import { galleryClaims } from "./exhibition-records.mjs";
 
 const lib = new URL("../lib/", import.meta.url);
 const assets = new URL("../public/", import.meta.url);
@@ -162,10 +164,13 @@ function cite({ title, url, publicationDate }) {
         : publicationDate;
     tourSources.set(url, { id, url, title, tier, publication_date });
   }
-  return tourSources.get(url);
+  const registered = tourSources.get(url);
+  if (publicationDate && !registered.publication_date)
+    registered.publication_date = publicationDate;
+  return registered;
 }
 
-async function addPhoto(work, photoId, photo) {
+async function addPhoto(work, photoId, photo, registerSource = cite) {
   const terms = photo.terms || work.terms || work.photoSource;
   const bytes = await readFile(new URL(work.image.slice(1), assets));
   tourPhotos.push({
@@ -188,7 +193,7 @@ async function addPhoto(work, photoId, photo) {
     humanEditorialApproval: "Pending production review",
     ...photo,
   });
-  cite({ title: work.license, url: terms });
+  registerSource({ title: work.license, url: terms });
 }
 
 for (const work of tourReadings) {
@@ -278,4 +283,137 @@ if (plate) {
     citations: [film, citations[0]],
     citationScope: "Exhibit I4, 00:18.240",
   });
+}
+
+const archiveSources = new Map(
+  records.map((record) => [
+    record.url,
+    { id: "source-" + record.id, title: record.source, url: record.url },
+  ]),
+);
+for (const claim of galleryClaims) {
+  for (const source of claim.citations) {
+    if (!archiveSources.has(source.url)) archiveSources.set(source.url, source);
+  }
+}
+
+function roomSource(source) {
+  const publicationDate =
+    source.publicationDate ?? knownPublicationDates.get(source.url) ?? null;
+  const reference = { ...source, publicationDate };
+  const registered = tourSources.has(source.url)
+    ? cite(reference)
+    : (archiveSources.get(source.url) ?? cite(reference));
+  return { ...registered, title: source.title };
+}
+
+const roomDirectory = new URL("room-plates/", lib);
+const roomFiles = (await readdir(roomDirectory))
+  .filter((name) => name.endsWith(".json"))
+  .sort();
+const roomEditions = await Promise.all(
+  roomFiles.map(async (filename) => ({
+    caseId: filename.slice(0, -5),
+    plates: JSON.parse(
+      await readFile(new URL(filename, roomDirectory), "utf8"),
+    ),
+  })),
+);
+for (const { plates } of roomEditions) {
+  for (const plate of plates) {
+    const published = /^Published (.+)$/i.exec(plate.date)?.[1];
+    if (published) {
+      knownPublicationDates.set(
+        plate.photoSource,
+        new Date(published + " 00:00:00 GMT").toISOString().slice(0, 10),
+      );
+    }
+  }
+}
+const caseIds = new Set([...records, ...tourCases].map((record) => record.id));
+const usedIds = new Set();
+const requiredPlateText = [
+  "id",
+  "title",
+  "image",
+  "caption",
+  "credit",
+  "license",
+  "photoSource",
+  "terms",
+  "date",
+  "body",
+];
+for (const { caseId, plates } of roomEditions) {
+  if (!caseIds.has(caseId))
+    throw Error("Unknown case for room plates: " + caseId);
+  for (const plate of plates) {
+    const mediaId = "room:" + caseId + ":" + plate.id;
+    if (usedIds.has(mediaId)) throw Error("Duplicate room plate: " + mediaId);
+    usedIds.add(mediaId);
+    if (
+      requiredPlateText.some(
+        (key) => typeof plate[key] !== "string" || !plate[key].trim(),
+      ) ||
+      !plate.sources?.length
+    ) {
+      throw Error("Incomplete room reading or rights: " + mediaId);
+    }
+
+    const publishedDate = /^Published (.+)$/i.exec(plate.date)?.[1];
+    const captureDate =
+      publishedDate || /unknown|uncertain|undated/i.test(plate.date)
+        ? null
+        : plate.date;
+    const publicationDate =
+      knownPublicationDates.get(plate.photoSource) ?? null;
+    const photoReference = plate.sources.find(
+      (source) => source.url === plate.photoSource,
+    );
+    const source = roomSource({
+      title: photoReference?.title || plate.credit + " · " + plate.title,
+      url: plate.photoSource,
+      publicationDate,
+    });
+    const citations = new Map();
+    for (const reference of plate.sources) {
+      const item = roomSource(reference);
+      citations.set(item.id, item);
+    }
+    await addPhoto(
+      { ...plate, id: caseId },
+      mediaId,
+      {
+        plateId: plate.id,
+        sourceId: source.id,
+        date: captureDate,
+        dateLabel: plate.date,
+        publicationDate,
+        ...(plate.id === "usindiso-albert-street"
+          ? { warning: plate.caption }
+          : {}),
+      },
+      roomSource,
+    );
+    tourClaims.push(
+      {
+        id: mediaId + ":caption",
+        case_id: caseId,
+        media_id: mediaId,
+        text: plate.caption,
+        event_date: captureDate,
+        citations: [source],
+        citationScope: "Photograph and caption",
+      },
+      {
+        id: mediaId + ":reading",
+        case_id: caseId,
+        media_id: mediaId,
+        text: plate.body,
+        event_date: plate.passageDate ?? null,
+        citations: [...citations.values()],
+        citationScope: "Room label",
+      },
+    );
+  }
 }

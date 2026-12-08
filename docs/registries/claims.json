@@ -1854,5 +1854,955 @@
       }
     ],
     "citationScope": "Exhibit I4, 00:18.240"
+  },
+  {
+    "id": "room:andries-tatane:tatane-ficksburg:caption",
+    "case_id": "andries-tatane",
+    "media_id": "room:andries-tatane:tatane-ficksburg",
+    "text": "F. Fouché’s view of Ficksburg from Imperani, with the Caledon River and Lesotho beyond. The catalogue gives 30 April 2011. The camera file gives 14 May 2004.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-d9fd171fa67d5556",
+        "url": "https://commons.wikimedia.org/wiki/File:Ficksburg_vanaf_Imperani.jpg",
+        "title": "Wikimedia Commons · Catalogue description and camera metadata",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:andries-tatane:tatane-ficksburg:reading",
+    "case_id": "andries-tatane",
+    "media_id": "room:andries-tatane:tatane-ficksburg",
+    "text": "When a Mail & Guardian reporter visited the Tatane family in Meqheleng as they prepared for the funeral, he described Imperani rising above the gathering. Fouché took this photograph looking down from that mountain. In the town below, Tatane taught maths and science in the local library and published Your Voice, a newspaper that covered subjects from street fashion to municipal services.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-0ebeaf089a3b433e",
+        "url": "https://mg.co.za/news/south-africa/2011-04-21-who-was-andries-tatane/",
+        "title": "Mail & Guardian · Who was Andries Tatane?, 21 April 2011",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-d9fd171fa67d5556",
+        "url": "https://commons.wikimedia.org/wiki/File:Ficksburg_vanaf_Imperani.jpg",
+        "title": "Wikimedia Commons · Catalogue description and camera metadata",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:andries-tatane:tatane-majokweni:caption",
+    "case_id": "andries-tatane",
+    "media_id": "room:andries-tatane:tatane-majokweni",
+    "text": "Thoko Majokweni addresses journalists at the National Prosecuting Authority’s briefing on the Andries Tatane case in Pretoria.",
+    "event_date": "3 April 2013",
+    "citations": [
+      {
+        "id": "tour-source-c76e77978ca15746",
+        "url": "https://www.flickr.com/photos/governmentza/8618849692/",
+        "title": "GovernmentZA · Official photograph of Thoko Majokweni",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:andries-tatane:tatane-majokweni:reading",
+    "case_id": "andries-tatane",
+    "media_id": "room:andries-tatane:tatane-majokweni",
+    "text": "At this briefing the National Prosecuting Authority explained why it had accepted the acquittals. The court had seen video footage of the encounter. Some officers’ helmets obscured their faces, and witnesses gave conflicting accounts of who had done what. The authority said the evidence presented at trial had failed to establish the identities of the accused beyond a reasonable doubt.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-491c64b44112b65a",
+        "url": "https://www.gov.za/news/media-statements/briefing-outcome-ficksburg-case-number-sh-162011-andries-tatane-case-03-apr",
+        "title": "National Prosecuting Authority · Briefing on the outcome of the Andries Tatane case, 3 April 2013",
+        "tier": 1,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-c76e77978ca15746",
+        "url": "https://www.flickr.com/photos/governmentza/8618849692/",
+        "title": "GovernmentZA · Official photograph of Thoko Majokweni",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:deokaran:deokaran-ngoye:caption",
+    "case_id": "deokaran",
+    "media_id": "room:deokaran:deokaran-ngoye",
+    "text": "Martha Ngoye, wearing orange, attends the memorial service for Babita Deokaran at Mondeor Baptist Church in Johannesburg.",
+    "event_date": "23 August 2022",
+    "citations": [
+      {
+        "id": "tour-source-5ea505f54b106b0d",
+        "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/",
+        "title": "GroundUp · Babita Deokaran’s family demands justice for slain public servant",
+        "tier": 2,
+        "publication_date": "2022-08-24"
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:deokaran:deokaran-ngoye:reading",
+    "case_id": "deokaran",
+    "media_id": "room:deokaran:deokaran-ngoye",
+    "text": "Martha Ngoye had spoken publicly about corruption at the Passenger Rail Agency of South Africa. At the service marking a year since Deokaran’s killing, she spoke about her own experience as a whistleblower and as the mother of a teenage daughter. Deokaran’s sister Shaleen Ramgulam also addressed the congregation. She remembered her sister’s quiet voice, sense of humour and devotion to her only child.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-5ea505f54b106b0d",
+        "url": "https://groundup.org.za/article/babita-deokarans-family-demands-justice-for-slain-public-servant/",
+        "title": "GroundUp · Babita Deokaran’s family demands justice for slain public servant",
+        "tier": 2,
+        "publication_date": "2022-08-24"
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:deokaran:deokaran-pretoria-march:caption",
+    "case_id": "deokaran",
+    "media_id": "room:deokaran:deokaran-pretoria-march",
+    "text": "People march in Pretoria for the protection of activists and whistleblowers. A participant at the right wears a shirt bearing Babita Deokaran’s name and portrait.",
+    "event_date": "22 October 2024",
+    "citations": [
+      {
+        "id": "tour-source-5d40d50abc1b417f",
+        "url": "https://groundup.org.za/article/activists-gather-at-union-buildings-to-demand-end-to-killing-and-intimidation-of-whistleblowers-and-activists/",
+        "title": "GroundUp · Stop the killing and intimidation of whistleblowers, demand activists",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:deokaran:deokaran-pretoria-march:reading",
+    "case_id": "deokaran",
+    "media_id": "room:deokaran:deokaran-pretoria-march",
+    "text": "Three years after Deokaran was killed, her name travelled to the Union Buildings on a marcher’s shirt. Around eighty organisations joined the protest on the fourth anniversary of the murder of environmental activist Fikile Ntshangase. Participants raised both women’s cases. They asked the government to protect people who report wrongdoing and handed a memorandum to representatives of the Presidency.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-5d40d50abc1b417f",
+        "url": "https://groundup.org.za/article/activists-gather-at-union-buildings-to-demand-end-to-killing-and-intimidation-of-whistleblowers-and-activists/",
+        "title": "GroundUp · Stop the killing and intimidation of whistleblowers, demand activists",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:esidimeni:family-committee:caption",
+    "case_id": "esidimeni",
+    "media_id": "room:esidimeni:family-committee",
+    "text": "GroundUp identifies Andrew Pietersen, Lucas Mogwerani, Nomvula Nonjabe and Christine Nxumalo among those briefing the press at SECTION27’s offices in Braamfontein.",
+    "event_date": "6 June 2017",
+    "citations": [
+      {
+        "id": "tour-source-bfc7e7d09c8840e5",
+        "url": "https://groundup.org.za/article/life-esidimeni-families-concerned-about-progress-ombudsmans-recommendations/",
+        "title": "Ihsaan Haffejee, GroundUp · Family committee briefing and photograph",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:esidimeni:family-committee:reading",
+    "case_id": "esidimeni",
+    "media_id": "room:esidimeni:family-committee",
+    "text": "Christine Nxumalo explained why the families had formed a committee. She wanted relatives to have a say in where surviving patients would live and a way to check what happened to the Ombud’s recommendations. Nomvula Nonjabe raised a practical concern. Families who found that someone lacked adequate clothing needed to know which provider had agreed to supply it.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-bfc7e7d09c8840e5",
+        "url": "https://groundup.org.za/article/life-esidimeni-families-concerned-about-progress-ombudsmans-recommendations/",
+        "title": "Ihsaan Haffejee, GroundUp · Family committee briefing and photograph",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-7ee28dc2362cbf8a",
+        "url": "https://groundup.org.za/copy_article/life-esidimeni-families-concerned-about-progress-ombudsmans-recommendations/",
+        "title": "GroundUp · Republication record",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:esidimeni:protest-placard:caption",
+    "case_id": "esidimeni",
+    "media_id": "room:esidimeni:protest-placard",
+    "text": "A protester holds a placard outside the Gauteng Department of Health offices in Johannesburg. Ray Mwareya took this frame on the day relatives called for the health MEC’s resignation.",
+    "event_date": "27 October 2016",
+    "citations": [
+      {
+        "id": "tour-source-dda711323de5e7fe",
+        "url": "https://groundup.org.za/article/why-life-esidimeni-scandal-was-predictable/",
+        "title": "GroundUp · Publication of this frame",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:esidimeni:protest-placard:reading",
+    "case_id": "esidimeni",
+    "media_id": "room:esidimeni:protest-placard",
+    "text": "By the time relatives gathered here, 36 deaths had been reported. That was the figure families and journalists were working with in October 2016. A man holds his sign towards the camera while other people face the entrance behind him. The demand for the health MEC to resign was already public months before the Health Ombud released his findings.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "reader-grief",
+        "title": "Ray Mwareya and GroundUp staff · Report from the October demonstration",
+        "publisher": "Ray Mwareya / GroundUp",
+        "locator": "27 October 2016 · original collection caption",
+        "url": "https://groundup.org.za/article/grieving-relatives-dead-mental-health-patients-demand-mec-resign/"
+      },
+      {
+        "id": "tour-source-dda711323de5e7fe",
+        "url": "https://groundup.org.za/article/why-life-esidimeni-scandal-was-predictable/",
+        "title": "GroundUp · Publication of this frame",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-630a9b70fe2fe6ab",
+        "url": "https://groundup.org.za/copy_article/why-life-esidimeni-scandal-was-predictable/",
+        "title": "GroundUp · Republication record",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:esidimeni:moseneke:caption",
+    "case_id": "esidimeni",
+    "media_id": "room:esidimeni:moseneke",
+    "text": "Deputy Chief Justice Dikgang Moseneke with Chief Justice Mogoeng Mogoeng at the special session marking Moseneke’s retirement in May 2016.",
+    "event_date": "20 May 2016",
+    "citations": [
+      {
+        "id": "tour-source-ca8158695a3e15fe",
+        "url": "https://www.flickr.com/photos/governmentza/26855292200/",
+        "title": "GovernmentZA · Moseneke’s retirement session, original photograph",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:esidimeni:moseneke:reading",
+    "case_id": "esidimeni",
+    "media_id": "room:esidimeni:moseneke",
+    "text": "After retiring from the Constitutional Court, Dikgang Moseneke presided over the Life Esidimeni arbitration. Sixty witnesses testified. For 45 days the hearings were broadcast, giving a national audience a chance to hear what relatives had encountered as they tried to find their family members. The court photograph records his retirement, more than a year before the arbitration began in October 2017.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-ca8158695a3e15fe",
+        "url": "https://www.flickr.com/photos/governmentza/26855292200/",
+        "title": "GovernmentZA · Moseneke’s retirement session, original photograph",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "reader-award",
+        "title": "Life Esidimeni memorial · The arbitration",
+        "publisher": "Life Esidimeni memorial · SADAG and SECTION27",
+        "locator": "Proceedings and award chaired by Dikgang Moseneke, March 2018",
+        "url": "https://www.lifeesidimeni.org.za/what-happened/uncovering-the-truth/the-arbitration"
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:fees-must-fall:fees-burgers-park:caption",
+    "case_id": "fees-must-fall",
+    "media_id": "room:fees-must-fall:fees-burgers-park",
+    "text": "People gather in Burgers Park in Pretoria at about ten in the morning before marching to the Union Buildings.",
+    "event_date": "23 October 2015",
+    "citations": [
+      {
+        "id": "tour-source-98465a457ae73826",
+        "url": "https://groundup.org.za/media/features/unionbuildings/unionbuildings_0025.html",
+        "title": "GroundUp · Juliette Garms’s photographic timeline of the Pretoria march",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:fees-must-fall:fees-burgers-park:reading",
+    "case_id": "fees-must-fall",
+    "media_id": "room:fees-must-fall:fees-burgers-park",
+    "text": "Juliette Garms followed this march from the park to the Union Buildings. People came to Pretoria to demand lower university fees. They waited outside while President Jacob Zuma met student leaders and university representatives. His announcement later that day froze fee increases for 2016. A year later Benjamin Phehla was serving on his faculty’s student council in Soshanguve and students were still campaigning for free higher education.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-98465a457ae73826",
+        "url": "https://groundup.org.za/media/features/unionbuildings/unionbuildings_0025.html",
+        "title": "GroundUp · Juliette Garms’s photographic timeline of the Pretoria march",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-60a9ae62e684cedd",
+        "url": "https://groundup.org.za/article/zuma-agrees-no-fee-increase-police-and-students-clash-pretoria-and-cape-town_3432/",
+        "title": "GroundUp · Reporting on the 2015 fee announcement",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-451b03ea6c7a1f7a",
+        "url": "https://mg.co.za/news/education/2016-10-21-feesmustfall-tut-extends-condolences-to-family-of-student-killed-at-protest/",
+        "title": "Mail & Guardian · Benjamin Phehla’s student council role at TUT, 21 October 2016",
+        "tier": 2,
+        "publication_date": "2016-10-21"
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:fees-must-fall:fees-uct-security:caption",
+    "case_id": "fees-must-fall",
+    "media_id": "room:fees-must-fall:fees-uct-security",
+    "text": "Private security guards at the University of Cape Town during a #FeesMustFall gathering.",
+    "event_date": "4 October 2016",
+    "citations": [
+      {
+        "id": "tour-source-7afd5c61f50eb5b5",
+        "url": "https://groundup.org.za/imagegallery/photo/169/",
+        "title": "GroundUp Images · Private security at the UCT protest",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:fees-must-fall:fees-uct-security:reading",
+    "case_id": "fees-must-fall",
+    "media_id": "room:fees-must-fall:fees-uct-security",
+    "text": "As students and workers gathered outside the Bremner Building, private guards watched the entrances. Student leader Athabile Nonxuba addressed a crowd of at least a hundred and asked them to continue the shutdown. Elsewhere on the same campus, students at the medical school said they would end their occupation of the dean’s office after securing an agreement on their demands, including the removal of private security there.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-7afd5c61f50eb5b5",
+        "url": "https://groundup.org.za/imagegallery/photo/169/",
+        "title": "GroundUp Images · Private security at the UCT protest",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-bb2f1c72403105fe",
+        "url": "https://groundup.org.za/article/no-lectures-cput-slow-return-class-uwc-and-uct/",
+        "title": "GroundUp · Reporting from UCT and other campuses, 4 October 2016",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:fees-must-fall:fees-sharon-mkhwanazi:caption",
+    "case_id": "fees-must-fall",
+    "media_id": "room:fees-must-fall:fees-sharon-mkhwanazi",
+    "text": "Sharon Mkhwanazi speaks outside the Great Hall at the University of the Witwatersrand in Johannesburg during a protest by students with disabilities.",
+    "event_date": "24 October 2016",
+    "citations": [
+      {
+        "id": "tour-source-e33b9560bfab63a7",
+        "url": "https://groundup.org.za/article/disabled-students-protest-against-police-wits/",
+        "title": "GroundUp · Sharon Mkhwanazi and the protest by students with disabilities, 24 October 2016",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:fees-must-fall:fees-sharon-mkhwanazi:reading",
+    "case_id": "fees-must-fall",
+    "media_id": "room:fees-must-fall:fees-sharon-mkhwanazi",
+    "text": "Mkhwanazi, a third-year student studying social work, made her way between two police vehicles in her wheelchair to reach the hall. She told GroundUp that she could not quickly escape if police fired rubber bullets or tear gas. Students marched from their residence, joined workers outside the hall and handed university management a memorandum. They called for better access and facilities as well as changes to policing on campus.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-e33b9560bfab63a7",
+        "url": "https://groundup.org.za/article/disabled-students-protest-against-police-wits/",
+        "title": "GroundUp · Sharon Mkhwanazi and the protest by students with disabilities, 24 October 2016",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:kwathema-2019:kwathema-2019-wajebe-ayelo:caption",
+    "case_id": "kwathema-2019",
+    "media_id": "room:kwathema-2019:kwathema-2019-wajebe-ayelo",
+    "text": "Wajebe Ayelo in the shop he ran in the Deep Level section of KwaThema.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-653eab759a06aee0",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "Kimberly Mutandiro, GroundUp · South African killed during xenophobic violence in Springs",
+        "tier": 2,
+        "publication_date": "2019-09-05"
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:kwathema-2019:kwathema-2019-wajebe-ayelo:reading",
+    "case_id": "kwathema-2019",
+    "media_id": "room:kwathema-2019:kwathema-2019-wajebe-ayelo",
+    "text": "Clothing and bedding lie behind Wajebe Ayelo in this photograph. His shop was also where he slept. He had traded here for five years when word reached him that people were coming to loot the shops. Ayelo told reporter Kimberly Mutandiro that he had closed for the day. By the time she reached him, people were carrying away the last of his stock.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-653eab759a06aee0",
+        "url": "https://groundup.org.za/article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "Kimberly Mutandiro, GroundUp · South African killed during xenophobic violence in Springs",
+        "tier": 2,
+        "publication_date": "2019-09-05"
+      },
+      {
+        "id": "tour-source-df4bc74ef2d47291",
+        "url": "https://groundup.org.za/copy_article/south-african-killed-during-xenophobic-violence-springs/",
+        "title": "GroundUp · Photograph and republication terms",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:kwathema-2019:kwathema-2019-alexandra:caption",
+    "case_id": "kwathema-2019",
+    "media_id": "room:kwathema-2019:kwathema-2019-alexandra",
+    "text": "Traders load surviving stock into a van in Alexandra the morning after their shops were looted.",
+    "event_date": "3 September 2019",
+    "citations": [
+      {
+        "id": "tour-source-134ac9daff7298b7",
+        "url": "https://groundup.org.za/article/xenophobic-violence-spreads-alexandra/",
+        "title": "Zoë Postman, GroundUp · Xenophobic violence spreads to Alexandra",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:kwathema-2019:kwathema-2019-alexandra:reading",
+    "case_id": "kwathema-2019",
+    "media_id": "room:kwathema-2019:kwathema-2019-alexandra",
+    "text": "The day before the shooting in KwaThema, reporter Zoë Postman visited Alexandra, another Gauteng township affected by the attacks. Mizam Ahmad was carrying speakers, radios and sweets out of his uncle’s shop. He had made a bedroom in his own shop on the next street so he could save the daily journey from Marlboro. In one night he lost both his business premises and his home.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-134ac9daff7298b7",
+        "url": "https://groundup.org.za/article/xenophobic-violence-spreads-alexandra/",
+        "title": "Zoë Postman, GroundUp · Xenophobic violence spreads to Alexandra",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-221534dd1f250e9c",
+        "url": "https://groundup.org.za/copy_article/xenophobic-violence-spreads-alexandra/",
+        "title": "GroundUp · Photograph and republication terms",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:kwathema-2019:kwathema-2019-braamfontein:caption",
+    "case_id": "kwathema-2019",
+    "media_id": "room:kwathema-2019:kwathema-2019-braamfontein",
+    "text": "Members of the People’s Coalition against Xenophobia gather behind their banner in Johannesburg.",
+    "event_date": "14 September 2019",
+    "citations": [
+      {
+        "id": "tour-source-139583659a66525d",
+        "url": "https://groundup.org.za/article/hundreds-march-against-xenophobia/",
+        "title": "Gaby Ndongo, GroundUp · Protesters call for plan to transform Johannesburg’s hostels",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:kwathema-2019:kwathema-2019-braamfontein:reading",
+    "case_id": "kwathema-2019",
+    "media_id": "room:kwathema-2019:kwathema-2019-braamfontein",
+    "text": "Ten days after the shooting in KwaThema, hundreds marched through Braamfontein against xenophobia and gender-based violence. Migrant organisations, unions and community groups had formed the coalition named on this banner. At Mary Fitzgerald Square they presented memoranda to city and provincial representatives. Among their requests was a disaster management plan to help people whose lives and livelihoods the attacks had disrupted.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-139583659a66525d",
+        "url": "https://groundup.org.za/article/hundreds-march-against-xenophobia/",
+        "title": "Gaby Ndongo, GroundUp · Protesters call for plan to transform Johannesburg’s hostels",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-b98906925d5402fe",
+        "url": "https://groundup.org.za/copy_article/hundreds-march-against-xenophobia/",
+        "title": "GroundUp · Photograph and republication terms",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:marikana:marikana-fifth-anniversary:caption",
+    "case_id": "marikana",
+    "media_id": "room:marikana:marikana-fifth-anniversary",
+    "text": "Mineworkers and supporters gather at Marikana on the fifth anniversary of the shootings.",
+    "event_date": "16 August 2017",
+    "citations": [
+      {
+        "id": "tour-source-a6bb391792cbf91c",
+        "url": "https://groundup.org.za/article/photos-mine-workers-remember-marikana-massacre/",
+        "title": "GroundUp · Mine workers remember the Marikana massacre",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:marikana:marikana-fifth-anniversary:reading",
+    "case_id": "marikana",
+    "media_id": "room:marikana:marikana-fifth-anniversary",
+    "text": "When the miners returned to the koppie five years later, thousands came from across the platinum belt. Many wore the green colours of their union, the Association of Mineworkers and Construction Union. People climbed the hill and sang for the workers who had died. Xolani Ndzuza, who survived the shooting, addressed the gathering and asked workers and neighbours to stand together.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-a6bb391792cbf91c",
+        "url": "https://groundup.org.za/article/photos-mine-workers-remember-marikana-massacre/",
+        "title": "GroundUp · Mine workers remember the Marikana massacre",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:marikana:marikana-wreath:caption",
+    "case_id": "marikana",
+    "media_id": "room:marikana:marikana-wreath",
+    "text": "A miner’s widow lays flowers at Marikana during the fifth-anniversary commemoration. The photographer did not name her.",
+    "event_date": "16 August 2017",
+    "citations": [
+      {
+        "id": "tour-source-a6bb391792cbf91c",
+        "url": "https://groundup.org.za/article/photos-mine-workers-remember-marikana-massacre/",
+        "title": "GroundUp · Mine workers remember the Marikana massacre",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:marikana:marikana-wreath:reading",
+    "case_id": "marikana",
+    "media_id": "room:marikana:marikana-wreath",
+    "text": "Families received wreaths on the stage and carried them to the places where their relatives died. Ihsaan Haffejee photographed this woman placing hers on the ground. He also followed a father, Goodman Jokanisi, who went to the spot near Nkaneng where his son Sami had been killed. Sami was 29. His father laid down the flowers and prayed there.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-a6bb391792cbf91c",
+        "url": "https://groundup.org.za/article/photos-mine-workers-remember-marikana-massacre/",
+        "title": "GroundUp · Mine workers remember the Marikana massacre",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:marikana:marikana-parliament:caption",
+    "case_id": "marikana",
+    "media_id": "room:marikana:marikana-parliament",
+    "text": "People hold banners and placards during a Right2Know protest outside Parliament in Cape Town.",
+    "event_date": "16 August 2017",
+    "citations": [
+      {
+        "id": "tour-source-19a3a4c9d5dfd9b5",
+        "url": "https://groundup.org.za/article/activists-demand-justice-marikana-massacre-victims/",
+        "title": "GroundUp · Activists demand justice for Marikana massacre victims",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:marikana:marikana-parliament:reading",
+    "case_id": "marikana",
+    "media_id": "room:marikana:marikana-parliament",
+    "text": "While families gathered in Marikana, about a hundred people assembled outside Parliament in Cape Town. One placard called for justice for the miners’ widows. Gugulethu resident Ma Nowi Mdayi spoke about the houses and education that families had been promised. Organisers delivered a memorandum calling for compensation for the families and a living wage for mineworkers.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-19a3a4c9d5dfd9b5",
+        "url": "https://groundup.org.za/article/activists-demand-justice-marikana-massacre-victims/",
+        "title": "GroundUp · Activists demand justice for Marikana massacre victims",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:marikana:marikana-nkaneng:caption",
+    "case_id": "marikana",
+    "media_id": "room:marikana:marikana-nkaneng",
+    "text": "Lonmin’s platinum mine seen from homes in the Nkaneng informal settlement in Wonderkop.",
+    "event_date": "26 February 2018",
+    "citations": [
+      {
+        "id": "tour-source-b4967d03439ee80f",
+        "url": "https://groundup.org.za/imagegallery/photo/938/",
+        "title": "GroundUp photographic archive · Wonderkop, photograph 938",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:marikana:marikana-nkaneng:reading",
+    "case_id": "marikana",
+    "media_id": "room:marikana:marikana-nkaneng",
+    "text": "Ashraf Hendricks stood in Nkaneng to photograph the mine beyond the roofs of the settlement. Six months earlier, GroundUp had reported on the electricity supply here. Power from a nearby plant ran past the settlement to the mining operations, while mineworkers and their families lived without electric lighting. The photograph places their homes and their workplace in the same view.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-b4967d03439ee80f",
+        "url": "https://groundup.org.za/imagegallery/photo/938/",
+        "title": "GroundUp photographic archive · Wonderkop, photograph 938",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-a6bb391792cbf91c",
+        "url": "https://groundup.org.za/article/photos-mine-workers-remember-marikana-massacre/",
+        "title": "GroundUp · Mine workers remember the Marikana massacre",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:thembisa-hospital:pedestrian-entrance:caption",
+    "case_id": "thembisa-hospital",
+    "media_id": "room:thembisa-hospital:pedestrian-entrance",
+    "text": "The sign at Tembisa Provincial Tertiary Hospital directs pedestrians to the main gate. SAnews published this view in August 2023. The date of the photograph is unknown.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-c293bc40bcc33333",
+        "url": "https://www.sanews.gov.za/south-africa/siu-welcomes-action-taken-against-tembisa-hospital-officials",
+        "title": "SAnews · Source of the location photograph",
+        "tier": 2,
+        "publication_date": "2023-08-10"
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:thembisa-hospital:pedestrian-entrance:reading",
+    "case_id": "thembisa-hospital",
+    "media_id": "room:thembisa-hospital:pedestrian-entrance",
+    "text": "Shonisani Lethole’s father, Albert, accompanied him to hospital after a clinic in Kempton Park referred him. The Ombud later drew on his family’s account of the following day. Shonisani told his parents that he was hungry, and each went out to buy food for him. The photograph identifies the hospital where they sought help for their son.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Account of Lethole’s admission and family evidence",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      },
+      {
+        "id": "tour-source-c293bc40bcc33333",
+        "url": "https://www.sanews.gov.za/south-africa/siu-welcomes-action-taken-against-tembisa-hospital-officials",
+        "title": "SAnews · Source of the location photograph",
+        "tier": 2,
+        "publication_date": "2023-08-10"
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:thembisa-hospital:makgoba:caption",
+    "case_id": "thembisa-hospital",
+    "media_id": "room:thembisa-hospital:makgoba",
+    "text": "Malegapuru Makgoba speaks from the audience at the Science Advice to Governments conference in Auckland, New Zealand. He was then a vice-president of the International Council for Science.",
+    "event_date": "28 August 2014",
+    "citations": [
+      {
+        "id": "tour-source-f24e8c1f49a7223c",
+        "url": "https://www.flickr.com/photos/council-science/14872150397/",
+        "title": "International Science Council · Makgoba at the Auckland conference",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:thembisa-hospital:makgoba:reading",
+    "case_id": "thembisa-hospital",
+    "media_id": "room:thembisa-hospital:makgoba",
+    "text": "Two years after this photograph, Malegapuru Makgoba became South Africa’s first Health Ombud. In the investigation into Lethole’s care, an admission register provided a starting point for testing the patient’s account. Makgoba’s report set the registered time of admission against the first recorded offer of a meal. It put the interval at 43 hours and 24 minutes.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-f24e8c1f49a7223c",
+        "url": "https://www.flickr.com/photos/council-science/14872150397/",
+        "title": "International Science Council · Makgoba at the Auckland conference",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Timing of meals following admission",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      },
+      {
+        "id": "tour-source-a4573685c9261b3b",
+        "url": "https://www.sanews.gov.za/south-africa/health-ombud-completes-10-861-complaints-during-tenure",
+        "title": "SAnews · Appointment and term of office",
+        "tier": 2,
+        "publication_date": "2023-05-31"
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:thembisa-hospital:ombud-lectern:caption",
+    "case_id": "thembisa-hospital",
+    "media_id": "room:thembisa-hospital:ombud-lectern",
+    "text": "Malegapuru Makgoba at a lectern bearing the South African coat of arms. SAnews used this photograph in its account of his last day as Health Ombud. Its capture date is unknown.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-a4573685c9261b3b",
+        "url": "https://www.sanews.gov.za/south-africa/health-ombud-completes-10-861-complaints-during-tenure",
+        "title": "SAnews · The outgoing Ombud reflects on his tenure",
+        "tier": 2,
+        "publication_date": "2023-05-31"
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:thembisa-hospital:ombud-lectern:reading",
+    "case_id": "thembisa-hospital",
+    "media_id": "room:thembisa-hospital:ombud-lectern",
+    "text": "The investigation turned up gaps that a meal count alone could not explain. On admission, Lethole’s blood tests showed serious kidney dysfunction. The Ombud found that senior doctors failed to review and act on those results in time. In January 2021 he recommended disciplinary inquiries and an independent assessment of the hospital’s leadership and admissions procedures.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-eecc6c4e756ddf75",
+        "url": "https://healthombud.org.za/media-release-the-report-into-circumstances-surrounding-the-care-and-death-of-mr-shonisani-lethole-at-tembisa-tertiary-hospital/",
+        "title": "Office of the Health Ombud · Clinical findings and recommendations",
+        "tier": 1,
+        "publication_date": "2021-01-27"
+      },
+      {
+        "id": "tour-source-a4573685c9261b3b",
+        "url": "https://www.sanews.gov.za/south-africa/health-ombud-completes-10-861-complaints-during-tenure",
+        "title": "SAnews · The outgoing Ombud reflects on his tenure",
+        "tier": 2,
+        "publication_date": "2023-05-31"
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:usindiso:usindiso-albert-street:caption",
+    "case_id": "usindiso",
+    "media_id": "room:usindiso:usindiso-albert-street",
+    "text": "Emergency coverings lie over victims of the Usindiso building fire on the street in Marshalltown.",
+    "event_date": "31 August 2023",
+    "citations": [
+      {
+        "id": "tour-source-405f0c531772ca63",
+        "url": "https://groundup.org.za/article/in-photos-johannesburg-fire/",
+        "title": "Ihsaan Haffejee, GroundUp · Johannesburg fire · Photographs and eyewitness reporting",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:usindiso:usindiso-albert-street:reading",
+    "case_id": "usindiso",
+    "media_id": "room:usindiso:usindiso-albert-street",
+    "text": "From above the street, Ihsaan Haffejee photographed the covered bodies beside the emergency vehicles. His report appeared while recovery work was still under way. GroundUp reported 73 deaths that day. Later reporting put the number at 76. On that first morning, families were still trying to learn who had made it out of the building.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-405f0c531772ca63",
+        "url": "https://groundup.org.za/article/in-photos-johannesburg-fire/",
+        "title": "Ihsaan Haffejee, GroundUp · Johannesburg fire · Photographs and eyewitness reporting",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-19412533770e28ed",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/",
+        "title": "GroundUp · Families’ searches after the fire",
+        "tier": 2,
+        "publication_date": "2024-12-04"
+      },
+      {
+        "id": "tour-source-8322648b22c94bae",
+        "url": "https://apnews.com/article/fire-johannesburg-south-africa-dead-a365fc66541584e61ec5cd3e7b375e67",
+        "title": "Associated Press · Survivors describe the fire",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-cad5308c015a2c4a",
+        "url": "https://groundup.org.za/copy_article/in-photos-johannesburg-fire/",
+        "title": "GroundUp · Photograph and republication terms",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:usindiso:usindiso-firefighters:caption",
+    "case_id": "usindiso",
+    "media_id": "room:usindiso:usindiso-firefighters",
+    "text": "Firefighters on an extended ladder at the brick exterior of the Usindiso building.",
+    "event_date": "31 August 2023",
+    "citations": [
+      {
+        "id": "tour-source-405f0c531772ca63",
+        "url": "https://groundup.org.za/article/in-photos-johannesburg-fire/",
+        "title": "Ihsaan Haffejee, GroundUp · Johannesburg fire · Photographs and eyewitness reporting",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:usindiso:usindiso-firefighters:reading",
+    "case_id": "usindiso",
+    "media_id": "room:usindiso:usindiso-firefighters",
+    "text": "The ladder reaches an upper floor of a building owned by the City of Johannesburg. Nine years earlier, the same address had housed people made homeless elsewhere in the city. The Socio-Economic Rights Institute recalled on the day of the fire that the City had placed two of its clients here after another fire displaced them in 2014. The building had also served as a shelter for women and children escaping abuse.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-405f0c531772ca63",
+        "url": "https://groundup.org.za/article/in-photos-johannesburg-fire/",
+        "title": "Ihsaan Haffejee, GroundUp · Johannesburg fire · Photographs and eyewitness reporting",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-f2b46f722d4d3d8e",
+        "url": "https://www.seri-sa.org/index.php/latest-news/1315-press-statement-city-of-johannesburgs-wake-up-call-fire-at-usindiso-shelter-for-women-and-children-31-august-2023",
+        "title": "Socio-Economic Rights Institute · The history of the Usindiso shelter",
+        "tier": 2,
+        "publication_date": "2023-08-31"
+      },
+      {
+        "id": "tour-source-cad5308c015a2c4a",
+        "url": "https://groundup.org.za/copy_article/in-photos-johannesburg-fire/",
+        "title": "GroundUp · Photograph and republication terms",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
+  },
+  {
+    "id": "room:usindiso:usindiso-candle:caption",
+    "case_id": "usindiso",
+    "media_id": "room:usindiso:usindiso-candle",
+    "text": "Mike Ngulube lights a candle outside the Usindiso building on the first anniversary of the fire.",
+    "event_date": "31 August 2024",
+    "citations": [
+      {
+        "id": "tour-source-079340c13ae5792f",
+        "url": "https://groundup.org.za/article/survivors-mark-anniversary-of-tragic-marshalltown-fire/",
+        "title": "Ihsaan Haffejee, GroundUp · Survivors mark anniversary of tragic Marshalltown fire",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Photograph and caption"
+  },
+  {
+    "id": "room:usindiso:usindiso-candle:reading",
+    "case_id": "usindiso",
+    "media_id": "room:usindiso:usindiso-candle",
+    "text": "About a hundred people returned to the building a year later. They prayed, sang hymns and lit candles. Mike Ngulube had lost his wife, Joyce Banda, and their daughter, Memory. He had taken Joyce home to Malawi for burial. When he stood here on the anniversary, he was still trying to establish where his daughter had been buried after the mortuary released her body to another family.",
+    "event_date": null,
+    "citations": [
+      {
+        "id": "tour-source-079340c13ae5792f",
+        "url": "https://groundup.org.za/article/survivors-mark-anniversary-of-tragic-marshalltown-fire/",
+        "title": "Ihsaan Haffejee, GroundUp · Survivors mark anniversary of tragic Marshalltown fire",
+        "tier": 2,
+        "publication_date": null
+      },
+      {
+        "id": "tour-source-19412533770e28ed",
+        "url": "https://groundup.org.za/article/fathers-heartbreaking-15-month-search-for-babys-lost-body-after-marshalltown-fire/",
+        "title": "GroundUp · Mike Ngulube’s search for Memory",
+        "tier": 2,
+        "publication_date": "2024-12-04"
+      },
+      {
+        "id": "tour-source-d0e7d76044c60794",
+        "url": "https://groundup.org.za/copy_article/survivors-mark-anniversary-of-tragic-marshalltown-fire/",
+        "title": "GroundUp · Photograph and republication terms",
+        "tier": 2,
+        "publication_date": null
+      }
+    ],
+    "citationScope": "Room label"
   }
 ]
