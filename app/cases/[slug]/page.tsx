@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import {
   records,
@@ -13,6 +14,19 @@ import { ExhibitMotion } from "@/components/Motion";
 export function generateStaticParams() {
   return records.map((r) => ({ slug: r.id }));
 }
+const getCase = cache(async (slug: string) => {
+  const record = (await publishedCases()).find((entry) => entry.id === slug);
+  if (!record) notFound();
+  return record;
+});
+
+type CasePageProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: CasePageProps) {
+  const record = await getCase((await params).slug);
+  return { title: record.title };
+}
+
 const titles = [
   "People and community",
   "Life and circumstances",
@@ -26,15 +40,8 @@ const titles = [
   "Latest documented development",
   "Source library",
 ];
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params,
-    rs = await publishedCases(),
-    r = rs.find((x) => x.id === slug);
-  if (!r) notFound();
+export default async function Page({ params }: CasePageProps) {
+  const r = await getCase((await params).slug);
   const members = people.filter((p) => p.caseId === r.id),
     events = proceedings.filter((m) => m.caseId === r.id),
     latest = events.at(-1);
